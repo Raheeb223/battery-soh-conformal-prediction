@@ -1,0 +1,144 @@
+{
+ "NASA": {
+  "raw_rows": 2794,
+  "raw_cells": 34,
+  "removed": {
+   "several discharge currents or temperatures within the cell (README)": {
+    "rows": 544,
+    "cells": 7
+   },
+   "control software crashed (README)": {
+    "rows": 100,
+    "cells": 4
+   },
+   "aborted discharge (below 65% of the cell's median)": {
+    "rows": 26,
+    "cells": 0
+   }
+  },
+  "kept_rows": 2124,
+  "kept_cells": 23
+ },
+ "CALCE": {
+  "raw_rows": 16150,
+  "raw_cells": 11,
+  "removed": {
+   "same cycle in two workbooks": {
+    "rows": 100,
+    "cells": 0
+   },
+   "no complete discharge to 2.7 V": {
+    "rows": 129,
+    "cells": 0
+   },
+   "not charged to 4.2 V before": {
+    "rows": 1,
+    "cells": 0
+   },
+   "several discharges in one record": {
+    "rows": 1,
+    "cells": 0
+   }
+  },
+  "kept_rows": 15919,
+  "kept_cells": 11
+ },
+ "Oxford": {
+  "raw_rows": 519,
+  "raw_cells": 8,
+  "removed": {
+   "no capacity value": {
+    "rows": 0,
+    "cells": 0
+   }
+  },
+  "kept_rows": 519,
+  "kept_cells": 8
+ },
+ "MIT": {
+  "raw_rows": 114314,
+  "raw_cells": 135,
+  "removed": {
+   "cycle_index 0 (partial first record of a file)": {
+    "rows": 140,
+    "cells": 1
+   },
+   "no capacity value": {
+    "rows": 0,
+    "cells": 0
+   },
+   "closing record with two discharges (above 1.2 Ah)": {
+    "rows": 45,
+    "cells": 0
+   }
+  },
+  "files": 140,
+  "joined_batteries": 5,
+  "kept_rows": 114129,
+  "kept_cells": 134
+ },
+ "BIT": {
+  "raw_rows": 7272,
+  "raw_cells": 72,
+  "removed": {
+   "charge without a discharge (last record)": {
+    "rows": 72,
+    "cells": 0
+   },
+   "discharge without a charge before it (first record)": {
+    "rows": 72,
+    "cells": 0
+   }
+  },
+  "kept_rows": 7128,
+  "kept_cells": 72
+ },
+ "XJTU": {
+  "raw_rows": 27642,
+  "raw_cells": 55,
+  "removed": {
+   "first characterization cycle at 0.4 A": {
+    "rows": 47,
+    "cells": 0
+   },
+   "discharge current other than the batch's reference": {
+    "rows": 16185,
+    "cells": 0
+   },
+   "discharge stopped above 2.5 V": {
+    "rows": 974,
+    "cells": 0
+   }
+  },
+  "kept_rows": 10436,
+  "kept_cells": 55
+ },
+ "RWTH": {
+  "raw_rows": 116873,
+  "raw_cells": 48,
+  "removed": {
+   "reference, impedance, or preparation file": {
+    "rows": 904,
+    "cells": 0
+   },
+   "record before the first cycle": {
+    "rows": 697,
+    "cells": 0
+   },
+   "no discharge": {
+    "rows": 124,
+    "cells": 0
+   },
+   "first cycle of a session": {
+    "rows": 737,
+    "cells": 0
+   },
+   "not charged to 3.9 V before": {
+    "rows": 26,
+    "cells": 0
+   }
+  },
+  "kept_rows": 114385,
+  "kept_cells": 48
+ }
+}

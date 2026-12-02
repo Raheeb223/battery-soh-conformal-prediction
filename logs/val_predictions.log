@@ -1,0 +1,8 @@
+saved C:\Users\User\PycharmProjects\outputs\conformal_groupwise_predictions_val.npz (39173 validation windows)
+  BIT     n=   869  validation MAE (SOH units) = 0.02650
+  CALCE   n=  3706  validation MAE (SOH units) = 0.00700
+  MIT     n= 15765  validation MAE (SOH units) = 0.00016
+  NASA    n=   250  validation MAE (SOH units) = 0.00780
+  Oxford  n=    56  validation MAE (SOH units) = 0.00133
+  RWTH    n= 17622  validation MAE (SOH units) = 0.00078
+  XJTU    n=   905  validation MAE (SOH units) = 0.00076

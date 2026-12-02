@@ -68,6 +68,14 @@ def output_dir(default="figures/out"):
     return out
 
 
+def soh_points_per_z(path="outputs/figure_inputs.npz"):
+    """SOH percentage points per standardised unit. Every dataset shares one scale."""
+    import numpy as np
+    std = np.load(path, allow_pickle=True)["soh_std"].astype(float)
+    assert np.allclose(std, std[0]), "datasets do not share one SOH scale"
+    return 100.0 * float(std[0])
+
+
 def registry_values(path="results_registry.json"):
     with open(path, encoding="utf-8") as fh:
         return json.load(fh)["values"]
@@ -88,6 +96,18 @@ def save(fig, out, name):
         fig.savefig(os.path.join(out, f"{name}.{ext}"), bbox_inches="tight", pad_inches=0.02)
     plt.close(fig)
     print(f"saved {out}/{name}.pdf and .png")
+
+
+def coverage_axis(ax, lo=0, step=20, axis="y"):
+    """A coverage axis that ends at 100%, since no coverage can be larger. Labels above a bar that
+    reaches the top are drawn outside the axes (clip_on=False)."""
+    ticks = list(range(lo, 101, step))
+    if axis == "y":
+        ax.set_ylim(lo, 100)
+        ax.set_yticks(ticks)
+    else:
+        ax.set_xlim(lo, 100)
+        ax.set_xticks(ticks)
 
 
 def target_line(ax, label=True):

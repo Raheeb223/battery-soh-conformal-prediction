@@ -27,7 +27,6 @@ import config
 import preprocessing
 from train import train_one
 from baselines import run_baseline
-from leave_one_out import run_lodo
 from sklearn.linear_model import LinearRegression
 from sklearn.svm import SVR
 
@@ -180,31 +179,6 @@ def run_multiseed_section():
     return results
 
 
-def run_lodo_section():
-    print("\n" + "=" * 60)
-    print("SECTION 6: Leave-one-dataset-out generalization test")
-    print("=" * 60)
-    datasets = ("NASA", "CALCE", "Oxford", "MIT", "BIT", "XJTU", "RWTH")
-    results = []
-    for d in datasets:
-        run_name = f"lodo_{d}"
-        path = os.path.join(config.OUTPUT_DIR, f"{run_name}_results.json")
-        existing = None
-        if os.path.exists(path):
-            with open(path) as fh:
-                cached = json.load(fh)
-            expected_training_sig = sorted(x for x in datasets if x != d)
-            saved_sig = cached.get("training_dataset_signature")
-            if saved_sig is not None and sorted(saved_sig) == expected_training_sig:
-                print(f"[resume] {run_name}: found existing result, signature matches, skipping retraining")
-                existing = cached
-            else:
-                print(f"[resume] {run_name}: existing result is STALE "
-                      f"(trained on {saved_sig}, expected {expected_training_sig}) — retraining.")
-        results.append(existing if existing is not None else run_lodo(d))
-    return results
-
-
 def write_summary(all_results: dict):
     os.makedirs(config.OUTPUT_DIR, exist_ok=True)
     summary_path = os.path.join(config.OUTPUT_DIR, "experiment_summary.json")
@@ -252,12 +226,6 @@ def write_summary(all_results: dict):
             fh.write("Note: coverage varies more across seeds than MAE/RMSE — report the spread, "
                      "not a single run's number, when discussing conformal calibration reliability.\n\n")
 
-        fh.write("\n## Leave-one-dataset-out generalization\n\n")
-        fh.write("| Held-out dataset | Test MAE | Test RMSE | Coverage | n test samples |\n|---|---|---|---|---|\n")
-        for r in all_results.get("lodo", []):
-            fh.write(f"| {r['held_out_dataset']} | {r['test_mae']:.5f} | {r['test_rmse']:.5f} | "
-                     f"{r['coverage']:.2%} | {r['n_test_samples']} |\n")
-
     print(f"[experiments] markdown table saved to {md_path}")
 
 
@@ -268,7 +236,6 @@ def run_all():
     all_results["conformal_ablation"] = run_conformal_ablation_section()
     all_results["window_size"] = run_window_size_section()
     all_results["multiseed"] = run_multiseed_section()
-    all_results["lodo"] = run_lodo_section()
     write_summary(all_results)
     return all_results
 

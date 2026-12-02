@@ -117,9 +117,13 @@ which the registry takes the cell and window counts quoted in the paper.
 
 Some verification lives next to the code it checks rather than in this folder:
 
-- `verify_calce_v2.py` and `verify_rwth_v2.py` re-check the CALCE and RWTH data corrections against
-  the raw files (their output is in `logs/`).
-- `mwhc_calibration.py` asserts, before producing any result, that its similarity-weighted fit
-  with equal weights reproduces plain hierarchical calibration exactly.
+- `freeze_label_free_law.py` writes the rule for the external test once, with a SHA-256 digest, and
+  refuses to overwrite it; `external_validation.py` checks the digest and contains no fitting step.
+- `hust_loader.py` reads the external dataset's pickles with an unpickler that admits only the numpy and
+  pandas data classes they contain.
+- `check_headline_numbers.py` (in this folder) rebuilds the source split of every left-out model from its
+  rule and checks that its standardization uses source cells only. It also recomputes, with plain loops,
+  the missed and late shares of the derating and replacement decisions (`decision_consequences.json`)
+  and the law's largest error over the eleven populations (`law_new_population.json`).
 - `make_results_registry.py` refuses to write two numbers to the same LaTeX macro name, and writes
   `UNVERIFIED` rather than a number when an input file is missing.

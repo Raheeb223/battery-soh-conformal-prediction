@@ -7,7 +7,8 @@
         "RWTH",
         "XJTU",
         "BIT",
-        "CALCE"
+        "CALCE",
+        "NASA"
       ],
       "targets": [
         "MIT",
@@ -17,295 +18,295 @@
         "CALCE"
       ],
       "q": {
-        "MIT": 0.0015175881070926896,
-        "RWTH": 0.008102529325815018,
-        "XJTU": 0.007971393053573885,
-        "BIT": 0.06869575651626009,
-        "CALCE": 0.011381067149970373,
-        "Oxford": 0.013539716566227503,
-        "NASA": 0.011546285111910186
+        "MIT": 0.00033314770099119483,
+        "RWTH": 0.0012222381226545923,
+        "XJTU": 0.001717141020055141,
+        "BIT": 0.05576220110607501,
+        "CALCE": 0.008607811119590362,
+        "Oxford": 0.0024997690426451836,
+        "NASA": 0.020710977971553805
       },
       "covariate_noise": {
-        "MIT": 0.0001341886818408966,
-        "RWTH": 0.0005837082862854004,
-        "XJTU": 0.004250790923833847,
-        "BIT": 0.006281406618654728,
-        "CALCE": 0.0012998580932617188,
-        "Oxford": 0.0037777796387672424,
-        "NASA": 0.0027492865920066833
+        "MIT": 0.0001252889633178711,
+        "RWTH": 0.00054207444190979,
+        "XJTU": 0.0010443776845932007,
+        "BIT": 0.005958825349807739,
+        "CALCE": 0.0015462609007954597,
+        "Oxford": 0.0028593093156814575,
+        "NASA": 0.00541373435407877
       },
       "covariate_spread": {
-        "MIT": 0.003212982539037321,
-        "RWTH": 0.019602830859109938,
-        "XJTU": 0.0048364030164306845,
-        "BIT": 0.019736803742575384,
-        "CALCE": 0.010541496254600642,
-        "Oxford": 0.0060902992562310064,
-        "NASA": 0.007329612220615404
+        "MIT": 4.19243008030538e-05,
+        "RWTH": 0.00011294912635950093,
+        "XJTU": 0.00020929626836287216,
+        "BIT": 0.003547575820890021,
+        "CALCE": 0.0007927750342361563,
+        "Oxford": 0.00042030024900691326,
+        "NASA": 0.0012443152955661893
       },
       "per_target": {
         "MIT": {
           "coverage": {
-            "own": 0.9218294980871353,
-            "hier_linear_loo": 0.9297664592017358,
-            "prior_linear_loo": 0.999714497801633,
-            "eb_linear_joint": 0.9240564152343973,
-            "eb_log_joint": 0.9351339005310341,
-            "bayes_log": 0.9259978301832924,
-            "bayes_log_noise": 0.9243419174327643,
-            "bayes_log_spread": 0.923999314794724,
-            "prior_log": 0.9998286986809798,
-            "prior_log_noise": 0.9771598241306458,
-            "prior_log_spread": 0.9961742705418831
+            "own": 0.9243488751685472,
+            "hier_linear_loo": 0.9244198424526293,
+            "prior_linear_loo": 0.9995741962955078,
+            "eb_linear_joint": 0.9244198424526293,
+            "eb_log_joint": 0.927400468384075,
+            "bayes_log": 0.9269036973955007,
+            "bayes_log_noise": 0.9211553473848556,
+            "bayes_log_spread": 0.9317294727130793,
+            "prior_log": 0.9997161308636718,
+            "prior_log_noise": 0.7425306933503655,
+            "prior_log_spread": 0.9407423177914981
           },
           "half_width_over_own": {
             "own": 1.0,
-            "hier_linear_loo": 1.0581529195138646,
-            "prior_linear_loo": 6.398450951377298,
-            "eb_linear_joint": 1.0135759217367886,
-            "eb_log_joint": 1.1081424656775367,
-            "bayes_log": 1.0277119501063807,
-            "bayes_log_noise": 1.0158351121777078,
-            "bayes_log_spread": 1.0127280202061872,
-            "prior_log": 9.554281970210791,
-            "prior_log_noise": 1.9460509526442586,
-            "prior_log_spread": 3.571120158958046
+            "hier_linear_loo": 1.0016057391558677,
+            "prior_linear_loo": 16.116291843234876,
+            "eb_linear_joint": 1.0021790850372891,
+            "eb_log_joint": 1.0297645627171168,
+            "bayes_log": 1.0229417399132277,
+            "bayes_log_noise": 0.9762945536833388,
+            "bayes_log_spread": 1.0673447631288624,
+            "prior_log": 18.975097515551994,
+            "prior_log_noise": 0.4128899480500754,
+            "prior_log_spread": 1.1565016572869353
           },
           "weight_own": {
-            "hier_linear_loo": 0.9892278507228026,
-            "eb_linear_joint": 0.9967107853575824,
-            "eb_log_joint": 0.9410203615676054,
-            "bayes_log": 0.9847685006443472,
-            "bayes_log_noise": 0.9233112326345273,
-            "bayes_log_spread": 0.9713202102644817
+            "hier_linear_loo": 0.9998937742686818,
+            "eb_linear_joint": 0.9997826130484592,
+            "eb_log_joint": 0.9879264780374459,
+            "bayes_log": 0.9906479083677076,
+            "bayes_log_noise": 0.9008222050110101,
+            "bayes_log_spread": 0.520066688013855
           },
           "prior_scale_sensitivity": {
             "0.5": {
-              "coverage": 0.9263975332610062,
-              "weight_own": 0.9830779655182363,
-              "prior_coverage": 0.9998286986809798
+              "coverage": 0.9269036973955007,
+              "weight_own": 0.9899766855987574,
+              "prior_coverage": 0.9997161308636718
             },
             "2.0": {
-              "coverage": 0.9255410266659053,
-              "weight_own": 0.9867958132703726,
-              "prior_coverage": 0.9998286986809798
+              "coverage": 0.9265488609750905,
+              "weight_own": 0.9916827434164279,
+              "prior_coverage": 0.9997161308636718
             }
           }
         },
         "RWTH": {
           "coverage": {
-            "own": 0.9071842927264614,
-            "hier_linear_loo": 0.9071842927264614,
-            "prior_linear_loo": 0.9209430313847985,
-            "eb_linear_joint": 0.9071842927264614,
-            "eb_log_joint": 0.9071842927264614,
-            "bayes_log": 0.9071842927264614,
-            "bayes_log_noise": 0.9070355496058308,
-            "bayes_log_spread": 0.9071842927264614,
-            "prior_log": 0.9411720957905697,
-            "prior_log_noise": 0.7535326491149784,
-            "prior_log_spread": 0.9991075412762159
+            "own": 0.8795746197718631,
+            "hier_linear_loo": 0.8795746197718631,
+            "prior_linear_loo": 0.9880584600760456,
+            "eb_linear_joint": 0.879634030418251,
+            "eb_log_joint": 0.8799310836501901,
+            "bayes_log": 0.8799310836501901,
+            "bayes_log_noise": 0.8804657794676806,
+            "bayes_log_spread": 0.8767229087452472,
+            "prior_log": 0.9877019961977186,
+            "prior_log_noise": 0.938925855513308,
+            "prior_log_spread": 0.8150546577946768
           },
           "half_width_over_own": {
             "own": 1.0,
-            "hier_linear_loo": 1.0000348167912632,
-            "prior_linear_loo": 1.0697561904483,
-            "eb_linear_joint": 0.9999543314083518,
-            "eb_log_joint": 1.0000652146931541,
-            "bayes_log": 1.0000293389886519,
-            "bayes_log_noise": 0.9995097292338196,
-            "bayes_log_spread": 1.000486891332688,
-            "prior_log": 1.187688211533974,
-            "prior_log_noise": 0.6071446814317819,
-            "prior_log_spread": 6.367537636328239
+            "hier_linear_loo": 1.0003596315731882,
+            "prior_linear_loo": 4.377776008956433,
+            "eb_linear_joint": 1.0005478546952005,
+            "eb_log_joint": 1.0012428280160663,
+            "bayes_log": 1.0009598832452813,
+            "bayes_log_noise": 1.0025297200778023,
+            "bayes_log_spread": 0.9871475727357483,
+            "prior_log": 4.145807582261503,
+            "prior_log_noise": 1.3586899546076818,
+            "prior_log_spread": 0.7975170841295385
           },
           "weight_own": {
-            "hier_linear_loo": 0.9995008788318379,
-            "eb_linear_joint": 0.998848116781232,
-            "eb_log_joint": 0.9990115309670579,
-            "bayes_log": 0.9997540835532854,
-            "bayes_log_noise": 0.9984524023185763,
-            "bayes_log_spread": 0.9995241434287864
+            "hier_linear_loo": 0.9998935300706042,
+            "eb_linear_joint": 0.9997267325678517,
+            "eb_log_joint": 0.9989002960145068,
+            "bayes_log": 0.9991472507593052,
+            "bayes_log_noise": 0.9894344054288491,
+            "bayes_log_spread": 0.8305185717969822
           },
           "prior_scale_sensitivity": {
             "0.5": {
-              "coverage": 0.9071842927264614,
-              "weight_own": 0.9997261791689669,
-              "prior_coverage": 0.940577123308047
+              "coverage": 0.8799310836501901,
+              "weight_own": 0.9990852630441178,
+              "prior_coverage": 0.9876425855513308
             },
             "2.0": {
-              "coverage": 0.9071842927264614,
-              "weight_own": 0.9997872986733315,
-              "prior_coverage": 0.9418414398334077
+              "coverage": 0.8798122623574145,
+              "weight_own": 0.9992424859092329,
+              "prior_coverage": 0.9878208174904943
             }
           }
         },
         "XJTU": {
           "coverage": {
-            "own": 0.9301343570057582,
-            "hier_linear_loo": 0.9293666026871401,
-            "prior_linear_loo": 0.927063339731286,
-            "eb_linear_joint": 0.9297504798464491,
-            "eb_log_joint": 0.9332053742802303,
-            "bayes_log": 0.9324376199616122,
-            "bayes_log_noise": 0.9746641074856046,
-            "bayes_log_spread": 0.9143953934740883,
-            "prior_log": 0.9585412667946257,
-            "prior_log_noise": 0.999616122840691,
-            "prior_log_spread": 0.7796545105566218
+            "own": 0.9413854351687388,
+            "hier_linear_loo": 0.9476021314387212,
+            "prior_linear_loo": 0.9955595026642984,
+            "eb_linear_joint": 0.9476021314387212,
+            "eb_log_joint": 0.9476021314387212,
+            "bayes_log": 0.9471580817051509,
+            "bayes_log_noise": 0.9609236234458259,
+            "bayes_log_spread": 0.9600355239786856,
+            "prior_log": 0.9973357015985791,
+            "prior_log_noise": 0.9951154529307282,
+            "prior_log_spread": 0.9671403197158082
           },
           "half_width_over_own": {
             "own": 1.0,
-            "hier_linear_loo": 0.9897926745926686,
-            "prior_linear_loo": 0.9717987179826331,
-            "eb_linear_joint": 0.9913284203327478,
-            "eb_log_joint": 1.0287020213663831,
-            "bayes_log": 1.0152410695867575,
-            "bayes_log_noise": 1.4908188744660016,
-            "bayes_log_spread": 0.8801456810039402,
-            "prior_log": 1.2068051775084048,
-            "prior_log_noise": 5.439950095510612,
-            "prior_log_spread": 0.37157682483552557
+            "hier_linear_loo": 1.0286815310687327,
+            "prior_linear_loo": 2.4983199858165848,
+            "eb_linear_joint": 1.0220565647403572,
+            "eb_log_joint": 1.025875768908041,
+            "bayes_log": 1.0198712338747407,
+            "bayes_log_noise": 1.1616225720222553,
+            "bayes_log_spread": 1.150863260849353,
+            "prior_log": 2.7462243243333657,
+            "prior_log_noise": 2.320076977304484,
+            "prior_log_spread": 1.2720270249149697
           },
           "weight_own": {
-            "hier_linear_loo": 0.63805456074495,
-            "eb_linear_joint": 0.6363852134482494,
-            "eb_log_joint": 0.6561219305488661,
-            "bayes_log": 0.8899527595169366,
-            "bayes_log_noise": 0.6683703526219312,
-            "bayes_log_spread": 0.8180246537007786
+            "hier_linear_loo": 0.9808575395508048,
+            "eb_linear_joint": 0.9806317122811281,
+            "eb_log_joint": 0.9676407124419896,
+            "bayes_log": 0.9749785161738191,
+            "bayes_log_noise": 0.7836799388966806,
+            "bayes_log_spread": 0.35477237484829705
           },
           "prior_scale_sensitivity": {
             "0.5": {
-              "coverage": 0.9324376199616122,
-              "weight_own": 0.8793085199018903,
-              "prior_coverage": 0.9581573896353167
+              "coverage": 0.9476021314387212,
+              "weight_own": 0.9732240734454682,
+              "prior_coverage": 0.9973357015985791
             },
             "2.0": {
-              "coverage": 0.9324376199616122,
-              "weight_own": 0.9032824122168659,
-              "prior_coverage": 0.9593090211132438
+              "coverage": 0.9467140319715808,
+              "weight_own": 0.9777003787120467,
+              "prior_coverage": 0.9973357015985791
             }
           }
         },
         "BIT": {
           "coverage": {
-            "own": 0.8809523809523809,
-            "hier_linear_loo": 0.41478696741854637,
-            "prior_linear_loo": 0.3258145363408521,
-            "eb_linear_joint": 0.42857142857142855,
-            "eb_log_joint": 0.8270676691729323,
-            "bayes_log": 0.8696741854636592,
-            "bayes_log_noise": 0.8696741854636592,
-            "bayes_log_spread": 0.8721804511278195,
-            "prior_log": 0.2644110275689223,
-            "prior_log_noise": 0.6591478696741855,
-            "prior_log_spread": 0.4924812030075188
+            "own": 0.8780207134637514,
+            "hier_linear_loo": 0.5638665132336018,
+            "prior_linear_loo": 0.5339470655926352,
+            "eb_linear_joint": 0.5684695051783659,
+            "eb_log_joint": 0.8607594936708861,
+            "bayes_log": 0.8653624856156502,
+            "bayes_log_noise": 0.8676639815880323,
+            "bayes_log_spread": 0.8757192174913694,
+            "prior_log": 0.4142692750287687,
+            "prior_log_noise": 0.8584579976985041,
+            "prior_log_spread": 0.8757192174913694
           },
           "half_width_over_own": {
             "own": 1.0,
-            "hier_linear_loo": 0.13756912801870066,
-            "prior_linear_loo": 0.10388534972835728,
-            "eb_linear_joint": 0.14700460156033215,
-            "eb_log_joint": 0.5581566541681908,
-            "bayes_log": 0.8416154197249642,
-            "bayes_log_noise": 0.8339119071058045,
-            "bayes_log_spread": 0.8526269116801541,
-            "prior_log": 0.08354780931126253,
-            "prior_log_noise": 0.27664366146478436,
-            "prior_log_spread": 0.17866581260593983
+            "hier_linear_loo": 0.0693983598541171,
+            "prior_linear_loo": 0.06473278489715642,
+            "eb_linear_joint": 0.07052217262414053,
+            "eb_log_joint": 0.4844177471246294,
+            "bayes_log": 0.5716787078396002,
+            "bayes_log_noise": 0.631672999559164,
+            "bayes_log_spread": 0.8493293194977014,
+            "prior_log": 0.04526680680690595,
+            "prior_log_noise": 0.4232871381925459,
+            "prior_log_spread": 0.8416243103675347
           },
           "weight_own": {
-            "hier_linear_loo": 0.03758869278627761,
-            "eb_linear_joint": 0.03804191699916535,
-            "eb_log_joint": 0.7185107607277481,
-            "bayes_log": 0.9145002500075858,
-            "bayes_log_noise": 0.7182069964912217,
-            "bayes_log_spread": 0.8544887160421931
+            "hier_linear_loo": 0.0049884940705931255,
+            "eb_linear_joint": 0.004988598557633354,
+            "eb_log_joint": 0.73065155588249,
+            "bayes_log": 0.7917968885344578,
+            "bayes_log_noise": 0.31540231435692145,
+            "bayes_log_spread": 0.08169262985404628
           },
           "prior_scale_sensitivity": {
             "0.5": {
-              "coverage": 0.8696741854636592,
-              "weight_own": 0.9059315144376766,
-              "prior_coverage": 0.2644110275689223
+              "coverage": 0.8642117376294591,
+              "weight_own": 0.7806804587050298,
+              "prior_coverage": 0.4131185270425777
             },
             "2.0": {
-              "coverage": 0.8734335839598998,
-              "weight_own": 0.9251163804172076,
-              "prior_coverage": 0.2644110275689223
+              "coverage": 0.8676639815880323,
+              "weight_own": 0.8101829313064037,
+              "prior_coverage": 0.41657077100115075
             }
           }
         },
         "CALCE": {
           "coverage": {
-            "own": 0.7564710171345242,
-            "hier_linear_loo": 0.7531899380240612,
-            "prior_linear_loo": 0.5946044476850164,
-            "eb_linear_joint": 0.7542836310608823,
-            "eb_log_joint": 0.7550127597520963,
-            "bayes_log": 0.7561064527889172,
-            "bayes_log_noise": 0.7561064527889172,
-            "bayes_log_spread": 0.7561064527889172,
-            "prior_log": 0.6901203062340503,
-            "prior_log_noise": 0.7178271965001822,
-            "prior_log_spread": 0.7440758293838863
+            "own": 0.8110582204320762,
+            "hier_linear_loo": 0.807396558037349,
+            "prior_linear_loo": 0.34236543390699375,
+            "eb_linear_joint": 0.8110582204320762,
+            "eb_log_joint": 0.8110582204320762,
+            "bayes_log": 0.8110582204320762,
+            "bayes_log_noise": 0.8110582204320762,
+            "bayes_log_spread": 0.8110582204320762,
+            "prior_log": 0.6345660930062248,
+            "prior_log_noise": 0.6839985353350421,
+            "prior_log_spread": 0.8462101794214574
           },
           "half_width_over_own": {
             "own": 1.0,
-            "hier_linear_loo": 0.9866154859912173,
-            "prior_linear_loo": 0.5716734909469495,
-            "eb_linear_joint": 0.9898223974655065,
-            "eb_log_joint": 0.9960267424162378,
-            "bayes_log": 0.999196149166052,
-            "bayes_log_noise": 0.999213072165452,
-            "bayes_log_spread": 0.9993626623159582,
-            "prior_log": 0.7736275811578729,
-            "prior_log_noise": 0.8741636714238752,
-            "prior_log_spread": 0.9489548293671318
+            "hier_linear_loo": 0.980865119209019,
+            "prior_linear_loo": 0.12136233638123806,
+            "eb_linear_joint": 0.9995952948673531,
+            "eb_log_joint": 0.9999528087013974,
+            "bayes_log": 0.9999632064844513,
+            "bayes_log_noise": 0.9997537035803487,
+            "bayes_log_spread": 1.000274667720103,
+            "prior_log": 0.38911590677335034,
+            "prior_log_noise": 0.4919940087915289,
+            "prior_log_spread": 1.2523033809334647
           },
           "weight_own": {
-            "hier_linear_loo": 0.968751609517764,
-            "eb_linear_joint": 0.9678224658085055,
-            "eb_log_joint": 0.985459647982999,
-            "bayes_log": 0.9963514435095536,
-            "bayes_log_noise": 0.9785961786487299,
-            "bayes_log_spread": 0.9929854421805522
+            "hier_linear_loo": 0.9782221027127701,
+            "eb_linear_joint": 0.9992941258954741,
+            "eb_log_joint": 0.9999426260172818,
+            "bayes_log": 0.9999555053808515,
+            "bayes_log_noise": 0.9994386629070428,
+            "bayes_log_spread": 0.9625776707353414
           },
           "prior_scale_sensitivity": {
             "0.5": {
-              "coverage": 0.7561064527889172,
-              "weight_own": 0.9959395191373258,
-              "prior_coverage": 0.6893911775428363
+              "coverage": 0.8110582204320762,
+              "weight_own": 0.9999522670692202,
+              "prior_coverage": 0.6338337605272794
             },
             "2.0": {
-              "coverage": 0.7561064527889172,
-              "weight_own": 0.9968426039774592,
-              "prior_coverage": 0.6912139992708713
+              "coverage": 0.8110582204320762,
+              "weight_own": 0.9999604789137772,
+              "prior_coverage": 0.6367630904430611
             }
           }
         }
       },
       "mean_abs_dev": {
-        "own": 0.044344949946489944,
-        "hier_linear_loo": 0.13966808983454596,
-        "eb_linear_joint": 0.1356272256349994,
-        "eb_log_joint": 0.058688627722539445,
-        "bayes_log": 0.04796782092375793,
-        "bayes_log_noise": 0.05605218725432466,
-        "bayes_log_spread": 0.04345841941570738,
-        "prior_linear_loo": 0.20546037697836977,
-        "prior_log": 0.2090021454926405,
-        "prior_log_noise": 0.14925364633639815,
-        "prior_log_spread": 0.17581405377401443
+        "own": 0.03941615133391907,
+        "hier_linear_loo": 0.10423685656970731,
+        "eb_linear_joint": 0.1025720435725315,
+        "eb_log_joint": 0.04465076041392875,
+        "bayes_log": 0.04354199788054702,
+        "bayes_log_noise": 0.04457819786857851,
+        "bayes_log_spread": 0.045652930004614435,
+        "prior_linear_loo": 0.24137593190724455,
+        "prior_log": 0.2071836921249952,
+        "prior_log_noise": 0.10981081641202492,
+        "prior_log_spread": 0.054179716559960546
       },
       "mean_abs_dev_prior_scale": {
         "0.5": {
-          "bayes_log": 0.04804776153930068,
-          "prior_log": 0.208952201302517
+          "bayes_log": 0.04386095742449929,
+          "prior_log": 0.20754842608874494
         },
         "2.0": {
-          "bayes_log": 0.04712458052103239,
-          "prior_log": 0.20907082655756754
+          "bayes_log": 0.04294568571382966,
+          "prior_log": 0.20630775770170667
         }
       }
     },
@@ -315,7 +316,8 @@
         "RWTH",
         "XJTU",
         "BIT",
-        "CALCE"
+        "CALCE",
+        "NASA"
       ],
       "targets": [
         "MIT",
@@ -325,292 +327,295 @@
         "CALCE"
       ],
       "q": {
-        "MIT": 0.0012490452997410745,
-        "RWTH": 0.007540384243439831,
-        "XJTU": 0.003988160330505919,
-        "BIT": 0.05932478413247228,
-        "CALCE": 0.015482494356518533,
-        "Oxford": 0.004077378692555017
+        "MIT": 0.00042275158418050363,
+        "RWTH": 0.0012058037018909521,
+        "XJTU": 0.001109261333350836,
+        "BIT": 0.023384816940312265,
+        "CALCE": 0.008427386284154608,
+        "Oxford": 0.020493530158726625,
+        "NASA": 0.02900843060342595
       },
       "covariate_noise": {
-        "MIT": 0.00011233706027269363,
-        "RWTH": 0.0005536377429962158,
-        "XJTU": 0.0021344702690839767,
-        "BIT": 0.007321537937968969,
-        "CALCE": 0.0017155557870864868,
-        "Oxford": 0.00316808745265007
+        "MIT": 0.00015003979206085205,
+        "RWTH": 0.0005361698567867279,
+        "XJTU": 0.0005497634410858154,
+        "BIT": 0.007220223546028137,
+        "CALCE": 0.0014890246093273163,
+        "Oxford": 0.0037777870893478394,
+        "NASA": 0.010807454586029053
       },
       "covariate_spread": {
-        "MIT": 0.003147220080331142,
-        "RWTH": 0.019705722062339937,
-        "XJTU": 0.00488324584362823,
-        "BIT": 0.02132791863459407,
-        "CALCE": 0.01402641605429757,
-        "Oxford": 0.005613462007645744
+        "MIT": 4.156166210183229e-05,
+        "RWTH": 0.00011973705163790043,
+        "XJTU": 0.0001617247635640454,
+        "BIT": 0.0037529032275724103,
+        "CALCE": 0.0007822702894878782,
+        "Oxford": 0.001043317501199279,
+        "NASA": 0.0017904635107817426
       },
       "per_target": {
         "MIT": {
           "coverage": {
-            "own": 0.8970193012460298,
-            "hier_linear_loo": 0.8975690202785243,
-            "prior_linear_loo": 0.9994502809675055,
-            "eb_linear_joint": 0.8974468604935255,
-            "eb_log_joint": 0.8984852186660152,
-            "bayes_log": 0.8981187393110188,
-            "bayes_log_noise": 0.8970803811385292,
-            "bayes_log_spread": 0.8974468604935255,
-            "prior_log": 0.9995724407525043,
-            "prior_log_noise": 0.9353163938431468,
-            "prior_log_spread": 0.9721475690202785
+            "own": 0.9368051118210863,
+            "hier_linear_loo": 0.9386581469648563,
+            "prior_linear_loo": 0.9968690095846645,
+            "eb_linear_joint": 0.9385303514376997,
+            "eb_log_joint": 0.9390415335463259,
+            "bayes_log": 0.9379552715654952,
+            "bayes_log_noise": 0.9357188498402556,
+            "bayes_log_spread": 0.9332907348242812,
+            "prior_log": 0.9992332268370607,
+            "prior_log_noise": 0.9079233226837061,
+            "prior_log_spread": 0.8991693290734825
           },
           "half_width_over_own": {
             "own": 1.0,
-            "hier_linear_loo": 1.0023210410356551,
-            "prior_linear_loo": 7.842653005301289,
-            "eb_linear_joint": 1.001572542506788,
-            "eb_log_joint": 1.005905806996838,
-            "bayes_log": 1.0042096650248715,
-            "bayes_log_noise": 1.0005810914076043,
-            "bayes_log_spread": 1.001482025929379,
-            "prior_log": 10.054213605212926,
-            "prior_log_noise": 1.2550671704556597,
-            "prior_log_spread": 1.868181477400768
+            "hier_linear_loo": 1.014895086695124,
+            "prior_linear_loo": 5.3444753141289585,
+            "eb_linear_joint": 1.0144474955721283,
+            "eb_log_joint": 1.022914700444089,
+            "bayes_log": 1.0104042079536266,
+            "bayes_log_noise": 0.9905409791606921,
+            "bayes_log_spread": 0.9719017700584657,
+            "prior_log": 13.30981985521636,
+            "prior_log_noise": 0.8205870384043501,
+            "prior_log_spread": 0.7751013310133076
           },
           "weight_own": {
-            "hier_linear_loo": 0.9996607980802392,
-            "eb_linear_joint": 0.9996947072339069,
-            "eb_log_joint": 0.9967939368492973,
-            "bayes_log": 0.9977122844152877,
-            "bayes_log_noise": 0.9928324992237695,
-            "bayes_log_spread": 0.9933147380645244
+            "hier_linear_loo": 0.9965714877820383,
+            "eb_linear_joint": 0.9936768972352639,
+            "eb_log_joint": 0.9891943292809856,
+            "bayes_log": 0.9951543915327598,
+            "bayes_log_noise": 0.9140384619848131,
+            "bayes_log_spread": 0.7250429204634506
           },
           "prior_scale_sensitivity": {
             "0.5": {
-              "coverage": 0.8982408990960176,
-              "weight_own": 0.9974844098565511,
-              "prior_coverage": 0.9995724407525043
+              "coverage": 0.9379552715654952,
+              "weight_own": 0.9948337392998851,
+              "prior_coverage": 0.9992332268370607
             },
             "2.0": {
-              "coverage": 0.8979965795260201,
-              "weight_own": 0.9980070251890966,
-              "prior_coverage": 0.9995724407525043
+              "coverage": 0.9377635782747604,
+              "weight_own": 0.9956570256904778,
+              "prior_coverage": 0.9992332268370607
             }
           }
         },
         "RWTH": {
           "coverage": {
-            "own": 0.8980446092208336,
-            "hier_linear_loo": 0.8980446092208336,
-            "prior_linear_loo": 0.9296776894097949,
-            "eb_linear_joint": 0.8980446092208336,
-            "eb_log_joint": 0.8980446092208336,
-            "bayes_log": 0.8980446092208336,
-            "bayes_log_noise": 0.8978652155713688,
-            "bayes_log_spread": 0.8984631944029181,
-            "prior_log": 0.9129342821264127,
-            "prior_log_noise": 0.6868384859175986,
-            "prior_log_spread": 0.9976678825569575
+            "own": 0.8842999762300927,
+            "hier_linear_loo": 0.8845971000713098,
+            "prior_linear_loo": 0.9703470406465414,
+            "eb_linear_joint": 0.8843594009983361,
+            "eb_log_joint": 0.8844188257665795,
+            "bayes_log": 0.8843594009983361,
+            "bayes_log_noise": 0.8845971000713098,
+            "bayes_log_spread": 0.884062277157119,
+            "prior_log": 0.9873425243641549,
+            "prior_log_noise": 0.9355835512241503,
+            "prior_log_spread": 0.8661159971476111
           },
           "half_width_over_own": {
             "own": 1.0,
-            "hier_linear_loo": 1.0002063907082288,
-            "prior_linear_loo": 1.1635966356649696,
-            "eb_linear_joint": 1.0000516564217972,
-            "eb_log_joint": 1.0000320668576732,
-            "bayes_log": 1.000022632901456,
-            "bayes_log_noise": 0.999134104359577,
-            "bayes_log_spread": 1.0017136684183012,
-            "prior_log": 1.0673999449940843,
-            "prior_log_noise": 0.529975334631613,
-            "prior_log_spread": 4.878457083016241
+            "hier_linear_loo": 1.0015173671671294,
+            "prior_linear_loo": 1.8799610586886564,
+            "eb_linear_joint": 1.0007154711595587,
+            "eb_log_joint": 1.0010787437731898,
+            "bayes_log": 1.0004998076377156,
+            "bayes_log_noise": 1.0018454376502808,
+            "bayes_log_spread": 0.9981136407272254,
+            "prior_log": 3.821358094229313,
+            "prior_log_noise": 1.3140294912415256,
+            "prior_log_spread": 0.9268523088172979
           },
           "weight_own": {
-            "hier_linear_loo": 0.9987384171600485,
-            "eb_linear_joint": 0.9972648625584516,
-            "eb_log_joint": 0.9991727516427604,
-            "bayes_log": 0.9994096529392223,
-            "bayes_log_noise": 0.9981369697634728,
-            "bayes_log_spread": 0.9982642529404977
+            "hier_linear_loo": 0.9982756428228874,
+            "eb_linear_joint": 0.9952826573210355,
+            "eb_log_joint": 0.9989717778231479,
+            "bayes_log": 0.9995406602587256,
+            "bayes_log_noise": 0.990102960683587,
+            "bayes_log_spread": 0.9182000226433787
           },
           "prior_scale_sensitivity": {
             "0.5": {
-              "coverage": 0.8980446092208336,
-              "weight_own": 0.9993507078987414,
-              "prior_coverage": 0.9123363032948634
+              "coverage": 0.8843594009983361,
+              "weight_own": 0.9995100808197767,
+              "prior_coverage": 0.9872830995959115
             },
             "2.0": {
-              "coverage": 0.8980446092208336,
-              "weight_own": 0.9994858364512608,
-              "prior_coverage": 0.913592058841117
+              "coverage": 0.8843594009983361,
+              "weight_own": 0.9995885215457967,
+              "prior_coverage": 0.9873425243641549
             }
           }
         },
         "XJTU": {
           "coverage": {
-            "own": 0.705177743431221,
-            "hier_linear_loo": 0.7268160741885626,
-            "prior_linear_loo": 0.8829211746522411,
-            "eb_linear_joint": 0.7217928902627512,
-            "eb_log_joint": 0.7148377125193199,
-            "bayes_log": 0.7121329211746522,
-            "bayes_log_noise": 0.7422720247295209,
-            "bayes_log_spread": 0.6955177743431221,
-            "prior_log": 0.8906491499227203,
-            "prior_log_noise": 0.9783616692426584,
-            "prior_log_spread": 0.5309119010819165
+            "own": 0.7284856571047365,
+            "hier_linear_loo": 0.7311541027351568,
+            "prior_linear_loo": 0.8158772515010007,
+            "eb_linear_joint": 0.7304869913275517,
+            "eb_log_joint": 0.7311541027351568,
+            "bayes_log": 0.7291527685123416,
+            "bayes_log_noise": 0.733822548365577,
+            "bayes_log_spread": 0.7558372248165444,
+            "prior_log": 0.9773182121414277,
+            "prior_log_noise": 0.8258839226150767,
+            "prior_log_spread": 0.829219479653102
           },
           "half_width_over_own": {
             "own": 1.0,
-            "hier_linear_loo": 1.0691339960100898,
-            "prior_linear_loo": 2.230167984159544,
-            "eb_linear_joint": 1.0540174711464996,
-            "eb_log_joint": 1.0312530223537126,
-            "bayes_log": 1.0221794255861807,
-            "bayes_log_noise": 1.1188094049207833,
-            "bayes_log_spread": 0.9723844428731643,
-            "prior_log": 2.357652004580408,
-            "prior_log_noise": 5.196266378575861,
-            "prior_log_spread": 0.6176109029740836
+            "hier_linear_loo": 1.0249666989582114,
+            "prior_linear_loo": 1.4166977068439404,
+            "eb_linear_joint": 1.0166243159801454,
+            "eb_log_joint": 1.022537150183081,
+            "bayes_log": 1.0104326381694848,
+            "bayes_log_noise": 1.043377435151199,
+            "bayes_log_spread": 1.140195031899434,
+            "prior_log": 4.214099062322046,
+            "prior_log_noise": 1.4939643499461455,
+            "prior_log_spread": 1.5374542196368988
           },
           "weight_own": {
-            "hier_linear_loo": 0.9438011743921929,
-            "eb_linear_joint": 0.94169101028154,
-            "eb_log_joint": 0.9544556343462476,
-            "bayes_log": 0.9675348007617872,
-            "bayes_log_noise": 0.9087542659957554,
-            "bayes_log_spread": 0.9137063163684345
+            "hier_linear_loo": 0.940084385999365,
+            "eb_linear_joint": 0.934004678661442,
+            "eb_log_joint": 0.980312262206123,
+            "bayes_log": 0.9911406014871806,
+            "bayes_log_noise": 0.8599430972244126,
+            "bayes_log_spread": 0.6388935247181099
           },
           "prior_scale_sensitivity": {
             "0.5": {
-              "coverage": 0.7129057187017002,
-              "weight_own": 0.9644358709527023,
-              "prior_coverage": 0.8906491499227203
+              "coverage": 0.7298198799199467,
+              "weight_own": 0.9905575542202605,
+              "prior_coverage": 0.9759839893262174
             },
             "2.0": {
-              "coverage": 0.7113601236476044,
-              "weight_own": 0.9715963205206668,
-              "prior_coverage": 0.8910355486862442
+              "coverage": 0.7291527685123416,
+              "weight_own": 0.992055818917059,
+              "prior_coverage": 0.9779853235490327
             }
           }
         },
         "BIT": {
           "coverage": {
-            "own": 0.8768115942028986,
-            "hier_linear_loo": 0.4577294685990338,
-            "prior_linear_loo": 0.3466183574879227,
-            "eb_linear_joint": 0.4806763285024155,
-            "eb_log_joint": 0.8683574879227053,
-            "bayes_log": 0.8719806763285024,
-            "bayes_log_noise": 0.8731884057971014,
-            "bayes_log_spread": 0.8719806763285024,
-            "prior_log": 0.24758454106280192,
-            "prior_log_noise": 0.7439613526570048,
-            "prior_log_spread": 0.5978260869565217
+            "own": 0.859608745684695,
+            "hier_linear_loo": 0.27502876869965476,
+            "prior_linear_loo": 0.27387802071346373,
+            "eb_linear_joint": 0.2773302646720368,
+            "eb_log_joint": 0.8262370540851554,
+            "bayes_log": 0.8457997698504027,
+            "bayes_log_noise": 0.859608745684695,
+            "bayes_log_spread": 0.8757192174913694,
+            "prior_log": 0.4579976985040276,
+            "prior_log_noise": 0.859608745684695,
+            "prior_log_spread": 0.8883774453394706
           },
           "half_width_over_own": {
             "own": 1.0,
-            "hier_linear_loo": 0.16548005686126577,
-            "prior_linear_loo": 0.11695824942335091,
-            "eb_linear_joint": 0.17784247985639648,
-            "eb_log_joint": 0.8296738081093287,
-            "bayes_log": 0.8753718916626388,
-            "bayes_log_noise": 0.9190664284958585,
-            "bayes_log_spread": 0.8574410055975982,
-            "prior_log": 0.08295832192109782,
-            "prior_log_noise": 0.3481717828417976,
-            "prior_log_spread": 0.23417466381469126
+            "hier_linear_loo": 0.05986736688329975,
+            "prior_linear_loo": 0.05914709182611395,
+            "eb_linear_joint": 0.060104305843964444,
+            "eb_log_joint": 0.5674106563816715,
+            "bayes_log": 0.7539332831494067,
+            "bayes_log_noise": 0.9915960067041404,
+            "bayes_log_spread": 1.6973745773976647,
+            "prior_log": 0.11316789053691886,
+            "prior_log_noise": 0.9851405911804352,
+            "prior_log_spread": 2.1831516442533268
           },
           "weight_own": {
-            "hier_linear_loo": 0.0549484861913141,
-            "eb_linear_joint": 0.05552987134983034,
-            "eb_log_joint": 0.9077453289384427,
-            "bayes_log": 0.9342218019259596,
-            "bayes_log_noise": 0.8315891357978165,
-            "bayes_log_spread": 0.8392597055403501
+            "hier_linear_loo": 0.0007655554347850177,
+            "eb_linear_joint": 0.000765695441414595,
+            "eb_log_joint": 0.7042994736440993,
+            "bayes_log": 0.8492679649396222,
+            "bayes_log_noise": 0.3183591108954415,
+            "bayes_log_spread": 0.1647438546074824
           },
           "prior_scale_sensitivity": {
             "0.5": {
-              "coverage": 0.8719806763285024,
-              "weight_own": 0.9282299023478802,
-              "prior_coverage": 0.24758454106280192
+              "coverage": 0.8446490218642118,
+              "weight_own": 0.8411118272081298,
+              "prior_coverage": 0.4579976985040276
             },
             "2.0": {
-              "coverage": 0.8719806763285024,
-              "weight_own": 0.9421852099597754,
-              "prior_coverage": 0.24758454106280192
+              "coverage": 0.8481012658227848,
+              "weight_own": 0.8626621900349408,
+              "prior_coverage": 0.4579976985040276
             }
           }
         },
         "CALCE": {
           "coverage": {
-            "own": 0.8870139398385913,
-            "hier_linear_loo": 0.8749082905355833,
-            "prior_linear_loo": 0.528980190755686,
-            "eb_linear_joint": 0.8782098312545855,
-            "eb_log_joint": 0.8859134262655907,
-            "bayes_log": 0.8862802641232576,
-            "bayes_log_noise": 0.8859134262655907,
-            "bayes_log_spread": 0.8862802641232576,
-            "prior_log": 0.6148202494497432,
-            "prior_log_noise": 0.7909024211298606,
-            "prior_log_spread": 0.8462949376375642
+            "own": 0.8649155722326454,
+            "hier_linear_loo": 0.5347091932457786,
+            "prior_linear_loo": 0.3804878048780488,
+            "eb_linear_joint": 0.5849906191369606,
+            "eb_log_joint": 0.8592870544090057,
+            "bayes_log": 0.8611632270168855,
+            "bayes_log_noise": 0.8378986866791744,
+            "bayes_log_spread": 0.8649155722326454,
+            "prior_log": 0.6551594746716698,
+            "prior_log_noise": 0.6878048780487804,
+            "prior_log_spread": 0.8592870544090057
           },
           "half_width_over_own": {
             "own": 1.0,
-            "hier_linear_loo": 0.9415039048796223,
-            "prior_linear_loo": 0.3344436984589984,
-            "eb_linear_joint": 0.9603186171865816,
-            "eb_log_joint": 0.9964928693592066,
-            "bayes_log": 0.9974949813502642,
-            "bayes_log_noise": 0.9965992956106242,
-            "bayes_log_spread": 0.9977805640984124,
-            "prior_log": 0.43202578538315434,
-            "prior_log_noise": 0.6754031773191758,
-            "prior_log_spread": 0.798849468537799
+            "hier_linear_loo": 0.23422718870816614,
+            "prior_linear_loo": 0.12236941055362564,
+            "eb_linear_joint": 0.2836460649766116,
+            "eb_log_joint": 0.9704771399353,
+            "bayes_log": 0.9871241087587819,
+            "bayes_log_noise": 0.8704029746921192,
+            "bayes_log_spread": 1.0002313982050273,
+            "prior_log": 0.3665718354150698,
+            "prior_log_noise": 0.4223400031576725,
+            "prior_log_spread": 0.9744892638081853
           },
           "weight_own": {
-            "hier_linear_loo": 0.9121094714527708,
-            "eb_linear_joint": 0.9212320052147983,
-            "eb_log_joint": 0.994838507053012,
-            "bayes_log": 0.996317247704728,
-            "bayes_log_noise": 0.9885288967415627,
-            "bayes_log_spread": 0.9892913303553332
+            "hier_linear_loo": 0.12745428372671289,
+            "eb_linear_joint": 0.1423144961256695,
+            "eb_log_joint": 0.9665456526436799,
+            "bayes_log": 0.9848633551690292,
+            "bayes_log_noise": 0.7919441198266229,
+            "bayes_log_spread": 0.5510140242293821
           },
           "prior_scale_sensitivity": {
             "0.5": {
-              "coverage": 0.8859134262655907,
-              "weight_own": 0.9959511414653719,
-              "prior_coverage": 0.6137197358767424
+              "coverage": 0.8611632270168855,
+              "weight_own": 0.9838757137549591,
+              "prior_coverage": 0.6532833020637898
             },
             "2.0": {
-              "coverage": 0.8862802641232576,
-              "weight_own": 0.9967910777113159,
-              "prior_coverage": 0.6159207630227439
+              "coverage": 0.8619136960600375,
+              "weight_own": 0.9864170135091511,
+              "prior_coverage": 0.6574108818011257
             }
           }
         }
       },
       "mean_abs_dev": {
-        "own": 0.047186562412085166,
-        "hier_linear_loo": 0.1289865074354925,
-        "eb_linear_joint": 0.12476589605317775,
-        "eb_log_joint": 0.04687230908110709,
-        "bayes_log": 0.0466885579683471,
-        "bayes_log_noise": 0.04073610929957783,
-        "bayes_log_spread": 0.050062246061734886,
-        "prior_linear_loo": 0.21412164949629015,
-        "prior_log": 0.2118905564887303,
-        "prior_log_noise": 0.11839516067626825,
-        "prior_log_spread": 0.1789565051802467
+        "own": 0.059899032113783356,
+        "hier_linear_loo": 0.24263379644259125,
+        "eb_linear_joint": 0.2322726150605629,
+        "eb_log_joint": 0.06758889931008574,
+        "bayes_log": 0.06349602103750587,
+        "bayes_log_noise": 0.06395835380789987,
+        "bayes_log_spread": 0.050551288625320615,
+        "prior_linear_loo": 0.2793945946277385,
+        "prior_log": 0.19014735803338917,
+        "prior_log_noise": 0.07404186551186084,
+        "prior_log_spread": 0.031566138875465645
       },
       "mean_abs_dev_prior_scale": {
         "0.5": {
-          "bayes_log": 0.04658293407747114,
-          "prior_log": 0.21199106343702062
+          "bayes_log": 0.06359274835322304,
+          "prior_log": 0.19024386303827445
         },
         "2.0": {
-          "bayes_log": 0.04686754943075642,
-          "prior_log": 0.21172472936436626
+          "bayes_log": 0.0628472893762521,
+          "prior_log": 0.18983049888901898
         }
       }
     },
@@ -620,7 +625,8 @@
         "RWTH",
         "XJTU",
         "BIT",
-        "CALCE"
+        "CALCE",
+        "NASA"
       ],
       "targets": [
         "MIT",
@@ -630,292 +636,295 @@
         "CALCE"
       ],
       "q": {
-        "MIT": 0.0013320718695472298,
-        "RWTH": 0.007718467140106152,
-        "XJTU": 0.003347784609736092,
-        "BIT": 0.08909075161448579,
-        "CALCE": 0.02047770270766252,
-        "Oxford": 0.007381715990889553
+        "MIT": 0.0003722781077634339,
+        "RWTH": 0.0013270005228561022,
+        "XJTU": 0.0012492648770624731,
+        "BIT": 0.038795156440814355,
+        "CALCE": 0.009191423614560825,
+        "Oxford": 0.00285265355237893,
+        "NASA": 0.04238069490814694
       },
       "covariate_noise": {
-        "MIT": 0.00011894851922988892,
-        "RWTH": 0.0005633831024169922,
-        "XJTU": 0.0005543157458305359,
-        "BIT": 0.006981740705668926,
-        "CALCE": 0.001908324658870697,
-        "Oxford": 0.0041494593024253845
+        "MIT": 0.0001560896635055542,
+        "RWTH": 0.0005791187286376953,
+        "XJTU": 0.0005353391170501709,
+        "BIT": 0.006535932421684265,
+        "CALCE": 0.0016176551580429077,
+        "Oxford": 0.0028592944145202637,
+        "NASA": 0.016468791291117668
       },
       "covariate_spread": {
-        "MIT": 0.003467507338522927,
-        "RWTH": 0.0194124850536806,
-        "XJTU": 0.005027700663923747,
-        "BIT": 0.020384348358176537,
-        "CALCE": 0.01659730775614725,
-        "Oxford": 0.0026075553586613377
+        "MIT": 4.6452348305028565e-05,
+        "RWTH": 0.00011725911468770375,
+        "XJTU": 0.0001681101371666391,
+        "BIT": 0.004871299260318639,
+        "CALCE": 0.0007877925063582757,
+        "Oxford": 0.0004188958043917626,
+        "NASA": 0.0027718849544636696
       },
       "per_target": {
         "MIT": {
           "coverage": {
-            "own": 0.8826275608282529,
-            "hier_linear_loo": 0.8827374086889658,
-            "prior_linear_loo": 0.9971439556214643,
-            "eb_linear_joint": 0.8827374086889658,
-            "eb_log_joint": 0.8829021804800351,
-            "bayes_log": 0.8827923326193222,
-            "bayes_log_noise": 0.8826275608282529,
-            "bayes_log_spread": 0.8826275608282529,
-            "prior_log": 0.9978579667160982,
-            "prior_log_noise": 0.8206733673861701,
-            "prior_log_spread": 0.9314000109847861
+            "own": 0.8990820357889844,
+            "hier_linear_loo": 0.8991401347896816,
+            "prior_linear_loo": 0.9998838019986056,
+            "eb_linear_joint": 0.8990820357889844,
+            "eb_log_joint": 0.9012316988147804,
+            "bayes_log": 0.9006507088078085,
+            "bayes_log_noise": 0.8975714617708576,
+            "bayes_log_spread": 0.9022193818266325,
+            "prior_log": 0.9998838019986056,
+            "prior_log_noise": 0.8846734836160818,
+            "prior_log_spread": 0.9251684871020218
           },
           "half_width_over_own": {
             "own": 1.0,
-            "hier_linear_loo": 1.0004580019503728,
-            "prior_linear_loo": 9.224074593158916,
-            "eb_linear_joint": 1.000497634270343,
-            "eb_log_joint": 1.001293060565878,
-            "bayes_log": 1.0008942161943413,
-            "bayes_log_noise": 1.0001003707168825,
-            "bayes_log_spread": 1.000131738596479,
-            "prior_log": 11.12855255979138,
-            "prior_log_noise": 0.7782477834275624,
-            "prior_log_spread": 1.3645806812065857
+            "hier_linear_loo": 1.0011568220951197,
+            "prior_linear_loo": 17.195355725499226,
+            "eb_linear_joint": 1.000984144179077,
+            "eb_log_joint": 1.0142951729837049,
+            "bayes_log": 1.010314692234862,
+            "bayes_log_noise": 0.9927069484975449,
+            "bayes_log_spread": 1.0190424705453394,
+            "prior_log": 19.049022150278958,
+            "prior_log_noise": 0.9187238048020206,
+            "prior_log_spread": 1.191720096360274
           },
           "weight_own": {
-            "hier_linear_loo": 0.9999443096064871,
-            "eb_linear_joint": 0.9999072831885185,
-            "eb_log_joint": 0.9993265723617926,
-            "bayes_log": 0.9995341935798421,
-            "bayes_log_noise": 0.9728616808519884,
-            "bayes_log_spread": 0.9987878916760711
+            "hier_linear_loo": 0.9999285707511013,
+            "eb_linear_joint": 0.9999156196311233,
+            "eb_log_joint": 0.9941747417169585,
+            "bayes_log": 0.9957926453955529,
+            "bayes_log_noise": 0.9106609757103669,
+            "bayes_log_spread": 0.7942329597387968
           },
           "prior_scale_sensitivity": {
             "0.5": {
-              "coverage": 0.8827923326193222,
-              "weight_own": 0.9994960498214326,
-              "prior_coverage": 0.9978579667160982
+              "coverage": 0.9006507088078085,
+              "weight_own": 0.9955477768366329,
+              "prior_coverage": 0.9998838019986056
             },
             "2.0": {
-              "coverage": 0.8827923326193222,
-              "weight_own": 0.9995901452967316,
-              "prior_coverage": 0.9977481188553853
+              "coverage": 0.9005345108064141,
+              "weight_own": 0.9962087104892301,
+              "prior_coverage": 0.9998838019986056
             }
           }
         },
         "RWTH": {
           "coverage": {
-            "own": 0.8789150218650278,
-            "hier_linear_loo": 0.8790332112043494,
-            "prior_linear_loo": 0.9529606429500059,
-            "eb_linear_joint": 0.8789150218650278,
-            "eb_log_joint": 0.8789150218650278,
-            "bayes_log": 0.8789150218650278,
-            "bayes_log_noise": 0.8786195485167237,
-            "bayes_log_spread": 0.8792695898829925,
-            "prior_log": 0.9260725682543435,
-            "prior_log_noise": 0.7854863491313083,
-            "prior_log_spread": 0.9989953906157665
+            "own": 0.9208181060460345,
+            "hier_linear_loo": 0.921010450727704,
+            "prior_linear_loo": 0.9898698467654036,
+            "eb_linear_joint": 0.921010450727704,
+            "eb_log_joint": 0.9212027954093736,
+            "bayes_log": 0.9210745656215938,
+            "bayes_log_noise": 0.9217157145604924,
+            "bayes_log_spread": 0.9188305443354491,
+            "prior_log": 0.9889081233570558,
+            "prior_log_noise": 0.9605052253638521,
+            "prior_log_spread": 0.8543950759761493
           },
           "half_width_over_own": {
             "own": 1.0,
-            "hier_linear_loo": 1.0002119590655847,
-            "prior_linear_loo": 1.42310568162947,
-            "eb_linear_joint": 1.0001152941328144,
-            "eb_log_joint": 1.0000411386992958,
-            "bayes_log": 1.0000284516232512,
-            "bayes_log_noise": 0.9983376794842763,
-            "bayes_log_spread": 1.0005448143889186,
-            "prior_log": 1.2278436909735368,
-            "prior_log_noise": 0.73846457442976,
-            "prior_log_spread": 6.325308187286097
+            "hier_linear_loo": 1.0005682547643289,
+            "prior_linear_loo": 4.9226417583600455,
+            "eb_linear_joint": 1.0005301471695012,
+            "eb_log_joint": 1.0014125568437344,
+            "bayes_log": 1.0010220155623741,
+            "bayes_log_noise": 1.0051701803544408,
+            "bayes_log_spread": 0.9884598037265468,
+            "prior_log": 4.205385363972162,
+            "prior_log_noise": 1.3675520066507294,
+            "prior_log_spread": 0.746734049551296
           },
           "weight_own": {
-            "hier_linear_loo": 0.9994990398976246,
-            "eb_linear_joint": 0.9988339458722553,
-            "eb_log_joint": 0.9997460586340949,
-            "bayes_log": 0.9998243510315454,
-            "bayes_log_noise": 0.9885172658220288,
-            "bayes_log_spread": 0.9995425631233353
+            "hier_linear_loo": 0.9998551346772573,
+            "eb_linear_joint": 0.9997923063691974,
+            "eb_log_joint": 0.998788971755214,
+            "bayes_log": 0.9991253651223921,
+            "bayes_log_noise": 0.9789792621251177,
+            "bayes_log_spread": 0.9380178007221464
           },
           "prior_scale_sensitivity": {
             "0.5": {
-              "coverage": 0.8789150218650278,
-              "weight_own": 0.9998099618102414,
-              "prior_coverage": 0.9260725682543435
+              "coverage": 0.9210745656215938,
+              "weight_own": 0.9990742248102333,
+              "prior_coverage": 0.9889081233570558
             },
             "2.0": {
-              "coverage": 0.8789150218650278,
-              "weight_own": 0.9998454556600094,
-              "prior_coverage": 0.9260725682543435
+              "coverage": 0.9210745656215938,
+              "weight_own": 0.9992121630873709,
+              "prior_coverage": 0.9889081233570558
             }
           }
         },
         "XJTU": {
           "coverage": {
-            "own": 0.733852140077821,
-            "hier_linear_loo": 0.7879377431906615,
-            "prior_linear_loo": 0.9766536964980544,
-            "eb_linear_joint": 0.7770428015564202,
-            "eb_log_joint": 0.7505836575875486,
-            "bayes_log": 0.7431906614785992,
-            "bayes_log_noise": 0.8295719844357977,
-            "bayes_log_spread": 0.7295719844357976,
-            "prior_log": 0.9824902723735408,
-            "prior_log_noise": 0.9334630350194553,
-            "prior_log_spread": 0.6038910505836576
+            "own": 0.8578458173865501,
+            "hier_linear_loo": 0.8578458173865501,
+            "prior_linear_loo": 0.9950792782941498,
+            "eb_linear_joint": 0.8578458173865501,
+            "eb_log_joint": 0.8583925642427556,
+            "bayes_log": 0.8583925642427556,
+            "bayes_log_noise": 0.8600328048113723,
+            "bayes_log_spread": 0.8687807545106616,
+            "prior_log": 0.9945325314379442,
+            "prior_log_noise": 0.9037725533078185,
+            "prior_log_spread": 0.9092400218698743
           },
           "half_width_over_own": {
             "own": 1.0,
-            "hier_linear_loo": 1.176309945258805,
-            "prior_linear_loo": 3.0515264957011956,
-            "eb_linear_joint": 1.1332550102101473,
-            "eb_log_joint": 1.0554980560208889,
-            "bayes_log": 1.0381290734554696,
-            "bayes_log_noise": 1.3588099016292077,
-            "bayes_log_spread": 0.9823363489529389,
-            "prior_log": 3.4615049543025886,
-            "prior_log_noise": 2.002525276258966,
-            "prior_log_spread": 0.7364903488287085
+            "hier_linear_loo": 1.0028606292000155,
+            "prior_linear_loo": 4.775152749921772,
+            "eb_linear_joint": 1.0022908400617625,
+            "eb_log_joint": 1.006534928118851,
+            "bayes_log": 1.0047248589034918,
+            "bayes_log_noise": 1.0174184305165654,
+            "bayes_log_spread": 1.0498898802501528,
+            "prior_log": 4.517055663238166,
+            "prior_log_noise": 1.3069025697736263,
+            "prior_log_spread": 1.3665598695501358
           },
           "weight_own": {
-            "hier_linear_loo": 0.9140591429707353,
-            "eb_linear_joint": 0.9131043724974021,
-            "eb_log_joint": 0.9458418072118204,
-            "bayes_log": 0.9624809442839477,
-            "bayes_log_noise": 0.5077533605499983,
-            "bayes_log_spread": 0.910857654432987
+            "hier_linear_loo": 0.9992422480917958,
+            "eb_linear_joint": 0.9991740558457918,
+            "eb_log_joint": 0.9946868576196978,
+            "bayes_log": 0.9961625498204019,
+            "bayes_log_noise": 0.9174994850610994,
+            "bayes_log_spread": 0.806615414271553
           },
           "prior_scale_sensitivity": {
             "0.5": {
-              "coverage": 0.7439688715953308,
-              "weight_own": 0.959561111036289,
-              "prior_coverage": 0.9824902723735408
+              "coverage": 0.8583925642427556,
+              "weight_own": 0.9959390948687856,
+              "prior_coverage": 0.9945325314379442
             },
             "2.0": {
-              "coverage": 0.7428015564202335,
-              "weight_own": 0.9668251117043052,
-              "prior_coverage": 0.9824902723735408
+              "coverage": 0.8583925642427556,
+              "weight_own": 0.9965421836110636,
+              "prior_coverage": 0.9950792782941498
             }
           }
         },
         "BIT": {
           "coverage": {
-            "own": 0.8947368421052632,
-            "hier_linear_loo": 0.521181001283697,
-            "prior_linear_loo": 0.3594351732991014,
-            "eb_linear_joint": 0.5571245186136072,
-            "eb_log_joint": 0.8870346598202824,
-            "bayes_log": 0.8908857509627728,
-            "bayes_log_noise": 0.8908857509627728,
-            "bayes_log_spread": 0.8870346598202824,
-            "prior_log": 0.2631578947368421,
-            "prior_log_noise": 0.8754813863928113,
-            "prior_log_spread": 0.6020539152759948
+            "own": 0.8964326812428078,
+            "hier_linear_loo": 0.7180667433831991,
+            "prior_linear_loo": 0.5799769850402762,
+            "eb_linear_joint": 0.7353279631760644,
+            "eb_log_joint": 0.8906789413118527,
+            "bayes_log": 0.8918296892980437,
+            "bayes_log_noise": 0.8929804372842347,
+            "bayes_log_spread": 0.9010356731875719,
+            "prior_log": 0.46490218642117376,
+            "prior_log_noise": 0.8745684695051784,
+            "prior_log_spread": 0.9148446490218642
           },
           "half_width_over_own": {
             "own": 1.0,
-            "hier_linear_loo": 0.1299072410413271,
-            "prior_linear_loo": 0.08181475492778213,
-            "eb_linear_joint": 0.14313988138750972,
-            "eb_log_joint": 0.9370110990517609,
-            "bayes_log": 0.9559703466499632,
-            "bayes_log_noise": 0.9785812923559569,
-            "bayes_log_spread": 0.9443207848034072,
-            "prior_log": 0.057959243828327345,
-            "prior_log_noise": 0.7907832719927731,
-            "prior_log_spread": 0.16214256399685964
+            "hier_linear_loo": 0.1792307170121457,
+            "prior_linear_loo": 0.10338374236699989,
+            "eb_linear_joint": 0.19584472682227674,
+            "eb_log_joint": 0.8735754650759423,
+            "bayes_log": 0.9069953473355434,
+            "bayes_log_noise": 0.909475821600289,
+            "bayes_log_spread": 1.275191680678965,
+            "prior_log": 0.07228279849941371,
+            "prior_log_noise": 0.65108033983904,
+            "prior_log_spread": 1.845828147200225
           },
           "weight_own": {
-            "hier_linear_loo": 0.052377759685914314,
-            "eb_linear_joint": 0.05298166829189061,
-            "eb_log_joint": 0.9715153473238697,
-            "bayes_log": 0.9802855165563236,
-            "bayes_log_noise": 0.6278902510136743,
-            "bayes_log_spread": 0.9511946757846265
+            "hier_linear_loo": 0.08459245970553353,
+            "eb_linear_joint": 0.08461033650659214,
+            "eb_log_joint": 0.9388353666922318,
+            "bayes_log": 0.955756800956077,
+            "bayes_log_noise": 0.5454268290898748,
+            "bayes_log_spread": 0.3561944305907206
           },
           "prior_scale_sensitivity": {
             "0.5": {
-              "coverage": 0.8908857509627728,
-              "weight_own": 0.9787133287757459,
-              "prior_coverage": 0.2631578947368421
+              "coverage": 0.8918296892980437,
+              "weight_own": 0.9533209383679847,
+              "prior_coverage": 0.4614499424626007
             },
             "2.0": {
-              "coverage": 0.8908857509627728,
-              "weight_own": 0.9826089616652749,
-              "prior_coverage": 0.2631578947368421
+              "coverage": 0.8929804372842347,
+              "weight_own": 0.9599494174707406,
+              "prior_coverage": 0.4672036823935558
             }
           }
         },
         "CALCE": {
           "coverage": {
-            "own": 0.9473293768545994,
-            "hier_linear_loo": 0.9161721068249258,
-            "prior_linear_loo": 0.6428041543026706,
-            "eb_linear_joint": 0.9239614243323442,
-            "eb_log_joint": 0.9458456973293768,
-            "bayes_log": 0.9465875370919882,
-            "bayes_log_noise": 0.9491839762611276,
-            "bayes_log_spread": 0.9473293768545994,
-            "prior_log": 0.7329376854599406,
-            "prior_log_noise": 0.9506676557863502,
-            "prior_log_spread": 0.94473293768546
+            "own": 0.9078409513192122,
+            "hier_linear_loo": 0.9063545150501672,
+            "prior_linear_loo": 0.4228911185432925,
+            "eb_linear_joint": 0.9078409513192122,
+            "eb_log_joint": 0.9078409513192122,
+            "bayes_log": 0.9078409513192122,
+            "bayes_log_noise": 0.907469342251951,
+            "bayes_log_spread": 0.9078409513192122,
+            "prior_log": 0.7614269788182831,
+            "prior_log_noise": 0.8082497212931996,
+            "prior_log_spread": 0.8810850984764028
           },
           "half_width_over_own": {
             "own": 1.0,
-            "hier_linear_loo": 0.7753411309431676,
-            "prior_linear_loo": 0.27566863516908857,
-            "eb_linear_joint": 0.820880428620476,
-            "eb_log_joint": 0.9901864040322816,
-            "bayes_log": 0.9932003459893265,
-            "bayes_log_noise": 1.0221359227732951,
-            "bayes_log_spread": 0.9990852574585763,
-            "prior_log": 0.36194748406848565,
-            "prior_log_noise": 1.074565968602724,
-            "prior_log_spread": 0.9636233036650499
+            "hier_linear_loo": 0.993851259772977,
+            "prior_linear_loo": 0.11210069567374535,
+            "eb_linear_joint": 0.9999366393026916,
+            "eb_log_joint": 0.9999882378107106,
+            "bayes_log": 0.9999915304963057,
+            "bayes_log_noise": 0.9998804938172263,
+            "bayes_log_spread": 0.9999231671808905,
+            "prior_log": 0.40853029714707034,
+            "prior_log_noise": 0.501541679052383,
+            "prior_log_spread": 0.8079033538502584
           },
           "weight_own": {
-            "hier_linear_loo": 0.6898396507939746,
-            "eb_linear_joint": 0.6942367162397405,
-            "eb_log_joint": 0.9878803204622482,
-            "bayes_log": 0.9916152817227883,
-            "bayes_log_noise": 0.7642660690931506,
-            "bayes_log_spread": 0.9786416259167511
+            "hier_linear_loo": 0.9930749577152911,
+            "eb_linear_joint": 0.9998699241537825,
+            "eb_log_joint": 0.9999847196081616,
+            "bayes_log": 0.999988964238177,
+            "bayes_log_noise": 0.9997245048175541,
+            "bayes_log_spread": 0.9987326143124495
           },
           "prior_scale_sensitivity": {
             "0.5": {
-              "coverage": 0.9462166172106825,
-              "weight_own": 0.9909361235150478,
-              "prior_coverage": 0.732566765578635
+              "coverage": 0.9078409513192122,
+              "weight_own": 0.9999883181963005,
+              "prior_coverage": 0.7614269788182831
             },
             "2.0": {
-              "coverage": 0.9465875370919882,
-              "weight_own": 0.9926146002475109,
-              "prior_coverage": 0.7329376854599406
+              "coverage": 0.9078409513192122,
+              "weight_own": 0.9999900604171861,
+              "prior_coverage": 0.7629134150873281
             }
           }
         }
       },
       "mean_abs_dev": {
-        "own": 0.05143956239564693,
-        "hier_linear_loo": 0.10905654849145044,
-        "eb_linear_joint": 0.10562833472166464,
-        "eb_log_joint": 0.0492820355152966,
-        "bayes_log": 0.05016075403325324,
-        "bayes_log_noise": 0.03349582630351611,
-        "bayes_log_spread": 0.053765116377454805,
-        "prior_linear_loo": 0.20490379349355053,
-        "prior_log": 0.20206504542943993,
-        "prior_log_noise": 0.060497917579103146,
-        "prior_log_spread": 0.153836674685272
+        "own": 0.015059704589380885,
+        "hier_linear_loo": 0.0504624540436881,
+        "eb_linear_joint": 0.04731911713906347,
+        "eb_log_joint": 0.016240787997751572,
+        "bayes_log": 0.015868794441563038,
+        "bayes_log_noise": 0.015720070589195757,
+        "bayes_log_spread": 0.012229159231640807,
+        "prior_linear_loo": 0.21639296469491803,
+        "prior_log": 0.17139905831082974,
+        "prior_log_noise": 0.03935722085144215,
+        "prior_log_spread": 0.022754596708241648
       },
       "mean_abs_dev_prior_scale": {
         "0.5": {
-          "bayes_log": 0.04993092803364581,
-          "prior_log": 0.20213922940570103
+          "bayes_log": 0.015868794441563038,
+          "prior_log": 0.17208950710254434
         },
         "2.0": {
-          "bayes_log": 0.05023857504492639,
-          "prior_log": 0.20204307585729736
+          "bayes_log": 0.015615405244045966,
+          "prior_log": 0.17075082123378543
         }
       }
     },
@@ -925,7 +934,8 @@
         "RWTH",
         "XJTU",
         "BIT",
-        "CALCE"
+        "CALCE",
+        "NASA"
       ],
       "targets": [
         "MIT",
@@ -935,295 +945,295 @@
         "CALCE"
       ],
       "q": {
-        "MIT": 0.001589869165427459,
-        "RWTH": 0.008741912685786125,
-        "XJTU": 0.004174738203119794,
-        "BIT": 0.0773834946945574,
-        "CALCE": 0.02504762242684997,
-        "Oxford": 0.004941102229701034,
-        "NASA": 0.017488620697042427
+        "MIT": 0.0003187223204472063,
+        "RWTH": 0.0012935672454631676,
+        "XJTU": 0.0014715838822026836,
+        "BIT": 0.05465375614471478,
+        "CALCE": 0.01639361851086485,
+        "Oxford": 0.0035889466325270724,
+        "NASA": 0.008174368349665945
       },
       "covariate_noise": {
-        "MIT": 0.00015593413263559341,
-        "RWTH": 0.0006008148193359375,
-        "XJTU": 0.0016611367464065552,
-        "BIT": 0.006464123725891113,
-        "CALCE": 0.0020607709884643555,
+        "MIT": 0.00012926757335662842,
+        "RWTH": 0.0005771443247795105,
+        "XJTU": 0.0010576248168945312,
+        "BIT": 0.005958829075098038,
+        "CALCE": 0.0020292773842811584,
         "Oxford": 0.0031680911779403687,
-        "NASA": 0.005175657570362091
+        "NASA": 0.00284374225884676
       },
       "covariate_spread": {
-        "MIT": 0.0032840722410045335,
-        "RWTH": 0.019551997686870153,
-        "XJTU": 0.005062932589799579,
-        "BIT": 0.022218869311733343,
-        "CALCE": 0.012143219432077097,
-        "Oxford": 0.005275518691988857,
-        "NASA": 0.01122385487814283
+        "MIT": 3.4133433921990584e-05,
+        "RWTH": 0.00011591724502046332,
+        "XJTU": 0.0002121676970584855,
+        "BIT": 0.004877734251152907,
+        "CALCE": 0.0010448651906333176,
+        "Oxford": 0.0003596732518470803,
+        "NASA": 0.00043912681920684474
       },
       "per_target": {
         "MIT": {
           "coverage": {
-            "own": 0.8884966908288686,
-            "hier_linear_loo": 0.8884966908288686,
-            "prior_linear_loo": 0.9997478726757012,
-            "eb_linear_joint": 0.8884966908288686,
-            "eb_log_joint": 0.8884966908288686,
-            "bayes_log": 0.8884966908288686,
-            "bayes_log_noise": 0.8884966908288686,
-            "bayes_log_spread": 0.8884966908288686,
-            "prior_log": 0.9999369681689253,
-            "prior_log_noise": 0.8525685471162937,
-            "prior_log_spread": 0.9723290261582099
+            "own": 0.836152845143736,
+            "hier_linear_loo": 0.8398793327812611,
+            "prior_linear_loo": 0.9620844670531172,
+            "eb_linear_joint": 0.8386963208328404,
+            "eb_log_joint": 0.8433692180291021,
+            "bayes_log": 0.8395244291967349,
+            "bayes_log_noise": 0.8304743877913167,
+            "bayes_log_spread": 0.8349698331953153,
+            "prior_log": 0.987814976931267,
+            "prior_log_noise": 0.5347214006861469,
+            "prior_log_spread": 0.8307109901810008
           },
           "half_width_over_own": {
             "own": 1.0,
-            "hier_linear_loo": 1.0001183303689385,
-            "prior_linear_loo": 7.084562606540689,
-            "eb_linear_joint": 1.0000857533913738,
-            "eb_log_joint": 1.0002554438911082,
-            "bayes_log": 1.0001903889226977,
-            "bayes_log_noise": 1.0000010612502954,
-            "bayes_log_spread": 1.0000474723261668,
-            "prior_log": 10.12429821080409,
-            "prior_log_noise": 0.906019668216763,
-            "prior_log_spread": 1.6381529118061744
+            "hier_linear_loo": 1.0279300032473997,
+            "prior_linear_loo": 6.035567171664575,
+            "eb_linear_joint": 1.017781023677432,
+            "eb_log_joint": 1.0554286864155156,
+            "bayes_log": 1.0244236873420045,
+            "bayes_log_noise": 0.9704858819623595,
+            "bayes_log_spread": 0.9942815155008207,
+            "prior_log": 19.32810500989152,
+            "prior_log_noise": 0.2801764540623327,
+            "prior_log_spread": 0.9719384729397043
           },
           "weight_own": {
-            "hier_linear_loo": 0.9999805523623323,
-            "eb_linear_joint": 0.9999797089287809,
-            "eb_log_joint": 0.9998608227332092,
-            "bayes_log": 0.9998961571331825,
-            "bayes_log_noise": 0.9995814764076999,
-            "bayes_log_spread": 0.9997280959198064
+            "hier_linear_loo": 0.9944534543388551,
+            "eb_linear_joint": 0.9948686939724855,
+            "eb_log_joint": 0.9774711015174717,
+            "bayes_log": 0.9901518731069909,
+            "bayes_log_noise": 0.9028154054757851,
+            "bayes_log_spread": 0.7603297628027882
           },
           "prior_scale_sensitivity": {
             "0.5": {
-              "coverage": 0.8884966908288686,
-              "weight_own": 0.9998864595901628,
-              "prior_coverage": 0.9999369681689253
+              "coverage": 0.839701880988998,
+              "weight_own": 0.9895052656402719,
+              "prior_coverage": 0.987755826333846
             },
             "2.0": {
-              "coverage": 0.8884966908288686,
-              "weight_own": 0.9999092915171012,
-              "prior_coverage": 0.9999369681689253
+              "coverage": 0.8389920738199456,
+              "weight_own": 0.9911845272059385,
+              "prior_coverage": 0.9878741275286881
             }
           }
         },
         "RWTH": {
           "coverage": {
-            "own": 0.8970846717982908,
-            "hier_linear_loo": 0.8970846717982908,
-            "prior_linear_loo": 0.8994484514212983,
-            "eb_linear_joint": 0.8970846717982908,
-            "eb_log_joint": 0.8970846717982908,
-            "bayes_log": 0.8970846717982908,
-            "bayes_log_noise": 0.8970846717982908,
-            "bayes_log_spread": 0.8970846717982908,
-            "prior_log": 0.9390266076731923,
-            "prior_log_noise": 0.5937935632462573,
-            "prior_log_spread": 0.9994545123946906
+            "own": 0.9197139810575174,
+            "hier_linear_loo": 0.920529385937402,
+            "prior_linear_loo": 0.9673210813523176,
+            "eb_linear_joint": 0.9200275983190115,
+            "eb_log_joint": 0.9206548328419997,
+            "bayes_log": 0.9200903217713103,
+            "bayes_log_noise": 0.9200903217713103,
+            "bayes_log_spread": 0.9190240230822304,
+            "prior_log": 0.9886470551339146,
+            "prior_log_noise": 0.947939534591984,
+            "prior_log_spread": 0.8981371134667252
           },
           "half_width_over_own": {
             "own": 1.0,
-            "hier_linear_loo": 1.0000072456075821,
-            "prior_linear_loo": 1.009612096270757,
-            "eb_linear_joint": 0.999952658644994,
-            "eb_log_joint": 1.0000287863927095,
-            "bayes_log": 1.0000211669479253,
-            "bayes_log_noise": 0.9997142624517502,
-            "bayes_log_spread": 1.0004935377426178,
-            "prior_log": 1.1950284378787042,
-            "prior_log_noise": 0.5426317282214429,
-            "prior_log_spread": 7.174862796896036
+            "hier_linear_loo": 1.004468497691677,
+            "prior_linear_loo": 1.5023580267189562,
+            "eb_linear_joint": 1.0018274537032728,
+            "eb_log_joint": 1.0051022787098933,
+            "bayes_log": 1.0023351233421411,
+            "bayes_log_noise": 1.0024283144838735,
+            "bayes_log_spread": 0.9927954322606429,
+            "prior_log": 3.6914812102243633,
+            "prior_log_noise": 1.2128350627013393,
+            "prior_log_spread": 0.9032342804415998
           },
           "weight_own": {
-            "hier_linear_loo": 0.99924619902069,
-            "eb_linear_joint": 0.9990442081687971,
-            "eb_log_joint": 0.9997797106767061,
-            "bayes_log": 0.9998356389476454,
-            "bayes_log_noise": 0.9993378551635214,
-            "bayes_log_spread": 0.999569710861373
+            "hier_linear_loo": 0.9911049541283093,
+            "eb_linear_joint": 0.981758785284761,
+            "eb_log_joint": 0.9948785885453386,
+            "bayes_log": 0.9977768148198004,
+            "bayes_log_noise": 0.9731113343608058,
+            "bayes_log_spread": 0.9105192762932283
           },
           "prior_scale_sensitivity": {
             "0.5": {
-              "coverage": 0.8970846717982908,
-              "weight_own": 0.9998202911260847,
-              "prior_coverage": 0.938723559003576
+              "coverage": 0.9200903217713103,
+              "weight_own": 0.9976292296566013,
+              "prior_coverage": 0.9886470551339146
             },
             "2.0": {
-              "coverage": 0.8970846717982908,
-              "weight_own": 0.9998564266339329,
-              "prior_coverage": 0.9397539244802715
+              "coverage": 0.9200903217713103,
+              "weight_own": 0.9980118412246898,
+              "prior_coverage": 0.9886470551339146
             }
           }
         },
         "XJTU": {
           "coverage": {
-            "own": 0.8796920115495669,
-            "hier_linear_loo": 0.9100096246390761,
-            "prior_linear_loo": 0.9764196342637151,
-            "eb_linear_joint": 0.9027911453320501,
-            "eb_log_joint": 0.8936477382098171,
-            "bayes_log": 0.8893166506256015,
-            "bayes_log_noise": 0.9201154956689124,
-            "bayes_log_spread": 0.8792107795957652,
-            "prior_log": 0.9855630413859481,
-            "prior_log_noise": 0.9942252165543792,
-            "prior_log_spread": 0.8426371511068335
+            "own": 0.9253375694996029,
+            "hier_linear_loo": 0.9253375694996029,
+            "prior_linear_loo": 0.920571882446386,
+            "eb_linear_joint": 0.9253375694996029,
+            "eb_log_joint": 0.926131850675139,
+            "bayes_log": 0.9253375694996029,
+            "bayes_log_noise": 0.9308975377283558,
+            "bayes_log_spread": 0.9332803812549643,
+            "prior_log": 0.9904686258935663,
+            "prior_log_noise": 0.982525814138205,
+            "prior_log_spread": 0.9666401906274821
           },
           "half_width_over_own": {
             "own": 1.0,
-            "hier_linear_loo": 1.1333551669932973,
-            "prior_linear_loo": 2.3591764643431885,
-            "eb_linear_joint": 1.0978773830733242,
-            "eb_log_joint": 1.0528054202249777,
-            "bayes_log": 1.0389385185394584,
-            "bayes_log_noise": 1.1966033466052597,
-            "bayes_log_spread": 0.9857066515683298,
-            "prior_log": 2.989520744332725,
-            "prior_log_noise": 5.123502205008557,
-            "prior_log_spread": 0.8265420097578476
+            "hier_linear_loo": 0.9974157531833904,
+            "prior_linear_loo": 0.9659554111146547,
+            "eb_linear_joint": 0.9974124386062821,
+            "eb_log_joint": 1.0179993546014177,
+            "bayes_log": 1.0083279261425304,
+            "bayes_log_noise": 1.0655372787616797,
+            "bayes_log_spread": 1.108697948748915,
+            "prior_log": 3.1581520828936913,
+            "prior_log_noise": 2.4809119835916396,
+            "prior_log_spread": 1.8050701505499105
           },
           "weight_own": {
-            "hier_linear_loo": 0.901885317696595,
-            "eb_linear_joint": 0.9011623598008071,
-            "eb_log_joint": 0.9408354368502979,
-            "bayes_log": 0.956012968944659,
-            "bayes_log_noise": 0.8577331479446687,
-            "bayes_log_spread": 0.8968900690140997
+            "hier_linear_loo": 0.9240922889298895,
+            "eb_linear_joint": 0.9213645212172267,
+            "eb_log_joint": 0.9793716753117491,
+            "bayes_log": 0.9909895898685603,
+            "bayes_log_noise": 0.9096275343630507,
+            "bayes_log_spread": 0.7728231977510994
           },
           "prior_scale_sensitivity": {
             "0.5": {
-              "coverage": 0.8907603464870067,
-              "weight_own": 0.9521511776320307,
-              "prior_coverage": 0.9855630413859481
+              "coverage": 0.9253375694996029,
+              "weight_own": 0.9903972701977131,
+              "prior_coverage": 0.9904686258935663
             },
             "2.0": {
-              "coverage": 0.8888354186717998,
-              "weight_own": 0.961340703004108,
-              "prior_coverage": 0.9860442733397498
+              "coverage": 0.9253375694996029,
+              "weight_own": 0.9919352496510216,
+              "prior_coverage": 0.9904686258935663
             }
           }
         },
         "BIT": {
           "coverage": {
-            "own": 0.8848837209302326,
-            "hier_linear_loo": 0.4686046511627907,
-            "prior_linear_loo": 0.35930232558139535,
-            "eb_linear_joint": 0.49534883720930234,
-            "eb_log_joint": 0.8767441860465116,
-            "bayes_log": 0.8813953488372093,
-            "bayes_log_noise": 0.8837209302325582,
-            "bayes_log_spread": 0.8813953488372093,
-            "prior_log": 0.3058139534883721,
-            "prior_log_noise": 0.8116279069767441,
-            "prior_log_spread": 0.6895348837209302
+            "own": 0.8688147295742232,
+            "hier_linear_loo": 0.30609896432681244,
+            "prior_linear_loo": 0.3037974683544304,
+            "eb_linear_joint": 0.3095512082853855,
+            "eb_log_joint": 0.8457997698504027,
+            "bayes_log": 0.8504027617951668,
+            "bayes_log_noise": 0.8492520138089759,
+            "bayes_log_spread": 0.8745684695051784,
+            "prior_log": 0.42692750287687,
+            "prior_log_noise": 0.8308400460299195,
+            "prior_log_spread": 0.8987341772151899
           },
           "half_width_over_own": {
             "own": 1.0,
-            "hier_linear_loo": 0.1361580969096539,
-            "prior_linear_loo": 0.09497243493723116,
-            "eb_linear_joint": 0.1481755274787979,
-            "eb_log_joint": 0.8800966773689257,
-            "bayes_log": 0.9093664838750933,
-            "bayes_log_noise": 0.9455309158980858,
-            "bayes_log_spread": 0.9136723236775679,
-            "prior_log": 0.07808787579159467,
-            "prior_log_noise": 0.4143254656264302,
-            "prior_log_spread": 0.24619200622300705
+            "hier_linear_loo": 0.026310430278681827,
+            "prior_linear_loo": 0.025723673740213376,
+            "eb_linear_joint": 0.026637648923841902,
+            "eb_log_joint": 0.5181902066957917,
+            "bayes_log": 0.7334367154546195,
+            "bayes_log_noise": 0.6920222970684752,
+            "bayes_log_spread": 1.2288286374784996,
+            "prior_log": 0.04214801662417707,
+            "prior_log_noise": 0.36001196340975467,
+            "prior_log_spread": 1.7227521984963854
           },
           "weight_own": {
-            "hier_linear_loo": 0.045507632653781396,
-            "eb_linear_joint": 0.04571035396774505,
-            "eb_log_joint": 0.9376949638969846,
-            "bayes_log": 0.9536836721558801,
-            "bayes_log_noise": 0.8515206127382818,
-            "bayes_log_spread": 0.8919796877502426
+            "hier_linear_loo": 0.000602248584568393,
+            "eb_linear_joint": 0.0006140696782623952,
+            "eb_log_joint": 0.7609305944631177,
+            "bayes_log": 0.8847888496136223,
+            "bayes_log_noise": 0.5007778604895067,
+            "bayes_log_spread": 0.29185266621053524
           },
           "prior_scale_sensitivity": {
             "0.5": {
-              "coverage": 0.8813953488372093,
-              "weight_own": 0.9496306378979379,
-              "prior_coverage": 0.30465116279069765
+              "coverage": 0.8504027617951668,
+              "weight_own": 0.8782849902393914,
+              "prior_coverage": 0.42577675489067895
             },
             "2.0": {
-              "coverage": 0.8825581395348837,
-              "weight_own": 0.9592805432247588,
-              "prior_coverage": 0.3081395348837209
+              "coverage": 0.8527042577675489,
+              "weight_own": 0.8955589813420176,
+              "prior_coverage": 0.428078250863061
             }
           }
         },
         "CALCE": {
           "coverage": {
-            "own": 0.9608423823626193,
-            "hier_linear_loo": 0.8845014807502468,
-            "prior_linear_loo": 0.5432708127673577,
-            "eb_linear_joint": 0.9072063178677197,
-            "eb_log_joint": 0.9572227706482396,
-            "bayes_log": 0.9582099374794341,
-            "bayes_log_noise": 0.9582099374794341,
-            "bayes_log_spread": 0.9568937150378414,
-            "prior_log": 0.6798288910825929,
-            "prior_log_noise": 0.9190523198420533,
-            "prior_log_spread": 0.843040473840079
+            "own": 0.9535887749595251,
+            "hier_linear_loo": 0.5450620615218564,
+            "prior_linear_loo": 0.496492174851592,
+            "eb_linear_joint": 0.5728548300053966,
+            "eb_log_joint": 0.9341608202914193,
+            "bayes_log": 0.9454937938478144,
+            "bayes_log_noise": 0.9247166756610902,
+            "bayes_log_spread": 0.944954128440367,
+            "prior_log": 0.6977873718294657,
+            "prior_log_noise": 0.846195358877496,
+            "prior_log_spread": 0.934430652995143
           },
           "half_width_over_own": {
             "own": 1.0,
-            "hier_linear_loo": 0.5492834431527044,
-            "prior_linear_loo": 0.23859075962309728,
-            "eb_linear_joint": 0.6053823508272044,
-            "eb_log_joint": 0.9413960549383983,
-            "bayes_log": 0.9560451242980185,
-            "bayes_log_noise": 0.9506590099890219,
-            "bayes_log_spread": 0.9327842926043142,
-            "prior_log": 0.3212402720070462,
-            "prior_log_noise": 0.6431606254430725,
-            "prior_log_spread": 0.4747914379773847
+            "hier_linear_loo": 0.09610373935460527,
+            "prior_linear_loo": 0.08010620348096138,
+            "eb_linear_joint": 0.10380288440323018,
+            "eb_log_joint": 0.7631797321817193,
+            "bayes_log": 0.8855847025083237,
+            "bayes_log_noise": 0.6941505626603056,
+            "bayes_log_spread": 0.8802163402775323,
+            "prior_log": 0.17511198070246498,
+            "prior_log_noise": 0.36220006743936134,
+            "prior_log_spread": 0.7731245623385722
           },
           "weight_own": {
-            "hier_linear_loo": 0.4080495311244346,
-            "eb_linear_joint": 0.4094983171388131,
-            "eb_log_joint": 0.9344979535169303,
-            "bayes_log": 0.9513126803540608,
-            "bayes_log_noise": 0.8452936312106544,
-            "bayes_log_spread": 0.8870280304908014
+            "hier_linear_loo": 0.01739063349941049,
+            "eb_linear_joint": 0.018606285068148674,
+            "eb_log_joint": 0.8251590197914032,
+            "bayes_log": 0.9183272164197056,
+            "bayes_log_noise": 0.5817788775827234,
+            "bayes_log_spread": 0.3609672389019374
           },
           "prior_scale_sensitivity": {
             "0.5": {
-              "coverage": 0.9582099374794341,
-              "weight_own": 0.9470663002492322,
-              "prior_coverage": 0.6791707798617966
+              "coverage": 0.944954128440367,
+              "weight_own": 0.9134891960316899,
+              "prior_coverage": 0.6958985429033999
             },
             "2.0": {
-              "coverage": 0.9582099374794341,
-              "weight_own": 0.9571821830170978,
-              "prior_coverage": 0.6814741691345837
+              "coverage": 0.9460334592552617,
+              "weight_own": 0.9262511835140422,
+              "prior_coverage": 0.6999460334592552
             }
           }
         }
       },
       "mean_abs_dev": {
-        "own": 0.022137057451132102,
-        "hier_linear_loo": 0.09426442601977585,
-        "eb_linear_joint": 0.0858134526726616,
-        "eb_log_joint": 0.020249896752950303,
-        "bayes_log": 0.020383315077892795,
-        "bayes_log_noise": 0.021804628057725782,
-        "bayes_log_spread": 0.022141244795541516,
-        "prior_linear_loo": 0.214829183433873,
-        "prior_log": 0.20777675453142014,
-        "prior_log_noise": 0.11105750381142747,
-        "prior_log_spread": 0.0993142059770116
+        "own": 0.03873455015973724,
+        "hier_linear_loo": 0.21096531936141494,
+        "eb_linear_joint": 0.20485256173899838,
+        "eb_log_joint": 0.03835570318581063,
+        "bayes_log": 0.04019889882536518,
+        "bayes_log_noise": 0.03919562671209276,
+        "bayes_log_spread": 0.03754404601541359,
+        "prior_linear_loo": 0.2299375575291597,
+        "prior_log": 0.18844315665048245,
+        "prior_log_noise": 0.12374170862732532,
+        "prior_log_spread": 0.03469771255194185
       },
       "mean_abs_dev_prior_scale": {
         "0.5": {
-          "bayes_log": 0.020094575905611745,
-          "prior_log": 0.208080325181191
+          "bayes_log": 0.04005547538542307,
+          "prior_log": 0.18903924191344962
         },
         "2.0": {
-          "bayes_log": 0.02024700332911824,
-          "prior_log": 0.20722429239412837
+          "bayes_log": 0.0399530037877361,
+          "prior_log": 0.18779310484677056
         }
       }
     },
@@ -1233,7 +1243,8 @@
         "RWTH",
         "XJTU",
         "BIT",
-        "CALCE"
+        "CALCE",
+        "NASA"
       ],
       "targets": [
         "MIT",
@@ -1243,295 +1254,295 @@
         "CALCE"
       ],
       "q": {
-        "MIT": 0.0014931597535201352,
-        "RWTH": 0.008521155970652373,
-        "XJTU": 0.01106620662119035,
-        "BIT": 0.09261738466964639,
-        "CALCE": 0.015807127930917018,
-        "Oxford": 0.006814085361030348,
-        "NASA": 0.03909459337592125
+        "MIT": 0.0002795501204673201,
+        "RWTH": 0.0014167519178639042,
+        "XJTU": 0.0011307421610442915,
+        "BIT": 0.057074586763309225,
+        "CALCE": 0.009139777319357976,
+        "Oxford": 0.0030129597455795343,
+        "NASA": 0.01597774425497303
       },
       "covariate_noise": {
-        "MIT": 0.0001395922154188156,
-        "RWTH": 0.0005948096513748169,
-        "XJTU": 0.001049865037202835,
-        "BIT": 0.006960555911064148,
-        "CALCE": 0.001995787024497986,
-        "Oxford": 0.0049581378698349,
-        "NASA": 0.016479134559631348
+        "MIT": 0.00011990219354629517,
+        "RWTH": 0.000609278678894043,
+        "XJTU": 0.001028299331665039,
+        "BIT": 0.006626516580581665,
+        "CALCE": 0.0019420906901359558,
+        "Oxford": 0.0028593093156814575,
+        "NASA": 0.007279619574546814
       },
       "covariate_spread": {
-        "MIT": 0.0034456540235922976,
-        "RWTH": 0.01963460146743168,
-        "XJTU": 0.004931835617437468,
-        "BIT": 0.018806057356141322,
-        "CALCE": 0.011704844950196492,
-        "Oxford": 0.003888500577721484,
-        "NASA": 0.031511112525652814
+        "MIT": 3.5048436962646534e-05,
+        "RWTH": 0.00013038076561814766,
+        "XJTU": 0.00019429032506515924,
+        "BIT": 0.0030012520245702935,
+        "CALCE": 0.0009408834946381177,
+        "Oxford": 0.0004537612480731173,
+        "NASA": 0.0013260890754165935
       },
       "per_target": {
         "MIT": {
           "coverage": {
-            "own": 0.9230981866430783,
-            "hier_linear_loo": 0.9237616099071208,
-            "prior_linear_loo": 0.9998894294559929,
-            "eb_linear_joint": 0.9235957540911102,
-            "eb_log_joint": 0.9255307386112339,
-            "bayes_log": 0.9238721804511278,
-            "bayes_log_noise": 0.9237616099071208,
-            "bayes_log_spread": 0.9236510393631137,
-            "prior_log": 0.9998894294559929,
-            "prior_log_noise": 0.9462627156125608,
-            "prior_log_spread": 0.9997788589119858
+            "own": 0.9064117127350751,
+            "hier_linear_loo": 0.9066010349615045,
+            "prior_linear_loo": 0.9986116370061845,
+            "eb_linear_joint": 0.9066010349615045,
+            "eb_log_joint": 0.9084942572257984,
+            "bayes_log": 0.9083049349993689,
+            "bayes_log_noise": 0.9054019941941184,
+            "bayes_log_spread": 0.9054019941941184,
+            "prior_log": 0.9985485295973747,
+            "prior_log_noise": 0.7736968320080777,
+            "prior_log_spread": 0.8744793638773192
           },
           "half_width_over_own": {
             "own": 1.0,
-            "hier_linear_loo": 1.0027651541132856,
-            "prior_linear_loo": 8.80508395652567,
-            "eb_linear_joint": 1.001697688694478,
-            "eb_log_joint": 1.0150997259082821,
-            "bayes_log": 1.004329899952156,
-            "bayes_log_noise": 1.0024933766584256,
-            "bayes_log_spread": 1.0019885554524957,
-            "prior_log": 13.009726589769201,
-            "prior_log_noise": 1.1994994465513564,
-            "prior_log_spread": 5.780252690476671
+            "hier_linear_loo": 1.0010878211555327,
+            "prior_linear_loo": 24.0061547446162,
+            "eb_linear_joint": 1.0010946345223706,
+            "eb_log_joint": 1.0142793964015375,
+            "bayes_log": 1.0127806735841482,
+            "bayes_log_noise": 0.992291429114297,
+            "bayes_log_spread": 0.993098528859221,
+            "prior_log": 22.340975934416797,
+            "prior_log_noise": 0.4960639495542657,
+            "prior_log_spread": 0.8020475516468688
           },
           "weight_own": {
-            "hier_linear_loo": 0.9996457239757205,
-            "eb_linear_joint": 0.9996998127481507,
-            "eb_log_joint": 0.9924742569873811,
-            "bayes_log": 0.9978651951335075,
-            "bayes_log_noise": 0.9645868012940001,
-            "bayes_log_spread": 0.9963807883846327
+            "hier_linear_loo": 0.9999527160810832,
+            "eb_linear_joint": 0.9999378929473768,
+            "eb_log_joint": 0.994521127585804,
+            "bayes_log": 0.9950743998307374,
+            "bayes_log_noise": 0.9596929296612305,
+            "bayes_log_spread": 0.7668966918627759
           },
           "prior_scale_sensitivity": {
             "0.5": {
-              "coverage": 0.9239274657231313,
-              "weight_own": 0.9976675456139943,
-              "prior_coverage": 0.9998894294559929
+              "coverage": 0.9084942572257984,
+              "weight_own": 0.9947811106339423,
+              "prior_coverage": 0.9985485295973747
             },
             "2.0": {
-              "coverage": 0.9237616099071208,
-              "weight_own": 0.9981327969792224,
-              "prior_coverage": 0.9998894294559929
+              "coverage": 0.9081156127729395,
+              "weight_own": 0.995567421471124,
+              "prior_coverage": 0.9985485295973747
             }
           }
         },
         "RWTH": {
           "coverage": {
-            "own": 0.8941848818712073,
-            "hier_linear_loo": 0.8941848818712073,
-            "prior_linear_loo": 0.9673010074824722,
-            "eb_linear_joint": 0.8941848818712073,
-            "eb_log_joint": 0.8941848818712073,
-            "bayes_log": 0.8941848818712073,
-            "bayes_log_noise": 0.8940670476639369,
-            "bayes_log_spread": 0.8941848818712073,
-            "prior_log": 0.961527131326224,
-            "prior_log_noise": 0.791079950509633,
-            "prior_log_spread": 0.9993519118600129
+            "own": 0.9063578997499703,
+            "hier_linear_loo": 0.9070127396118586,
+            "prior_linear_loo": 0.9890463150375045,
+            "eb_linear_joint": 0.9070722705083939,
+            "eb_log_joint": 0.9071318014049291,
+            "bayes_log": 0.9070722705083939,
+            "bayes_log_noise": 0.9065364924395761,
+            "bayes_log_spread": 0.8955232765805453,
+            "prior_log": 0.9864864864864865,
+            "prior_log_noise": 0.9130848910584594,
+            "prior_log_spread": 0.823074175497083
           },
           "half_width_over_own": {
             "own": 1.0,
-            "hier_linear_loo": 1.0001047191443204,
-            "prior_linear_loo": 1.5163839094469707,
-            "eb_linear_joint": 1.0001083794564758,
-            "eb_log_joint": 1.0001329149109461,
-            "bayes_log": 1.000042420644146,
-            "bayes_log_noise": 0.9993067704250395,
-            "bayes_log_spread": 1.0003180247999606,
-            "prior_log": 1.445656522370247,
-            "prior_log_noise": 0.6949231692151717,
-            "prior_log_spread": 8.753145030529994
+            "hier_linear_loo": 1.0029263786560119,
+            "prior_linear_loo": 4.601840115277073,
+            "eb_linear_joint": 1.0033263503765857,
+            "eb_log_joint": 1.003891759946024,
+            "bayes_log": 1.0034645392388066,
+            "bayes_log_noise": 1.00056672842744,
+            "bayes_log_spread": 0.9575643003445315,
+            "prior_log": 3.2458452872663544,
+            "prior_log_noise": 1.0309868759582832,
+            "prior_log_spread": 0.7271307989936816
           },
           "weight_own": {
-            "hier_linear_loo": 0.9997972068021397,
-            "eb_linear_joint": 0.999348013217706,
-            "eb_log_joint": 0.9994678545024469,
-            "bayes_log": 0.9998496738613539,
-            "bayes_log_noise": 0.9973373713574513,
-            "bayes_log_spread": 0.9997444537887243
+            "hier_linear_loo": 0.999187532327268,
+            "eb_linear_joint": 0.998756520095267,
+            "eb_log_joint": 0.9959744661682361,
+            "bayes_log": 0.9963797435595644,
+            "bayes_log_noise": 0.969904481004576,
+            "bayes_log_spread": 0.8056022799185989
           },
           "prior_scale_sensitivity": {
             "0.5": {
-              "coverage": 0.8941848818712073,
-              "weight_own": 0.99983571745825,
-              "prior_coverage": 0.9613503800153185
+              "coverage": 0.9071318014049291,
+              "weight_own": 0.9961637873598642,
+              "prior_coverage": 0.9864864864864865
             },
             "2.0": {
-              "coverage": 0.8941848818712073,
-              "weight_own": 0.9998685538490051,
-              "prior_coverage": 0.9618217168443999
+              "coverage": 0.9070722705083939,
+              "weight_own": 0.9967426083981067,
+              "prior_coverage": 0.9864864864864865
             }
           }
         },
         "XJTU": {
           "coverage": {
-            "own": 0.8375,
-            "hier_linear_loo": 0.8278225806451613,
-            "prior_linear_loo": 0.8153225806451613,
-            "eb_linear_joint": 0.8298387096774194,
-            "eb_log_joint": 0.8362903225806452,
-            "bayes_log": 0.8383064516129032,
-            "bayes_log_noise": 0.8439516129032258,
-            "bayes_log_spread": 0.8008064516129032,
-            "prior_log": 0.8475806451612903,
-            "prior_log_noise": 0.8512096774193548,
-            "prior_log_spread": 0.5766129032258065
+            "own": 0.8618101545253863,
+            "hier_linear_loo": 0.8635761589403973,
+            "prior_linear_loo": 0.9977924944812362,
+            "eb_linear_joint": 0.8635761589403973,
+            "eb_log_joint": 0.8644591611479029,
+            "bayes_log": 0.8640176600441501,
+            "bayes_log_noise": 0.873289183222958,
+            "bayes_log_spread": 0.8913907284768212,
+            "prior_log": 0.996467991169978,
+            "prior_log_noise": 0.9836644591611479,
+            "prior_log_spread": 0.9479028697571744
           },
           "half_width_over_own": {
             "own": 1.0,
-            "hier_linear_loo": 0.9372282798276768,
-            "prior_linear_loo": 0.8823968589790492,
-            "eb_linear_joint": 0.9455538262244181,
-            "eb_log_joint": 0.9949995733105114,
-            "bayes_log": 1.0037431721575396,
-            "bayes_log_noise": 1.027244094066373,
-            "bayes_log_spread": 0.7978366356457773,
-            "prior_log": 1.0381594881309242,
-            "prior_log_noise": 1.051513249593989,
-            "prior_log_spread": 0.26987656613092054
+            "hier_linear_loo": 1.009457273297479,
+            "prior_linear_loo": 5.686301946458095,
+            "eb_linear_joint": 1.008837297402798,
+            "eb_log_joint": 1.012752506200457,
+            "bayes_log": 1.0113524844491943,
+            "bayes_log_noise": 1.0639613160046872,
+            "bayes_log_spread": 1.1561540534455343,
+            "prior_log": 4.245898889355175,
+            "prior_log_noise": 2.7718797524065772,
+            "prior_log_spread": 1.6738781626518895
           },
           "weight_own": {
-            "hier_linear_loo": 0.46624112564186937,
-            "eb_linear_joint": 0.4661334934583071,
-            "eb_log_joint": 0.5674318348058546,
-            "bayes_log": 0.8330478826537754,
-            "bayes_log_noise": 0.3297736236430578,
-            "bayes_log_spread": 0.7596477495479551
+            "hier_linear_loo": 0.9979819325759351,
+            "eb_linear_joint": 0.9975483250766554,
+            "eb_log_joint": 0.9893548071213972,
+            "bayes_log": 0.9904412144203458,
+            "bayes_log_noise": 0.925757482182284,
+            "bayes_log_spread": 0.666221235482778
           },
           "prior_scale_sensitivity": {
             "0.5": {
-              "coverage": 0.8383064516129032,
-              "weight_own": 0.8207669001101292,
-              "prior_coverage": 0.8471774193548387
+              "coverage": 0.8644591611479029,
+              "weight_own": 0.9898757059085354,
+              "prior_coverage": 0.996467991169978
             },
             "2.0": {
-              "coverage": 0.8383064516129032,
-              "weight_own": 0.8507650785071805,
-              "prior_coverage": 0.847983870967742
+              "coverage": 0.8635761589403973,
+              "weight_own": 0.9913933147958485,
+              "prior_coverage": 0.996467991169978
             }
           }
         },
         "BIT": {
           "coverage": {
-            "own": 0.9022988505747126,
-            "hier_linear_loo": 0.5586206896551724,
-            "prior_linear_loo": 0.4632183908045977,
-            "eb_linear_joint": 0.5793103448275863,
-            "eb_log_joint": 0.8931034482758621,
-            "bayes_log": 0.9,
-            "bayes_log_noise": 0.9,
-            "bayes_log_spread": 0.9,
-            "prior_log": 0.3563218390804598,
-            "prior_log_noise": 0.8804597701149425,
-            "prior_log_spread": 0.5896551724137931
+            "own": 0.9136939010356732,
+            "hier_linear_loo": 0.8055235903337169,
+            "prior_linear_loo": 0.7675489067894131,
+            "eb_linear_joint": 0.8135788262370541,
+            "eb_log_joint": 0.905638665132336,
+            "bayes_log": 0.905638665132336,
+            "bayes_log_noise": 0.905638665132336,
+            "bayes_log_spread": 0.905638665132336,
+            "prior_log": 0.5063291139240507,
+            "prior_log_noise": 0.8941311852704258,
+            "prior_log_spread": 0.905638665132336
           },
           "half_width_over_own": {
             "own": 1.0,
-            "hier_linear_loo": 0.13444839713486043,
-            "prior_linear_loo": 0.09637218630193736,
-            "eb_linear_joint": 0.1450636593812996,
-            "eb_log_joint": 0.7525061141330974,
-            "bayes_log": 0.9176619060223961,
-            "bayes_log_noise": 0.9197630612559866,
-            "bayes_log_spread": 0.9238439164633019,
-            "prior_log": 0.07184232389886236,
-            "prior_log_noise": 0.6252403230467877,
-            "prior_log_spread": 0.150092378408117
+            "hier_linear_loo": 0.10358921712440607,
+            "prior_linear_loo": 0.08792177439731218,
+            "eb_linear_joint": 0.10684279023653616,
+            "eb_log_joint": 0.6979299194568274,
+            "bayes_log": 0.7284534172626934,
+            "bayes_log_noise": 0.6350158288493244,
+            "bayes_log_spread": 0.6889518279108309,
+            "prior_log": 0.04042108197203875,
+            "prior_log_noise": 0.28859998101208106,
+            "prior_log_spread": 0.5831722716314149
           },
           "weight_own": {
-            "hier_linear_loo": 0.042137050515408114,
-            "eb_linear_joint": 0.04230531122273093,
-            "eb_log_joint": 0.8668897154125794,
-            "bayes_log": 0.9591474582939484,
-            "bayes_log_noise": 0.6442397592197008,
-            "bayes_log_spread": 0.9339735052116118
+            "hier_linear_loo": 0.01717774011844332,
+            "eb_linear_joint": 0.017185890772872053,
+            "eb_log_joint": 0.8683180355183893,
+            "bayes_log": 0.8842972705759617,
+            "bayes_log_noise": 0.5298273699745691,
+            "bayes_log_spread": 0.2061163261856887
           },
           "prior_scale_sensitivity": {
             "0.5": {
-              "coverage": 0.9,
-              "weight_own": 0.9555630043261303,
-              "prior_coverage": 0.35517241379310344
+              "coverage": 0.905638665132336,
+              "weight_own": 0.8783934458344539,
+              "prior_coverage": 0.5063291139240507
             },
             "2.0": {
-              "coverage": 0.9,
-              "weight_own": 0.9640784325941638,
-              "prior_coverage": 0.35747126436781607
+              "coverage": 0.905638665132336,
+              "weight_own": 0.894571116253181,
+              "prior_coverage": 0.5063291139240507
             }
           }
         },
         "CALCE": {
           "coverage": {
-            "own": 0.9228571428571428,
-            "hier_linear_loo": 0.9214285714285714,
-            "prior_linear_loo": 0.7638095238095238,
-            "eb_linear_joint": 0.9228571428571428,
-            "eb_log_joint": 0.9228571428571428,
-            "bayes_log": 0.9228571428571428,
-            "bayes_log_noise": 0.9228571428571428,
-            "bayes_log_spread": 0.9228571428571428,
-            "prior_log": 0.8533333333333334,
-            "prior_log_noise": 0.9576190476190476,
-            "prior_log_spread": 0.9104761904761904
+            "own": 0.9270038167938931,
+            "hier_linear_loo": 0.9236641221374046,
+            "prior_linear_loo": 0.6030534351145038,
+            "eb_linear_joint": 0.9260496183206107,
+            "eb_log_joint": 0.9265267175572519,
+            "bayes_log": 0.9265267175572519,
+            "bayes_log_noise": 0.9260496183206107,
+            "bayes_log_spread": 0.9270038167938931,
+            "prior_log": 0.7762404580152672,
+            "prior_log_noise": 0.8468511450381679,
+            "prior_log_spread": 0.9370229007633588
           },
           "half_width_over_own": {
             "own": 1.0,
-            "hier_linear_loo": 0.9957154397775039,
-            "prior_linear_loo": 0.45564599374573234,
-            "eb_linear_joint": 0.9977292377508143,
-            "eb_log_joint": 0.9994949081128152,
-            "bayes_log": 0.9998697965988143,
-            "bayes_log_noise": 1.002040692969639,
-            "bayes_log_spread": 0.9999353342617431,
-            "prior_log": 0.6629433063759036,
-            "prior_log_noise": 1.7349341091115877,
-            "prior_log_spread": 0.9285609438301782
+            "hier_linear_loo": 0.9819907055000883,
+            "prior_linear_loo": 0.16532681031967317,
+            "eb_linear_joint": 0.9995717961356764,
+            "eb_log_joint": 0.9999320762195639,
+            "bayes_log": 0.9999382019163956,
+            "bayes_log_noise": 0.9996813095520386,
+            "bayes_log_spread": 1.0003401425254441,
+            "prior_log": 0.34328543366743597,
+            "prior_log_noise": 0.51202215289419,
+            "prior_log_spread": 1.187842295337464
           },
           "weight_own": {
-            "hier_linear_loo": 0.9921290921472617,
-            "eb_linear_joint": 0.9938846232820667,
-            "eb_log_joint": 0.9986276945410202,
-            "bayes_log": 0.9996121434007081,
-            "bayes_log_noise": 0.9931875327985171,
-            "bayes_log_spread": 0.9993408803211719
+            "hier_linear_loo": 0.9784235378318439,
+            "eb_linear_joint": 0.9990049524018444,
+            "eb_log_joint": 0.999924474275739,
+            "bayes_log": 0.9999320143800685,
+            "bayes_log_noise": 0.9994083745836774,
+            "bayes_log_spread": 0.9855929245796631
           },
           "prior_scale_sensitivity": {
             "0.5": {
-              "coverage": 0.9228571428571428,
-              "weight_own": 0.9995761463977377,
-              "prior_coverage": 0.8533333333333334
+              "coverage": 0.9265267175572519,
+              "weight_own": 0.9999279387686526,
+              "prior_coverage": 0.7757633587786259
             },
             "2.0": {
-              "coverage": 0.9228571428571428,
-              "weight_own": 0.9996608444491809,
-              "prior_coverage": 0.8538095238095238
+              "coverage": 0.9265267175572519,
+              "weight_own": 0.9999388542988377,
+              "prior_coverage": 0.7791030534351145
             }
           }
         }
       },
       "mean_abs_dev": {
-        "own": 0.023313859640745282,
-        "hier_linear_loo": 0.09291240583283022,
-        "eb_linear_joint": 0.08862379211440803,
-        "eb_log_joint": 0.024961845748132448,
-        "bayes_log": 0.022847597964832045,
-        "bayes_log_noise": 0.021720018439420175,
-        "bayes_log_spread": 0.030303369747229202,
-        "prior_linear_loo": 0.16496798833583645,
-        "prior_log": 0.1608361486414267,
-        "prior_log_noise": 0.056226473037535626,
-        "prior_log_spread": 0.16866777712171793
+        "own": 0.018331435157845057,
+        "hier_linear_loo": 0.033635629487330676,
+        "eb_linear_joint": 0.03251358772261152,
+        "eb_log_joint": 0.01666645603448249,
+        "bayes_log": 0.01670498563064011,
+        "bayes_log_noise": 0.014067517372736638,
+        "bayes_log_spread": 0.010226094212596192,
+        "prior_linear_loo": 0.14296962092420165,
+        "prior_log": 0.15978668706290428,
+        "prior_log_noise": 0.05641403758058716,
+        "prior_log_spread": 0.038602179255693425
       },
       "mean_abs_dev_prior_scale": {
         "0.5": {
-          "bayes_log": 0.022858655019232742,
-          "prior_log": 0.16111132859800717
+          "bayes_log": 0.01666645603448249,
+          "prior_log": 0.15988210691023252
         },
         "2.0": {
-          "bayes_log": 0.022825483856030625,
-          "prior_log": 0.1604892974310622
+          "bayes_log": 0.0167554214061048,
+          "prior_log": 0.15921416797893478
         }
       }
     }
@@ -1539,163 +1550,163 @@
   "summary": {
     "mean_abs_dev": {
       "own": {
-        "mean": 0.037684398369219885,
-        "min": 0.022137057451132102,
-        "max": 0.05143956239564693,
+        "mean": 0.03428817467093312,
+        "min": 0.015059704589380885,
+        "max": 0.059899032113783356,
         "beats_own_splits": 0,
         "ties_or_beats_own_splits": 5
       },
       "hier_linear_loo": {
-        "mean": 0.11297759552281898,
-        "min": 0.09291240583283022,
-        "max": 0.13966808983454596,
+        "mean": 0.12838681118094647,
+        "min": 0.033635629487330676,
+        "max": 0.24263379644259125,
         "beats_own_splits": 0,
         "ties_or_beats_own_splits": 0
       },
       "eb_linear_joint": {
-        "mean": 0.10809174023938231,
-        "min": 0.0858134526726616,
-        "max": 0.1356272256349994,
+        "mean": 0.12390598504675354,
+        "min": 0.03251358772261152,
+        "max": 0.2322726150605629,
         "beats_own_splits": 0,
         "ties_or_beats_own_splits": 0
       },
       "eb_log_joint": {
-        "mean": 0.040010942964005175,
-        "min": 0.020249896752950303,
-        "max": 0.058688627722539445,
-        "beats_own_splits": 3,
-        "ties_or_beats_own_splits": 3
+        "mean": 0.03670052138841184,
+        "min": 0.016240787997751572,
+        "max": 0.06758889931008574,
+        "beats_own_splits": 2,
+        "ties_or_beats_own_splits": 2
       },
       "bayes_log": {
-        "mean": 0.037609609193616625,
-        "min": 0.020383315077892795,
-        "max": 0.05016075403325324,
-        "beats_own_splits": 4,
-        "ties_or_beats_own_splits": 4
-      },
-      "bayes_log_noise": {
-        "mean": 0.03476175387091291,
-        "min": 0.021720018439420175,
-        "max": 0.05605218725432466,
-        "beats_own_splits": 4,
-        "ties_or_beats_own_splits": 4
-      },
-      "bayes_log_spread": {
-        "mean": 0.03994607927953356,
-        "min": 0.022141244795541516,
-        "max": 0.053765116377454805,
+        "mean": 0.035962139563124246,
+        "min": 0.015868794441563038,
+        "max": 0.06349602103750587,
         "beats_own_splits": 1,
         "ties_or_beats_own_splits": 1
       },
+      "bayes_log_noise": {
+        "mean": 0.03550395327010071,
+        "min": 0.014067517372736638,
+        "max": 0.06395835380789987,
+        "beats_own_splits": 1,
+        "ties_or_beats_own_splits": 1
+      },
+      "bayes_log_spread": {
+        "mean": 0.031240703617917125,
+        "min": 0.010226094212596192,
+        "max": 0.050551288625320615,
+        "beats_own_splits": 4,
+        "ties_or_beats_own_splits": 4
+      },
       "prior_linear_loo": {
-        "mean": 0.200856598347584,
-        "min": 0.16496798833583645,
-        "max": 0.214829183433873,
+        "mean": 0.2220141339366525,
+        "min": 0.14296962092420165,
+        "max": 0.2793945946277385,
         "beats_own_splits": 0,
         "ties_or_beats_own_splits": 0
       },
       "prior_log": {
-        "mean": 0.19831413011673155,
-        "min": 0.1608361486414267,
-        "max": 0.2118905564887303,
+        "mean": 0.18339199043652016,
+        "min": 0.15978668706290428,
+        "max": 0.2071836921249952,
         "beats_own_splits": 0,
         "ties_or_beats_own_splits": 0
       },
       "prior_log_noise": {
-        "mean": 0.09908614028814654,
-        "min": 0.056226473037535626,
-        "max": 0.14925364633639815,
+        "mean": 0.08067312979664808,
+        "min": 0.03935722085144215,
+        "max": 0.12374170862732532,
         "beats_own_splits": 0,
         "ties_or_beats_own_splits": 0
       },
       "prior_log_spread": {
-        "mean": 0.15531784334765253,
-        "min": 0.0993142059770116,
-        "max": 0.1789565051802467,
-        "beats_own_splits": 0,
-        "ties_or_beats_own_splits": 0
+        "mean": 0.03636006879026062,
+        "min": 0.022754596708241648,
+        "max": 0.054179716559960546,
+        "beats_own_splits": 2,
+        "ties_or_beats_own_splits": 2
       }
     },
     "bit_coverage": {
       "own": {
-        "min": 0.8768115942028986,
-        "max": 0.9022988505747126
+        "min": 0.859608745684695,
+        "max": 0.9136939010356732
       },
       "hier_linear_loo": {
-        "min": 0.41478696741854637,
-        "max": 0.5586206896551724
+        "min": 0.27502876869965476,
+        "max": 0.8055235903337169
       },
       "eb_linear_joint": {
-        "min": 0.42857142857142855,
-        "max": 0.5793103448275863
+        "min": 0.2773302646720368,
+        "max": 0.8135788262370541
       },
       "eb_log_joint": {
-        "min": 0.8270676691729323,
-        "max": 0.8931034482758621
+        "min": 0.8262370540851554,
+        "max": 0.905638665132336
       },
       "bayes_log": {
-        "min": 0.8696741854636592,
-        "max": 0.9
+        "min": 0.8457997698504027,
+        "max": 0.905638665132336
       },
       "bayes_log_noise": {
-        "min": 0.8696741854636592,
-        "max": 0.9
+        "min": 0.8492520138089759,
+        "max": 0.905638665132336
       },
       "bayes_log_spread": {
-        "min": 0.8719806763285024,
-        "max": 0.9
+        "min": 0.8745684695051784,
+        "max": 0.905638665132336
       },
       "prior_linear_loo": {
-        "min": 0.3258145363408521,
-        "max": 0.4632183908045977
+        "min": 0.27387802071346373,
+        "max": 0.7675489067894131
       },
       "prior_log": {
-        "min": 0.24758454106280192,
-        "max": 0.3563218390804598
+        "min": 0.4142692750287687,
+        "max": 0.5063291139240507
       },
       "prior_log_noise": {
-        "min": 0.6591478696741855,
-        "max": 0.8804597701149425
+        "min": 0.8308400460299195,
+        "max": 0.8941311852704258
       },
       "prior_log_spread": {
-        "min": 0.4924812030075188,
-        "max": 0.6895348837209302
+        "min": 0.8757192174913694,
+        "max": 0.9148446490218642
       }
     },
     "bit_weight_own": {
       "hier_linear_loo": {
-        "min": 0.03758869278627761,
-        "max": 0.0549484861913141
+        "min": 0.000602248584568393,
+        "max": 0.08459245970553353
       },
       "eb_linear_joint": {
-        "min": 0.03804191699916535,
-        "max": 0.05552987134983034
+        "min": 0.0006140696782623952,
+        "max": 0.08461033650659214
       },
       "eb_log_joint": {
-        "min": 0.7185107607277481,
-        "max": 0.9715153473238697
+        "min": 0.7042994736440993,
+        "max": 0.9388353666922318
       },
       "bayes_log": {
-        "min": 0.9145002500075858,
-        "max": 0.9802855165563236
+        "min": 0.7917968885344578,
+        "max": 0.955756800956077
       },
       "bayes_log_noise": {
-        "min": 0.6278902510136743,
-        "max": 0.8515206127382818
+        "min": 0.31540231435692145,
+        "max": 0.5454268290898748
       },
       "bayes_log_spread": {
-        "min": 0.8392597055403501,
-        "max": 0.9511946757846265
+        "min": 0.08169262985404628,
+        "max": 0.3561944305907206
       }
     },
     "prior_scale_sensitivity": {
       "0.5": {
-        "bayes_log": 0.037502970915052426,
-        "prior_log": 0.19845482958488736
+        "bayes_log": 0.036008886327838184,
+        "prior_log": 0.18376062901064918
       },
       "2.0": {
-        "bayes_log": 0.03746063843637281,
-        "prior_log": 0.19811044432088434
+        "bayes_log": 0.03562336110559373,
+        "prior_log": 0.1827792701300433
       }
     }
   }

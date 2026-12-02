@@ -1,49 +1,37 @@
 """
 Turns per-dataset capacity curves into windowed train/validation/test arrays for the model.
 
-  - SOH = capacity(cycle) / median(capacity of that cell's first three cycles), so datasets with
-    different rated capacities are comparable.
+  - SOH = capacity(cycle) / median(capacity of that cell's first three kept cycles).
   - The split is by cell: all cycles of a cell go to exactly one of train, validation, and test.
-  - Each dataset's SOH is standardized (z-scored) with the mean and standard deviation of that
-    dataset's training cells only.
-  - CALCE is loaded through calce_loader_v2, which differences the cumulative discharge-capacity
-    counter found in most CALCE workbooks (see that module's docstring).
-  - load_all_raw() keeps only the columns dataset, cell_id, cycle, capacity, so every loader
-    returns the same schema; a loader that fails is skipped with a message.
-  - make_windows() also returns the cell of every window (cell_train/cell_val/cell_test), which
-    the per-cell figures, the XJTU bridging analysis, and the cell-clustered bootstrap need.
-  - run() prints the number of windows per dataset and split, so a dataset that yields no windows
-    for a given window length is visible immediately.
-  - add_soh() asserts that no (dataset, cell_id, cycle) row is duplicated, since a duplicate would
-    bias the reference capacity.
+  - SOH is standardized with ONE mean and ONE standard deviation, computed from the training cells of all
+    datasets (each dataset weighs the same). Every error and width is therefore an SOH error on one scale, and
+    no statistic of a dataset is needed to apply the model to it.
+  - Which cycles are kept is decided by the loaders (physical rules, counted by selection.py). add_soh()
+    only refuses impossible values.
 
-Windows are taken over consecutive rows of each cell. xjtu_loader.py removes sentinel readings from
-the eight Sim_satellite_* cells without renumbering cycles, so every test window from those cells
-(376 of XJTU's 2,605) spans a removed block. xjtu_bridging_isolation.py measures this and
-xjtu_bridging_sensitivity.py reports its effect on error and coverage.
+Windows are taken over consecutive kept cycles of each cell.
 
-Run:
-    python preprocessing.py
-The processed arrays are cached in config.CACHE_DIR as .npz files.
+Run:  python extract_cycles.py; python preprocessing.py
+The processed arrays are cached in config.CACHE_DIR as .npz files, the cell trajectories as soh_table.pkl,
+and the number of rows every rule removed as outputs/data_selection.json.
 """
 
+import json
 import os
 import numpy as np
 import pandas as pd
 
 import config
-import nasa_loader, calce_loader_v2 as calce_loader, oxford_loader, mit_loader
+import nasa_loader, calce_loader, oxford_loader, mit_loader
 import bit_loader, xjtu_loader, rwth_loader
 
 CANONICAL_COLUMNS = ["dataset", "cell_id", "cycle", "capacity"]
+MAX_SOH = 2.0   # refuses impossible values only; the loaders decide which cycles are kept
 
 
-def load_all_raw() -> pd.DataFrame:
-    """Load every dataset that's available; skip ones that fail with a warning
-    rather than crashing the whole pipeline. Every loaded dataframe is trimmed
-    to CANONICAL_COLUMNS before concatenation (see module docstring),
-    so a loader that returns extra diagnostic columns (CALCE's, currently)
-    never produces a heterogeneous, NaN-scattered combined dataframe."""
+def load_all_raw(selection_path=None) -> pd.DataFrame:
+    """Load every dataset. A loader that fails stops the run: a missing dataset would silently change the
+    composition of every split."""
     loaders = {
         "NASA": nasa_loader.load_all,
         "CALCE": calce_loader.load_all,
@@ -53,56 +41,32 @@ def load_all_raw() -> pd.DataFrame:
         "XJTU": xjtu_loader.load_all,
         "RWTH": rwth_loader.load_all,
     }
-    frames = []
+    frames, selection = [], {}
     for name, fn in loaders.items():
-        try:
-            df = fn()
-            missing = [c for c in CANONICAL_COLUMNS if c not in df.columns]
-            if missing:
-                raise ValueError(f"loader returned no column(s) {missing} required by preprocessing")
-            df = df[CANONICAL_COLUMNS].copy()
-            print(f"[preprocessing] {name}: {df['cell_id'].nunique()} cells, {len(df)} rows")
-            frames.append(df)
-        except Exception as e:
-            print(f"[preprocessing] SKIPPING {name} — {e}")
-    if not frames:
-        raise RuntimeError("No datasets loaded successfully. Fix at least one loader first.")
+        df = fn()
+        selection[name] = df.attrs.get("selection")
+        df = df[CANONICAL_COLUMNS].copy()
+        print(f"[preprocessing] {name}: {df['cell_id'].nunique()} cells, {len(df)} rows")
+        frames.append(df)
+    if selection_path:
+        with open(selection_path, "w") as fh:
+            json.dump(selection, fh, indent=1)
     return pd.concat(frames, ignore_index=True)
 
 
 def add_soh(df: pd.DataFrame) -> pd.DataFrame:
     df = df.sort_values(["dataset", "cell_id", "cycle"]).copy()
-
-    # Guard against duplicate (dataset, cell_id, cycle) rows -- these would
-    # silently bias the reference-capacity median below and every downstream
-    # SOH value for that cell, with no visible symptom until much later.
-    dup_mask = df.duplicated(subset=["dataset", "cell_id", "cycle"], keep=False)
-    if dup_mask.any():
-        dup_examples = (
-            df.loc[dup_mask, ["dataset", "cell_id", "cycle"]]
-            .drop_duplicates()
-            .head(10)
-            .to_dict("records")
-        )
-        raise ValueError(
-            f"add_soh: found {dup_mask.sum()} duplicate (dataset, cell_id, cycle) "
-            f"rows -- this would silently corrupt the reference-capacity median "
-            f"and every downstream SOH value for the affected cell(s). First few "
-            f"duplicates: {dup_examples}. Fix the responsible loader before "
-            f"proceeding rather than let this pass silently."
-        )
-
-    def _soh(group):
-        # use the median of the first 3 cycles as the reference capacity —
-        # more robust than a single first-cycle reading, which is sometimes noisy.
-        ref = group["capacity"].iloc[: min(3, len(group))].median()
-        group["soh"] = group["capacity"] / ref
-        return group
-
-    df = df.groupby(["dataset", "cell_id"], group_keys=False).apply(_soh)
-    # drop obviously broken points (e.g. SOH > 1.05 sustained, or negative)
-    df = df[(df["soh"] > 0) & (df["soh"] < 1.10)]
-    return df
+    dup = df.duplicated(subset=["dataset", "cell_id", "cycle"], keep=False)
+    if dup.any():
+        raise ValueError(f"add_soh: {int(dup.sum())} duplicate (dataset, cell_id, cycle) rows, for example "
+                         f"{df.loc[dup, ['dataset', 'cell_id', 'cycle']].head(3).to_dict('records')}")
+    ref = df.groupby(["dataset", "cell_id"])["capacity"].transform(lambda c: c.iloc[:3].median())
+    df["soh"] = df["capacity"] / ref
+    bad = ~((df["soh"] > 0) & (df["soh"] < MAX_SOH))
+    if bad.any():
+        print(f"[preprocessing] {int(bad.sum())} rows outside 0 < SOH < {MAX_SOH} removed: "
+              f"{df[bad].groupby('dataset').size().to_dict()}")
+    return df[~bad]
 
 
 def cell_independent_split(df: pd.DataFrame, split_seed: int = None):
@@ -156,17 +120,19 @@ def cell_independent_split(df: pd.DataFrame, split_seed: int = None):
     return set(train_cells), set(val_cells), set(test_cells)
 
 
+def common_scale(df, train_ids):
+    """The average over the datasets of their training cells' mean and standard deviation, as the
+    {dataset: value} dictionaries make_windows() takes."""
+    t = df[df["cell_id"].isin(train_ids)].groupby("dataset")["soh"].agg(["mean", "std"])
+    names = df["dataset"].unique()
+    return {d: float(t["mean"].mean()) for d in names}, {d: float(t["std"].mean()) for d in names}
+
+
 def make_windows(df: pd.DataFrame, cell_ids: set, soh_mean: dict, soh_std: dict,
                   window: int = None, horizon: int = None):
     """Slide a fixed-length window over each cell's SOH curve.
     Returns X (N, window, 1), y (N,), per-sample dataset labels, per-sample
-    cell-ID labels, AND per-sample raw cycle-index arrays (needed for
-    xjtu_bridging_isolation.py / xjtu_bridging_sensitivity.py to detect
-    windows that bridge across rows removed during data-quality cleaning.
-    This catches XJTU's Sim_satellite_* cells: xjtu_loader.py's detect_and_strip_sentinel_values() does not
-    re-number 'cycle' after removing rows, so the gap survives and every
-    Sim_satellite_* test window bridges it (see this file's module-level
-    docstring for the numbers)."""
+    cell-ID labels, and per-sample cycle-index arrays."""
     w = window if window is not None else config.INPUT_WINDOW
     h = horizon if horizon is not None else config.FORECAST_HORIZON
 
@@ -222,7 +188,7 @@ def _print_window_summary(name: str, labels: np.ndarray):
 
 
 def run(window: int = None, split_seed: int = None, raw_df=None, out_path: str = None,
-        horizon: int = None):
+        horizon: int = None, scale=None):
     """window: override config.INPUT_WINDOW for this run (used by the window-size
     ablation in experiments.py). The cell split itself is NOT affected by window
     size for a GIVEN split_seed — it's computed once per seed so every window-size
@@ -240,14 +206,18 @@ def run(window: int = None, split_seed: int = None, raw_df=None, out_path: str =
     out_path: where to write the cache (default: cache_path_for(window, split_seed)). The field
     check (field_preprocessing.py) passes its own path so it never touches the laboratory caches.
 
+    scale: (mean, standard deviation) to standardize with instead of the training cells' own. The field check
+    passes the laboratory values, so a laboratory model meets field data on the scale it was trained on.
+
     horizon: override config.FORECAST_HORIZON (horizon_experiment.py). The cell split does not
     depend on it; pass out_path so a longer horizon never overwrites the one-step cache."""
     os.makedirs(config.CACHE_DIR, exist_ok=True)
     w = window if window is not None else config.INPUT_WINDOW
 
     if raw_df is None:
-        raw = load_all_raw()
+        raw = load_all_raw(os.path.join(config.OUTPUT_DIR, "data_selection.json"))
         df = add_soh(raw)
+        df.to_pickle(os.path.join(config.CACHE_DIR, "soh_table.pkl"))
     else:
         df = raw_df
 
@@ -255,13 +225,10 @@ def run(window: int = None, split_seed: int = None, raw_df=None, out_path: str =
     print(f"[split] train cells: {len(train_ids)}, val cells: {len(val_ids)}, "
           f"test cells: {len(test_ids)}")
 
-    # compute per-dataset normalization stats using ONLY train cells
-    train_df = df[df["cell_id"].isin(train_ids)]
-    soh_mean = train_df.groupby("dataset")["soh"].mean().to_dict()
-    soh_std = train_df.groupby("dataset")["soh"].std().to_dict()
-    for k in soh_std:
-        if soh_std[k] == 0 or np.isnan(soh_std[k]):
-            soh_std[k] = 1.0
+    # one mean and one standard deviation, from the training cells only (or the given ones)
+    soh_mean, soh_std = common_scale(df, train_ids)
+    if scale is not None:
+        soh_mean, soh_std = {d: scale[0] for d in soh_mean}, {d: scale[1] for d in soh_std}
 
     X_train, y_train, lab_train, cell_train, cyc_train = make_windows(df, train_ids, soh_mean, soh_std, window=w, horizon=horizon)
     X_val, y_val, lab_val, cell_val, cyc_val = make_windows(df, val_ids, soh_mean, soh_std, window=w, horizon=horizon)

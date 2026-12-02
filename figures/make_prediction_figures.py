@@ -18,7 +18,7 @@ Run from the repository root:  python figures/make_prediction_figures.py [--out 
 import numpy as np
 import matplotlib.pyplot as plt
 
-from style import (DARK, DATASETS, INK, LIGHT, MID, TEXT_WIDTH, number, output_dir,
+from style import (soh_points_per_z, DARK, DATASETS, INK, LIGHT, MID, TEXT_WIDTH, coverage_axis, number, output_dir,
                    registry_values, save, setup)
 
 # NASA has a single test cell with 3 test windows, too few to show a trajectory.
@@ -76,12 +76,13 @@ def prediction_examples(out):
 def calibration_errors(out):
     gw, pooled, _, _ = load_predictions()
     val = np.load("outputs/conformal_groupwise_predictions_val.npz", allow_pickle=True)
-    q_pooled = float(np.mean(pooled["upper"] - pooled["lower"])) / 2
+    k = soh_points_per_z()
+    q_pooled = float(np.mean(pooled["upper"] - pooled["lower"])) / 2 * k
 
     fig, ax = plt.subplots(figsize=(TEXT_WIDTH, 2.6))
     x = np.arange(len(DATASETS))
     for xi, d in zip(x, DATASETS):
-        err = np.abs(val["y_val"] - val["mean_pred"])[val["lab_val"] == d]
+        err = np.abs(val["y_val"] - val["mean_pred"])[val["lab_val"] == d] * k
         p5, p25, p50, p75, p95 = np.percentile(err, [5, 25, 50, 75, 95])
         ax.vlines(xi, p5, p25, color=INK, linewidth=0.7)
         ax.vlines(xi, p75, p95, color=INK, linewidth=0.7)
@@ -89,8 +90,8 @@ def calibration_errors(out):
                                    linewidth=0.6, zorder=2))
         ax.hlines(p50, xi - 0.2, xi + 0.2, color=INK, linewidth=0.9, zorder=3)
         mt = gw["lab_test"] == d
-        q_d = float(np.mean(gw["upper"][mt] - gw["lower"][mt])) / 2
-        test_q90 = float(np.quantile(np.abs(gw["y_test"][mt] - gw["mean_pred"][mt]), 0.9))
+        q_d = float(np.mean(gw["upper"][mt] - gw["lower"][mt])) / 2 * k
+        test_q90 = float(np.quantile(np.abs(gw["y_test"][mt] - gw["mean_pred"][mt]), 0.9)) * k
         ax.plot(xi + 0.32, q_d, marker="D", color=INK, markersize=4, linestyle="none", zorder=4,
                 label="Own (groupwise) 90% quantile" if xi == 0 else None)
         ax.plot(xi + 0.32, test_q90, marker="o", markerfacecolor="white", markeredgecolor=INK,
@@ -101,7 +102,7 @@ def calibration_errors(out):
     ax.set_yscale("log")
     ax.set_xticks(x, DATASETS)
     ax.set_xlim(-0.6, len(DATASETS) - 0.3)
-    ax.set_ylabel("Absolute prediction error (z-units)")
+    ax.set_ylabel("Absolute prediction error (SOH points)")
     ax.legend(loc="upper center", bbox_to_anchor=(0.5, 1.16), ncol=3)
     save(fig, out, "calibration_errors")
 
@@ -113,22 +114,24 @@ def strategy_comparison(out):
         ("Hierarchical (own data, shrunk)", "Hier{}CovEBShrunk", "s", True),
         ("Hierarchical prior (no own data)", "Hier{}CovPriorOnly", "^", False),
         ("Other datasets pooled (no own data)", "Hier{}CovCrossPooled", "s", False),
-        ("HGC-CP (no own data)", "HgcCp{}Coverage", "x", False),
+        ("HGC-CP (no own data)", "HgcCpVal{}Coverage", "x", False),
     ]
     fig, ax = plt.subplots(figsize=(TEXT_WIDTH, 2.9))
-    y = np.arange(len(FIVE))[::-1]
+    rows_d = FIVE + ["NASA"]
+    y = np.arange(len(rows_d))[::-1]
     offsets = np.linspace(-0.28, 0.28, len(rows))
     for (label, pattern, marker, filled), dy in zip(rows, offsets):
-        cov = [number(v, pattern.format(d)) for d in FIVE]
+        cov = [number(v, pattern.format(d)) for d in rows_d]
         kw = dict(color=INK) if marker == "x" else dict(
             markerfacecolor=INK if filled else "white", markeredgecolor=INK)
-        ax.plot(cov, y + dy, marker=marker, linestyle="none", markersize=4, label=label, **kw)
+        ax.plot(cov, y + dy, marker=marker, linestyle="none", markersize=4, label=label, clip_on=False, **kw)
     ax.axvline(90, color=INK, linestyle=(0, (4, 2)), linewidth=0.8, zorder=0)
     for yi in y[:-1]:
         ax.axhline(yi - 0.5, color=LIGHT, linewidth=0.5, zorder=0)
-    ax.set_yticks(y, FIVE)
+    ax.set_yticks(y, rows_d)
     ax.set_xlabel("Test coverage (%)")
-    ax.set_xlim(20, 103)
+    lo = min(20, 10 * int(min(number(v, p.format(d)) for _, p, _, _ in rows for d in rows_d) // 10))
+    coverage_axis(ax, lo, 10, axis="x")
     ax.legend(loc="upper center", bbox_to_anchor=(0.5, -0.2), ncol=2, handletextpad=0.3,
               columnspacing=1.5)
     save(fig, out, "strategy_comparison")

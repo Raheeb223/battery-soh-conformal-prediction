@@ -3,9 +3,9 @@ Hierarchical (empirical-Bayes) calibration across datasets.
 
 For each dataset g with at least two validation cells: q_g is the finite-sample conformal quantile of
 |y - yhat| on its validation set, in SOH units, and sigma2_g is the variance of q_g under a
-cell-clustered bootstrap (whole cells resampled with replacement). Oxford and NASA have a single
-validation cell each, so sigma2_g is undefined; they are left out of the random-effects fit (Oxford
-is still evaluated as a target). mu_hat and tau2_hat come from DerSimonian-Laird on
+cell-clustered bootstrap (whole cells resampled with replacement). A dataset with a single
+validation cell (Oxford on the main split) has no defined sigma2_g; it is left out of the
+random-effects fit but is still evaluated as a target. mu_hat and tau2_hat come from DerSimonian-Laird on
 {(q_g, sigma2_g)}. q_g, sigma2_g, and the test intervals all use the same predictor (the MC-Dropout
 mean).
 
@@ -15,7 +15,7 @@ and evaluated on t's test set with
     empirical-Bayes      : w q_t + (1 - w) mu_hat_{-t},  w = tau2_{-t} / (tau2_{-t} + sigma2_t)
     own quantile         : q_t (groupwise)
     other datasets pooled: the quantile of the other datasets' pooled validation residuals
-tau2_hat comes from at most five groups; its group-level bootstrap interval is reported and is wide,
+tau2_hat comes from at most seven groups; its group-level bootstrap interval is reported and is wide,
 so the weights are descriptive.
 
 Requires: cache/processed.npz, outputs/conformal_groupwise_predictions_val.npz,
@@ -36,7 +36,7 @@ N_BOOT_CELLS = 2000
 N_BOOT_GROUPS = 2000
 SEED = 0
 ALL = ["MIT", "RWTH", "XJTU", "BIT", "CALCE", "Oxford", "NASA"]
-TARGETS = ["MIT", "RWTH", "XJTU", "BIT", "CALCE", "Oxford"]
+TARGETS = ALL
 
 
 def fsq(r, alpha=ALPHA):
@@ -121,7 +121,7 @@ def analyse(cache_path, val_path, test_path):
     fit_nc = [d for d in fit if d != "CALCE"]
     mu_nc, tau2_nc = dersimonian_laird([q[d] for d in fit_nc], [s2[d] for d in fit_nc])
     print(f"\nAll {len(fit)} groups   : mu_hat={mu:.5f}  tau2_hat={tau2:.3e}  group-bootstrap 95% CI for tau2: [{ci[0]:.2e}, {ci[1]:.2e}]")
-    print(f"Excluding CALCE ({len(fit_nc)}): mu_hat={mu_nc:.5f}  tau2_hat={tau2_nc:.3e}   (sensitivity to the unresolved CALCE series issue)")
+    print(f"Excluding CALCE ({len(fit_nc)}): mu_hat={mu_nc:.5f}  tau2_hat={tau2_nc:.3e}   (sensitivity to CALCE, a group of two validation cells)")
 
     out = {"alpha": ALPHA, "fit_groups": fit,
            "global": {"mu_hat": mu, "tau2_hat": tau2, "tau2_group_bootstrap_ci95": ci},

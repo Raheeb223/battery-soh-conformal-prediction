@@ -100,7 +100,9 @@ def main():
 
     for seed in NEW_SPLIT_SEEDS:
         print(f"\n{'='*70}\nSplit seed {seed}\n{'='*70}")
-        cache_path = preprocessing.run(split_seed=seed, raw_df=raw_df)
+        cache_path = preprocessing.cache_path_for(config.INPUT_WINDOW, split_seed=seed)
+        if not os.path.exists(cache_path):
+            preprocessing.run(split_seed=seed, raw_df=raw_df)
         print(f"  cache: {cache_path}")
 
         for mode in MODES:

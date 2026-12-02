@@ -1,0 +1,88 @@
+[cqr] using device: cuda, quantile levels: tau_lo=0.05, tau_hi=0.95
+[cqr][epoch 001] train_loss=0.00825  val_loss=0.00922
+[cqr][epoch 002] train_loss=0.00710  val_loss=0.00898
+[cqr][epoch 003] train_loss=0.00680  val_loss=0.00862
+[cqr][epoch 004] train_loss=0.00651  val_loss=0.00841
+[cqr][epoch 005] train_loss=0.00640  val_loss=0.00843
+[cqr][epoch 006] train_loss=0.00613  val_loss=0.00803
+[cqr][epoch 007] train_loss=0.00602  val_loss=0.00815
+[cqr][epoch 008] train_loss=0.00569  val_loss=0.00751
+[cqr][epoch 009] train_loss=0.00562  val_loss=0.00762
+[cqr][epoch 010] train_loss=0.00538  val_loss=0.00754
+[cqr][epoch 011] train_loss=0.00524  val_loss=0.00730
+[cqr][epoch 012] train_loss=0.00514  val_loss=0.00726
+[cqr][epoch 013] train_loss=0.00534  val_loss=0.00762
+[cqr][epoch 014] train_loss=0.00506  val_loss=0.00696
+[cqr][epoch 015] train_loss=0.00487  val_loss=0.00707
+[cqr][epoch 016] train_loss=0.00491  val_loss=0.00696
+[cqr][epoch 017] train_loss=0.00493  val_loss=0.00703
+[cqr][epoch 018] train_loss=0.00478  val_loss=0.00680
+[cqr][epoch 019] train_loss=0.00462  val_loss=0.00674
+[cqr][epoch 020] train_loss=0.00505  val_loss=0.00705
+[cqr][epoch 021] train_loss=0.00506  val_loss=0.00701
+[cqr][epoch 022] train_loss=0.00486  val_loss=0.00720
+[cqr][epoch 023] train_loss=0.00484  val_loss=0.00694
+[cqr][epoch 024] train_loss=0.00458  val_loss=0.00672
+[cqr][epoch 025] train_loss=0.00454  val_loss=0.00688
+[cqr][epoch 026] train_loss=0.00463  val_loss=0.00684
+[cqr][epoch 027] train_loss=0.00462  val_loss=0.00703
+[cqr][epoch 028] train_loss=0.00461  val_loss=0.00673
+[cqr][epoch 029] train_loss=0.00453  val_loss=0.00668
+[cqr][epoch 030] train_loss=0.00447  val_loss=0.00677
+[cqr][epoch 031] train_loss=0.00461  val_loss=0.00690
+[cqr][epoch 032] train_loss=0.00459  val_loss=0.00666
+[cqr][epoch 033] train_loss=0.00440  val_loss=0.00667
+[cqr][epoch 034] train_loss=0.00438  val_loss=0.00663
+[cqr][epoch 035] train_loss=0.00437  val_loss=0.00678
+[cqr][epoch 036] train_loss=0.00438  val_loss=0.00668
+[cqr][epoch 037] train_loss=0.00447  val_loss=0.00697
+[cqr][epoch 038] train_loss=0.00431  val_loss=0.00713
+[cqr][epoch 039] train_loss=0.00439  val_loss=0.00682
+[cqr][epoch 040] train_loss=0.00429  val_loss=0.00680
+[cqr][epoch 041] train_loss=0.00422  val_loss=0.00663
+[cqr][epoch 042] train_loss=0.00428  val_loss=0.00668
+[cqr][epoch 043] train_loss=0.00427  val_loss=0.00666
+[cqr][epoch 044] train_loss=0.00419  val_loss=0.00677
+[cqr][epoch 045] train_loss=0.00419  val_loss=0.00663
+[cqr][epoch 046] train_loss=0.00418  val_loss=0.00659
+[cqr][epoch 047] train_loss=0.00412  val_loss=0.00666
+[cqr][epoch 048] train_loss=0.00419  val_loss=0.00671
+[cqr][epoch 049] train_loss=0.00407  val_loss=0.00667
+[cqr][epoch 050] train_loss=0.00408  val_loss=0.00668
+[cqr][epoch 051] train_loss=0.00418  val_loss=0.00671
+[cqr][epoch 052] train_loss=0.00410  val_loss=0.00654
+[cqr][epoch 053] train_loss=0.00408  val_loss=0.00667
+[cqr][epoch 054] train_loss=0.00407  val_loss=0.00687
+[cqr][epoch 055] train_loss=0.00423  val_loss=0.00686
+[cqr][epoch 056] train_loss=0.00413  val_loss=0.00668
+[cqr][epoch 057] train_loss=0.00404  val_loss=0.00684
+[cqr][epoch 058] train_loss=0.00405  val_loss=0.00676
+[cqr][epoch 059] train_loss=0.00400  val_loss=0.00686
+[cqr][epoch 060] train_loss=0.00394  val_loss=0.00683
+[cqr][epoch 061] train_loss=0.00403  val_loss=0.00711
+[cqr][epoch 062] train_loss=0.00413  val_loss=0.00677
+[cqr][epoch 063] train_loss=0.00399  val_loss=0.00675
+[cqr][epoch 064] train_loss=0.00391  val_loss=0.00687
+[cqr][epoch 065] train_loss=0.00391  val_loss=0.00679
+[cqr][epoch 066] train_loss=0.00388  val_loss=0.00684
+[cqr][epoch 067] train_loss=0.00393  val_loss=0.00692
+[cqr] early stopping at epoch 67 (best val_loss=0.00654)
+[cqr] quantile crossings fixed by sorting -- val/test now monotonic (sanity check: 0 remaining)
+[cqr:pooled][test] overall coverage=89.24%  MPIW=0.04271  MAE=0.01506
+  BIT: coverage=88.84%
+  CALCE: coverage=81.84%
+  MIT: coverage=91.81%
+  NASA: coverage=78.95%
+  Oxford: coverage=94.83%
+  RWTH: coverage=88.39%
+  XJTU: coverage=89.25%
+[cqr:groupwise][test] overall coverage=89.20%  MPIW=0.04380  MAE=0.01506
+  BIT: coverage=89.76%
+  CALCE: coverage=85.54%
+  MIT: coverage=89.78%
+  NASA: coverage=90.13%
+  Oxford: coverage=91.38%
+  RWTH: coverage=89.31%
+  XJTU: coverage=88.90%
+
+[cqr] saved outputs/cqr_pooled_results.json, outputs/cqr_groupwise_results.json, outputs/cqr_predictions.npz, outputs/cqr_model.pt

@@ -1,0 +1,92 @@
+
+===== split seed 42 =====
+deterministic  MAE_z=0.01347 RMSE_z=0.10591 cov=89.6% MPIW=0.04091 meanDev5=4.09
+mc_mean        MAE_z=0.01348 RMSE_z=0.10592 cov=89.6% MPIW=0.04389 meanDev5=3.96
+
+dataset        det   mc_mean   persist  det beats persistence?
+MIT        0.00013   0.00013   0.00035  yes
+RWTH       0.00084   0.00084   0.00112  yes
+XJTU       0.00058   0.00058   0.00099  yes
+BIT        0.02805   0.02812   0.04035  yes
+CALCE      0.00888   0.00887   0.01190  yes
+Oxford     0.00124   0.00125   0.00268  yes
+NASA       0.01212   0.01205   0.01265  yes
+
+===== split seed 43 =====
+deterministic  MAE_z=0.01340 RMSE_z=0.12155 cov=89.9% MPIW=0.03156 meanDev5=6.06
+mc_mean        MAE_z=0.01343 RMSE_z=0.12173 cov=89.9% MPIW=0.03137 meanDev5=6.05
+
+dataset        det   mc_mean   persist  det beats persistence?
+MIT        0.00016   0.00016   0.00035  yes
+RWTH       0.00094   0.00094   0.00127  yes
+XJTU       0.00103   0.00103   0.00161  yes
+BIT        0.02988   0.03003   0.03884  yes
+CALCE      0.00761   0.00761   0.01174  yes
+Oxford     0.00446   0.00435   0.00434  no
+NASA       0.00458   0.00458   0.00519  yes
+
+===== split seed 44 =====
+deterministic  MAE_z=0.01018 RMSE_z=0.08873 cov=90.6% MPIW=0.03836 meanDev5=1.25
+mc_mean        MAE_z=0.01019 RMSE_z=0.08858 cov=90.7% MPIW=0.03869 meanDev5=1.42
+
+dataset        det   mc_mean   persist  det beats persistence?
+MIT        0.00016   0.00016   0.00032  yes
+RWTH       0.00078   0.00078   0.00109  yes
+XJTU       0.00069   0.00069   0.00122  yes
+BIT        0.02163   0.02170   0.04121  yes
+CALCE      0.00632   0.00631   0.00977  yes
+Oxford     0.00140   0.00139   0.00268  yes
+NASA       0.00455   0.00456   0.00572  yes
+
+===== split seed 45 =====
+deterministic  MAE_z=0.01427 RMSE_z=0.10943 cov=88.2% MPIW=0.05093 meanDev5=4.10
+mc_mean        MAE_z=0.01428 RMSE_z=0.10913 cov=88.3% MPIW=0.05267 meanDev5=3.91
+
+dataset        det   mc_mean   persist  det beats persistence?
+MIT        0.00040   0.00040   0.00055  yes
+RWTH       0.00080   0.00081   0.00112  yes
+XJTU       0.00073   0.00073   0.00139  yes
+BIT        0.02785   0.02779   0.03872  yes
+CALCE      0.00701   0.00703   0.01114  yes
+Oxford     0.00127   0.00127   0.00274  yes
+NASA       0.01820   0.01820   0.01817  no
+
+===== split seed 46 =====
+deterministic  MAE_z=0.01008 RMSE_z=0.09446 cov=90.5% MPIW=0.04004 meanDev5=1.92
+mc_mean        MAE_z=0.01008 RMSE_z=0.09437 cov=90.5% MPIW=0.03918 meanDev5=1.76
+
+dataset        det   mc_mean   persist  det beats persistence?
+MIT        0.00015   0.00015   0.00034  yes
+RWTH       0.00092   0.00092   0.00133  yes
+XJTU       0.00060   0.00060   0.00097  yes
+BIT        0.02212   0.02209   0.02843  yes
+CALCE      0.00583   0.00584   0.00943  yes
+Oxford     0.00305   0.00303   0.00434  yes
+NASA       0.00727   0.00727   0.00812  yes
+
+{
+  "n_splits": 5,
+  "det_lower_mae_count": 4,
+  "det_narrower_count": 3,
+  "mae_reduction_pct_mean": 0.07415176234156995,
+  "mae_reduction_pct_min": -0.0252069451373238,
+  "width_reduction_pct_mean": 1.6264574457740768,
+  "width_reduction_pct_min": -2.2012145937238436,
+  "det_coverage_min": 0.8824239311850045,
+  "det_coverage_max": 0.9063473116047333,
+  "mc_coverage_min": 0.8830915393503659,
+  "mc_coverage_max": 0.9066587087398796,
+  "det_mean_dev_five_mean": 0.034831419941379754,
+  "mc_mean_dev_five_mean": 0.03418106892348552,
+  "det_beats_persistence_count": {
+    "MIT": 5,
+    "RWTH": 5,
+    "XJTU": 5,
+    "BIT": 5,
+    "CALCE": 5,
+    "Oxford": 4,
+    "NASA": 4
+  }
+}
+
+saved C:\Users\User\PycharmProjects\outputs\deterministic_predictor_results.json

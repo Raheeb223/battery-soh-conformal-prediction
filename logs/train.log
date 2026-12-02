@@ -1,0 +1,47 @@
+[train:best] using device: cuda
+[best][epoch 001] train_loss=0.01369  val_loss=0.01966
+[best][epoch 002] train_loss=0.01369  val_loss=0.01967
+[best][epoch 003] train_loss=0.01368  val_loss=0.01965
+[best][epoch 004] train_loss=0.01368  val_loss=0.01966
+[best][epoch 005] train_loss=0.01368  val_loss=0.01966
+[best][epoch 006] train_loss=0.01368  val_loss=0.01965
+[best][epoch 007] train_loss=0.01372  val_loss=0.01965
+[best][epoch 008] train_loss=0.01368  val_loss=0.01965
+[best][epoch 009] train_loss=0.01368  val_loss=0.01968
+[best][epoch 010] train_loss=0.01368  val_loss=0.01966
+[best][epoch 011] train_loss=0.01368  val_loss=0.01965
+[best][epoch 012] train_loss=0.01368  val_loss=0.01965
+[best][epoch 013] train_loss=0.01368  val_loss=0.01965
+[best][epoch 014] train_loss=0.01368  val_loss=0.01967
+[best][epoch 015] train_loss=0.01368  val_loss=0.01966
+[best][epoch 016] train_loss=0.01368  val_loss=0.01965
+[best][epoch 017] train_loss=0.01368  val_loss=0.01966
+[best][epoch 018] train_loss=0.01368  val_loss=0.01966
+[best][epoch 019] train_loss=0.01368  val_loss=0.01966
+[best][epoch 020] train_loss=0.01368  val_loss=0.01966
+[best][epoch 021] train_loss=0.01368  val_loss=0.01966
+[best][epoch 022] train_loss=0.01368  val_loss=0.01965
+[best][epoch 023] train_loss=0.01368  val_loss=0.01966
+[best][epoch 024] train_loss=0.01368  val_loss=0.01967
+[best][epoch 025] train_loss=0.01368  val_loss=0.01965
+[best][epoch 026] train_loss=0.01368  val_loss=0.01965
+[best][epoch 027] train_loss=0.01368  val_loss=0.01965
+[best][epoch 028] train_loss=0.01368  val_loss=0.01966
+[best][epoch 029] train_loss=0.01368  val_loss=0.01966
+[best][epoch 030] train_loss=0.01368  val_loss=0.01965
+[best][epoch 031] train_loss=0.01368  val_loss=0.01965
+[best] early stopping at epoch 31 (best val_loss=0.01965)
+
+[best][test] overall MAE=0.01884  RMSE=0.13995
+[best][test] overall coverage @ 90% target: 89.08%
+  BIT: MAE=0.29455  coverage=87.46%
+  CALCE: MAE=0.08715  coverage=83.52%
+  MIT: MAE=0.00313  coverage=90.16%
+  NASA: MAE=0.09207  coverage=86.84%
+  Oxford: MAE=0.01746  coverage=96.55%
+  RWTH: MAE=0.00771  coverage=88.06%
+  XJTU: MAE=0.00611  coverage=97.34%
+
+real	11m22.459s
+user	0m0.015s
+sys	0m0.000s

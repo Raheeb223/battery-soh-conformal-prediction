@@ -1,0 +1,9 @@
+{
+ "no discharge": 3,
+ "partial discharge (above cut-off)": 4,
+ "other discharge current": 114,
+ "discharge not from the charged state": 878,
+ "interrupted discharge": 73,
+ "discharge does not return the charge": 41,
+ "non-positive capacity": 0
+}

@@ -1,0 +1,30 @@
+MIT    pooled       {'mae': 0.02, 'coverage': 98.67, 'width': 0.28, 'interval_score': 0.39} {'n_distinct_cells': 72, 'coverage_all': 98.61865629508813, 'lo': 96.88506654592275, 'hi': 99.6138574157698}
+MIT    groupwise    {'mae': 0.02, 'coverage': 90.06, 'width': 0.07, 'interval_score': 0.25} {'n_distinct_cells': 72, 'coverage_all': 89.90653033059407, 'lo': 85.912773152109, 'hi': 93.10273072527225}
+MIT    persistence  {'mae': 0.04, 'coverage': 89.52, 'width': 0.18, 'interval_score': 0.4} None
+RWTH   pooled       {'mae': 0.09, 'coverage': 91.98, 'width': 0.28, 'interval_score': 0.96} {'n_distinct_cells': 27, 'coverage_all': 91.94370594404742, 'lo': 91.02225786259865, 'hi': 92.82031326493184}
+RWTH   groupwise    {'mae': 0.09, 'coverage': 90.22, 'width': 0.26, 'interval_score': 0.95} {'n_distinct_cells': 27, 'coverage_all': 90.16805287933852, 'lo': 89.14849233186789, 'hi': 91.15541511768173}
+RWTH   persistence  {'mae': 0.12, 'coverage': 90.09, 'width': 0.35, 'interval_score': 1.3} None
+XJTU   pooled       {'mae': 0.07, 'coverage': 87.87, 'width': 0.28, 'interval_score': 0.67} {'n_distinct_cells': 27, 'coverage_all': 88.20298769771529, 'lo': 83.16501888104312, 'hi': 91.57632761117326}
+XJTU   groupwise    {'mae': 0.07, 'coverage': 86.3, 'width': 0.27, 'interval_score': 0.7} {'n_distinct_cells': 27, 'coverage_all': 86.7530755711775, 'lo': 81.37196264268101, 'hi': 90.60671250878168}
+XJTU   persistence  {'mae': 0.12, 'coverage': 90.35, 'width': 0.63, 'interval_score': 1.01} None
+BIT    pooled       {'mae': 2.59, 'coverage': 28.88, 'width': 0.28, 'interval_score': 49.76} {'n_distinct_cells': 38, 'coverage_all': 28.883774453394707, 'lo': 24.64764601804419, 'hi': 33.45396582902039}
+BIT    groupwise    {'mae': 2.59, 'coverage': 88.33, 'width': 9.19, 'interval_score': 43.22} {'n_distinct_cells': 38, 'coverage_all': 88.33141542002302, 'lo': 86.5915551964569, 'hi': 90.23508137432188}
+BIT    persistence  {'mae': 3.75, 'coverage': 88.91, 'width': 25.38, 'interval_score': 58.93} None
+CALCE  pooled       {'mae': 0.71, 'coverage': 49.96, 'width': 0.28, 'interval_score': 12.56} {'n_distinct_cells': 9, 'coverage_all': 49.758801929584564, 'lo': 45.373115039161945, 'hi': 54.28679811021226}
+CALCE  groupwise    {'mae': 0.71, 'coverage': 89.29, 'width': 2.07, 'interval_score': 10.73} {'n_distinct_cells': 9, 'coverage_all': 89.5672834617323, 'lo': 84.92703266157054, 'hi': 93.49372010895459}
+CALCE  persistence  {'mae': 1.08, 'coverage': 89.59, 'width': 2.64, 'interval_score': 17.38} None
+Oxford pooled       {'mae': 0.23, 'coverage': 52.3, 'width': 0.28, 'interval_score': 2.7} {'n_distinct_cells': 3, 'coverage_all': 56.69642857142857, 'lo': 36.53846153846154, 'hi': 64.28571428571429}
+Oxford groupwise    {'mae': 0.23, 'coverage': 89.74, 'width': 1.3, 'interval_score': 2.1} {'n_distinct_cells': 3, 'coverage_all': 90.625, 'lo': 86.53846153846153, 'hi': 92.85714285714286}
+Oxford persistence  {'mae': 0.34, 'coverage': 92.93, 'width': 1.57, 'interval_score': 2.07} None
+NASA   pooled       {'mae': 0.93, 'coverage': 24.47, 'width': 0.28, 'interval_score': 16.46} {'n_distinct_cells': 11, 'coverage_all': 26.857585139318886, 'lo': 16.737890217288168, 'hi': 34.85309652029826}
+NASA   groupwise    {'mae': 0.93, 'coverage': 85.41, 'width': 4.65, 'interval_score': 11.47} {'n_distinct_cells': 11, 'coverage_all': 87.77089783281734, 'lo': 73.70045129256687, 'hi': 95.94975065976625}
+NASA   persistence  {'mae': 1.0, 'coverage': 83.8, 'width': 4.5, 'interval_score': 10.71} None
+EV1 field_model/own {'mae': 0.9, 'coverage': 89.73, 'width': 4.75, 'interval_score': 8.44} {'n_distinct_cells': 52, 'coverage_all': 89.65268424090821, 'lo': 87.86306639824952, 'hi': 91.2342621765984}
+EV1 lab_model/own {'mae': 1.11, 'coverage': 89.36, 'width': 5.37, 'interval_score': 10.05} {'n_distinct_cells': 15, 'coverage_all': 89.35747405608302, 'lo': 86.58367711085006, 'hi': 92.05207979032032}
+EV1 lab_model/lab_quantile {'mae': 1.11, 'coverage': 25.22, 'width': 0.29, 'interval_score': 19.88} {'n_distinct_cells': 15, 'coverage_all': 25.215279311106205, 'lo': 21.818995426660138, 'hi': 28.263404435253445}
+EV1 persistence/own {'mae': 0.97, 'coverage': 89.92, 'width': 5.51, 'interval_score': 9.61} None
+EV2 field_model/own {'mae': 0.6, 'coverage': 91.83, 'width': 3.64, 'interval_score': 5.74} {'n_distinct_cells': 44, 'coverage_all': 91.84902629993978, 'lo': 89.4496203655286, 'hi': 93.989877976542}
+EV2 lab_model/own {'mae': 0.74, 'coverage': 91.02, 'width': 4.12, 'interval_score': 6.6} {'n_distinct_cells': 12, 'coverage_all': 91.02333931777379, 'lo': 87.14440587540278, 'hi': 94.60709390169745}
+EV2 lab_model/lab_quantile {'mae': 0.74, 'coverage': 30.88, 'width': 0.29, 'interval_score': 12.77} {'n_distinct_cells': 12, 'coverage_all': 30.879712746858168, 'lo': 24.195445632618405, 'hi': 37.19746761438814}
+EV2 persistence/own {'mae': 0.63, 'coverage': 91.62, 'width': 4.02, 'interval_score': 6.53} None
+{'MIT': 0.013108551502227783, 'RWTH': 0.05919039249420166, 'XJTU': 0.053532421588897705, 'BIT': 0.7377602159976959, 'CALCE': 0.20292699337005615, 'Oxford': 0.31680911779403687, 'NASA': 1.0430585592985153, 'EV1': 0.3190934658050537, 'EV2': 0.26224106550216675}

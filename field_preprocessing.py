@@ -8,7 +8,8 @@ point. Events are ordered by mileage. SOH is the capacity divided by the median 
 first three labelled events, the same definition as for laboratory cells (preprocessing.add_soh).
 The vehicles enter the data part-way through their life, so this SOH is the capacity relative to the
 vehicle's first labelled events, not to a new battery. The three manufacturers are the three groups
-("EV1", "EV2", "EV3"), each normalized with its own training vehicles.
+("EV1", "EV2", "EV3"). SOH is standardized with the laboratory mean and standard deviation
+(cache/processed.npz), so no field statistic is needed to apply a laboratory model.
 
 The vehicle-level 70/15/15 split, the 20-event windows and the normalization are preprocessing.py's
 own functions (cell_independent_split, make_windows, run), unchanged.
@@ -18,6 +19,8 @@ Output:   cache/field_processed.npz (cache/field_processed_split{N}.npz for othe
 Run:      python field_preprocessing.py
 """
 import os
+
+import numpy as np
 
 import config
 import evbattery_loader
@@ -45,7 +48,9 @@ def cache_path(split_seed=None):
 
 def run(split_seed=None, df=None):
     df = df if df is not None else preprocessing.add_soh(load_events())
-    return preprocessing.run(split_seed=split_seed, raw_df=df, out_path=cache_path(split_seed))
+    z = np.load(os.path.join(config.CACHE_DIR, "processed.npz"), allow_pickle=True)
+    scale = next(iter(z["soh_mean"].item().values())), next(iter(z["soh_std"].item().values()))
+    return preprocessing.run(split_seed=split_seed, raw_df=df, out_path=cache_path(split_seed), scale=scale)
 
 
 if __name__ == "__main__":

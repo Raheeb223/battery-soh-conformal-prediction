@@ -1,0 +1,36 @@
+10 law {'n': 42, 'r2': 0.788, 'mae': 8.99, 'coverage_min': 2.747, 'coverage_max': 100.0} noise {'slope': 1.213, 'r2': 0.945, 'spearman': 0.964, 'loo_factor': 1.704, 'loo_factor_max': 2.844}
+   own [81.0, 93.9] thinned [79.4, 99.4]
+   MIT     cov  92.6 thin  92.5 cellmin  44.7 p10  69.2 q 0.034 noise 0.033
+   RWTH    cov  88.0 thin  87.1 cellmin  84.1 p10  84.2 q 0.125 noise 0.109
+   XJTU    cov  93.9 thin  94.7 cellmin  77.9 p10  87.4 q 0.185 noise 0.163
+   BIT     cov  87.9 thin  99.4 cellmin  83.1 p10  84.3 q 12.773 noise 3.486
+   CALCE   cov  81.0 thin  84.3 cellmin  76.2 p10  77.9 q 0.903 noise 1.117
+   Oxford  cov  86.8 thin  79.4 cellmin  86.8 p10  86.8 q 0.239 noise 0.312
+   NASA    cov  85.2 thin  94.0 cellmin  81.7 p10  82.1 q 2.113 noise 0.928
+20 law {'n': 42, 'r2': 0.852, 'mae': 7.833, 'coverage_min': 1.974, 'coverage_max': 100.0} noise {'slope': 1.095, 'r2': 0.96, 'spearman': 0.964, 'loo_factor': 1.432, 'loo_factor_max': 2.044}
+   own [81.3, 94.8] thinned [84.5, 99.4]
+   MIT     cov  92.4 thin  92.4 cellmin  43.0 p10  72.1 q 0.033 noise 0.032
+   RWTH    cov  88.0 thin  88.7 cellmin  83.7 p10  84.3 q 0.122 noise 0.109
+   XJTU    cov  94.8 thin  95.3 cellmin  76.4 p10  88.4 q 0.176 noise 0.141
+   BIT     cov  88.1 thin  99.4 cellmin  77.2 p10  86.1 q 6.250 noise 3.505
+   CALCE   cov  81.3 thin  85.0 cellmin  76.8 p10  78.4 q 0.869 noise 1.120
+   Oxford  cov  91.4 thin  84.5 cellmin  91.4 p10  91.4 q 0.254 noise 0.314
+   NASA    cov  86.8 thin  86.2 cellmin  84.1 p10  84.5 q 2.093 noise 0.937
+30 law {'n': 42, 'r2': 0.924, 'mae': 5.851, 'coverage_min': 1.639, 'coverage_max': 100.0} noise {'slope': 1.035, 'r2': 0.944, 'spearman': 0.964, 'loo_factor': 1.434, 'loo_factor_max': 2.709}
+   own [82.7, 94.4] thinned [52.1, 99.7]
+   MIT     cov  92.6 thin  92.9 cellmin  42.6 p10  71.5 q 0.032 noise 0.032
+   RWTH    cov  88.1 thin  88.1 cellmin  84.0 p10  84.3 q 0.122 noise 0.110
+   XJTU    cov  94.4 thin  89.5 cellmin  72.4 p10  87.2 q 0.176 noise 0.132
+   BIT     cov  86.7 thin  99.7 cellmin  75.4 p10  79.7 q 4.029 noise 3.525
+   CALCE   cov  82.7 thin  84.4 cellmin  78.3 p10  79.9 q 0.853 noise 1.123
+   Oxford  cov  91.7 thin  52.1 cellmin  91.7 p10  91.7 q 0.262 noise 0.319
+   NASA    cov  86.1 thin  92.6 cellmin  82.5 p10  83.2 q 2.472 noise 0.933
+50 law {'n': 42, 'r2': 0.912, 'mae': 6.419, 'coverage_min': 1.389, 'coverage_max': 100.0} noise {'slope': 1.014, 'r2': 0.941, 'spearman': 0.964, 'loo_factor': 1.439, 'loo_factor_max': 2.559}
+   own [80.6, 94.9] thinned [39.3, 99.3]
+   MIT     cov  92.7 thin  93.5 cellmin  42.1 p10  72.2 q 0.032 noise 0.031
+   RWTH    cov  88.1 thin  87.7 cellmin  83.5 p10  84.3 q 0.122 noise 0.110
+   XJTU    cov  94.9 thin  96.9 cellmin  75.4 p10  84.7 q 0.177 noise 0.124
+   BIT     cov  87.8 thin  99.3 cellmin  79.6 p10  79.6 q 3.965 noise 3.494
+   CALCE   cov  80.6 thin  78.2 cellmin  75.9 p10  77.7 q 0.787 noise 1.126
+   Oxford  cov  92.9 thin  39.3 cellmin  92.9 p10  92.9 q 0.246 noise 0.317
+   NASA    cov  87.5 thin  91.7 cellmin  86.5 p10  86.9 q 2.210 noise 0.909

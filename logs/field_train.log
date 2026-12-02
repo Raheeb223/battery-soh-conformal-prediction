@@ -1,0 +1,318 @@
+[train:field] using device: cuda
+[field][epoch 001] train_loss=0.05806  val_loss=0.06325
+[field][epoch 002] train_loss=0.05680  val_loss=0.06179
+[field][epoch 003] train_loss=0.05661  val_loss=0.06166
+[field][epoch 004] train_loss=0.05678  val_loss=0.06197
+[field][epoch 005] train_loss=0.05655  val_loss=0.06194
+[field][epoch 006] train_loss=0.05632  val_loss=0.06175
+[field][epoch 007] train_loss=0.05637  val_loss=0.06136
+[field][epoch 008] train_loss=0.05636  val_loss=0.06227
+[field][epoch 009] train_loss=0.05631  val_loss=0.06136
+[field][epoch 010] train_loss=0.05619  val_loss=0.06179
+[field][epoch 011] train_loss=0.05610  val_loss=0.06165
+[field][epoch 012] train_loss=0.05624  val_loss=0.06156
+[field][epoch 013] train_loss=0.05607  val_loss=0.06157
+[field][epoch 014] train_loss=0.05613  val_loss=0.06142
+[field][epoch 015] train_loss=0.05599  val_loss=0.06145
+[field][epoch 016] train_loss=0.05613  val_loss=0.06182
+[field][epoch 017] train_loss=0.05609  val_loss=0.06147
+[field][epoch 018] train_loss=0.05626  val_loss=0.06157
+[field][epoch 019] train_loss=0.05594  val_loss=0.06174
+[field][epoch 020] train_loss=0.05595  val_loss=0.06193
+[field][epoch 021] train_loss=0.05590  val_loss=0.06134
+[field][epoch 022] train_loss=0.05581  val_loss=0.06161
+[field][epoch 023] train_loss=0.05583  val_loss=0.06138
+[field][epoch 024] train_loss=0.05572  val_loss=0.06157
+[field][epoch 025] train_loss=0.05598  val_loss=0.06133
+[field][epoch 026] train_loss=0.05593  val_loss=0.06160
+[field][epoch 027] train_loss=0.05577  val_loss=0.06118
+[field][epoch 028] train_loss=0.05560  val_loss=0.06173
+[field][epoch 029] train_loss=0.05569  val_loss=0.06128
+[field][epoch 030] train_loss=0.05570  val_loss=0.06132
+[field][epoch 031] train_loss=0.05558  val_loss=0.06133
+[field][epoch 032] train_loss=0.05555  val_loss=0.06140
+[field][epoch 033] train_loss=0.05573  val_loss=0.06163
+[field][epoch 034] train_loss=0.05549  val_loss=0.06139
+[field][epoch 035] train_loss=0.05554  val_loss=0.06140
+[field][epoch 036] train_loss=0.05537  val_loss=0.06165
+[field][epoch 037] train_loss=0.05541  val_loss=0.06137
+[field][epoch 038] train_loss=0.05548  val_loss=0.06160
+[field][epoch 039] train_loss=0.05530  val_loss=0.06148
+[field][epoch 040] train_loss=0.05535  val_loss=0.06169
+[field][epoch 041] train_loss=0.05540  val_loss=0.06147
+[field][epoch 042] train_loss=0.05531  val_loss=0.06174
+[field] early stopping at epoch 42 (best val_loss=0.06118)
+[conformal] WARNING: no calibration data for ['EV3'] (no validation windows for that group in this split); using the mean qhat of the calibrated groups for it.
+[conformal] WARNING: no calibration data for ['EV3'] (no validation windows for that group in this split); using the mean qhat of the calibrated groups for it.
+
+[field][test] overall MAE=0.06418  RMSE=0.12409
+[field][test] overall coverage @ 90% target: 89.81%
+  EV1: MAE=0.07074  coverage=88.98%
+  EV2: MAE=0.04940  coverage=91.68%
+  EV3: MAE=0.04693  coverage=92.04%
+[split] EV1: 100 cells -> train=70, val=15, test=15
+[split] EV2: 83 cells -> train=59, val=12, test=12
+[split] EV3: 8 cells -> train=6, val=1, test=1
+[split] train cells: 135, val cells: 28, test cells: 28
+[windows] window=20  train: (28970, 20, 1), val: (5962, 20, 1), test: (5280, 20, 1)
+  [windows:train] EV1=17236, EV2=10863, EV3=871
+  [windows:val] EV1=4428, EV2=1534
+  [windows:test] EV1=3313, EV2=1759, EV3=208
+[preprocessing] cached to C:\Users\User\PycharmProjects\cache\field_processed_split43.npz
+[train:field_split43] using device: cuda
+[field_split43][epoch 001] train_loss=0.05920  val_loss=0.06373
+[field_split43][epoch 002] train_loss=0.05797  val_loss=0.06340
+[field_split43][epoch 003] train_loss=0.05793  val_loss=0.06301
+[field_split43][epoch 004] train_loss=0.05785  val_loss=0.06343
+[field_split43][epoch 005] train_loss=0.05746  val_loss=0.06262
+[field_split43][epoch 006] train_loss=0.05750  val_loss=0.06402
+[field_split43][epoch 007] train_loss=0.05724  val_loss=0.06281
+[field_split43][epoch 008] train_loss=0.05741  val_loss=0.06268
+[field_split43][epoch 009] train_loss=0.05748  val_loss=0.06242
+[field_split43][epoch 010] train_loss=0.05737  val_loss=0.06253
+[field_split43][epoch 011] train_loss=0.05693  val_loss=0.06291
+[field_split43][epoch 012] train_loss=0.05724  val_loss=0.06298
+[field_split43][epoch 013] train_loss=0.05704  val_loss=0.06283
+[field_split43][epoch 014] train_loss=0.05716  val_loss=0.06303
+[field_split43][epoch 015] train_loss=0.05716  val_loss=0.06264
+[field_split43][epoch 016] train_loss=0.05697  val_loss=0.06332
+[field_split43][epoch 017] train_loss=0.05703  val_loss=0.06286
+[field_split43][epoch 018] train_loss=0.05690  val_loss=0.06264
+[field_split43][epoch 019] train_loss=0.05698  val_loss=0.06239
+[field_split43][epoch 020] train_loss=0.05680  val_loss=0.06243
+[field_split43][epoch 021] train_loss=0.05688  val_loss=0.06274
+[field_split43][epoch 022] train_loss=0.05700  val_loss=0.06272
+[field_split43][epoch 023] train_loss=0.05710  val_loss=0.06228
+[field_split43][epoch 024] train_loss=0.05665  val_loss=0.06250
+[field_split43][epoch 025] train_loss=0.05683  val_loss=0.06264
+[field_split43][epoch 026] train_loss=0.05681  val_loss=0.06212
+[field_split43][epoch 027] train_loss=0.05675  val_loss=0.06330
+[field_split43][epoch 028] train_loss=0.05684  val_loss=0.06243
+[field_split43][epoch 029] train_loss=0.05671  val_loss=0.06271
+[field_split43][epoch 030] train_loss=0.05669  val_loss=0.06287
+[field_split43][epoch 031] train_loss=0.05654  val_loss=0.06250
+[field_split43][epoch 032] train_loss=0.05646  val_loss=0.06242
+[field_split43][epoch 033] train_loss=0.05667  val_loss=0.06275
+[field_split43][epoch 034] train_loss=0.05649  val_loss=0.06253
+[field_split43][epoch 035] train_loss=0.05635  val_loss=0.06233
+[field_split43][epoch 036] train_loss=0.05665  val_loss=0.06240
+[field_split43][epoch 037] train_loss=0.05663  val_loss=0.06235
+[field_split43][epoch 038] train_loss=0.05631  val_loss=0.06328
+[field_split43][epoch 039] train_loss=0.05635  val_loss=0.06272
+[field_split43][epoch 040] train_loss=0.05650  val_loss=0.06238
+[field_split43][epoch 041] train_loss=0.05615  val_loss=0.06229
+[field_split43] early stopping at epoch 41 (best val_loss=0.06212)
+[conformal] WARNING: no calibration data for ['EV3'] (no validation windows for that group in this split); using the mean qhat of the calibrated groups for it.
+[conformal] WARNING: no calibration data for ['EV3'] (no validation windows for that group in this split); using the mean qhat of the calibrated groups for it.
+
+[field_split43][test] overall MAE=0.05728  RMSE=0.11299
+[field_split43][test] overall coverage @ 90% target: 91.33%
+  EV1: MAE=0.06402  coverage=91.97%
+  EV2: MAE=0.04661  coverage=89.54%
+  EV3: MAE=0.04033  coverage=96.15%
+[split] EV1: 100 cells -> train=70, val=15, test=15
+[split] EV2: 83 cells -> train=59, val=12, test=12
+[split] EV3: 8 cells -> train=6, val=1, test=1
+[split] train cells: 135, val cells: 28, test cells: 28
+[windows] window=20  train: (27813, 20, 1), val: (6071, 20, 1), test: (6328, 20, 1)
+  [windows:train] EV1=17064, EV2=9978, EV3=771
+  [windows:val] EV1=4131, EV2=1840, EV3=100
+  [windows:test] EV1=3782, EV2=2338, EV3=208
+[preprocessing] cached to C:\Users\User\PycharmProjects\cache\field_processed_split44.npz
+[train:field_split44] using device: cuda
+[field_split44][epoch 001] train_loss=0.06012  val_loss=0.05659
+[field_split44][epoch 002] train_loss=0.05881  val_loss=0.05602
+[field_split44][epoch 003] train_loss=0.05878  val_loss=0.05600
+[field_split44][epoch 004] train_loss=0.05864  val_loss=0.05589
+[field_split44][epoch 005] train_loss=0.05846  val_loss=0.05583
+[field_split44][epoch 006] train_loss=0.05867  val_loss=0.05589
+[field_split44][epoch 007] train_loss=0.05848  val_loss=0.05609
+[field_split44][epoch 008] train_loss=0.05847  val_loss=0.05641
+[field_split44][epoch 009] train_loss=0.05844  val_loss=0.05626
+[field_split44][epoch 010] train_loss=0.05851  val_loss=0.05545
+[field_split44][epoch 011] train_loss=0.05830  val_loss=0.05559
+[field_split44][epoch 012] train_loss=0.05849  val_loss=0.05582
+[field_split44][epoch 013] train_loss=0.05822  val_loss=0.05582
+[field_split44][epoch 014] train_loss=0.05802  val_loss=0.05590
+[field_split44][epoch 015] train_loss=0.05806  val_loss=0.05548
+[field_split44][epoch 016] train_loss=0.05809  val_loss=0.05577
+[field_split44][epoch 017] train_loss=0.05793  val_loss=0.05552
+[field_split44][epoch 018] train_loss=0.05811  val_loss=0.05545
+[field_split44][epoch 019] train_loss=0.05799  val_loss=0.05569
+[field_split44][epoch 020] train_loss=0.05802  val_loss=0.05557
+[field_split44][epoch 021] train_loss=0.05784  val_loss=0.05569
+[field_split44][epoch 022] train_loss=0.05784  val_loss=0.05565
+[field_split44][epoch 023] train_loss=0.05782  val_loss=0.05538
+[field_split44][epoch 024] train_loss=0.05775  val_loss=0.05568
+[field_split44][epoch 025] train_loss=0.05761  val_loss=0.05542
+[field_split44][epoch 026] train_loss=0.05766  val_loss=0.05566
+[field_split44][epoch 027] train_loss=0.05779  val_loss=0.05567
+[field_split44][epoch 028] train_loss=0.05756  val_loss=0.05543
+[field_split44][epoch 029] train_loss=0.05762  val_loss=0.05551
+[field_split44][epoch 030] train_loss=0.05752  val_loss=0.05541
+[field_split44][epoch 031] train_loss=0.05761  val_loss=0.05558
+[field_split44][epoch 032] train_loss=0.05755  val_loss=0.05561
+[field_split44][epoch 033] train_loss=0.05752  val_loss=0.05545
+[field_split44][epoch 034] train_loss=0.05748  val_loss=0.05543
+[field_split44][epoch 035] train_loss=0.05754  val_loss=0.05555
+[field_split44][epoch 036] train_loss=0.05745  val_loss=0.05540
+[field_split44][epoch 037] train_loss=0.05732  val_loss=0.05593
+[field_split44][epoch 038] train_loss=0.05728  val_loss=0.05566
+[field_split44] early stopping at epoch 38 (best val_loss=0.05538)
+
+[field_split44][test] overall MAE=0.05971  RMSE=0.11173
+[field_split44][test] overall coverage @ 90% target: 88.95%
+  EV1: MAE=0.07050  coverage=87.39%
+  EV2: MAE=0.04399  coverage=90.59%
+  EV3: MAE=0.04026  coverage=99.04%
+[split] EV1: 100 cells -> train=70, val=15, test=15
+[split] EV2: 83 cells -> train=59, val=12, test=12
+[split] EV3: 8 cells -> train=6, val=1, test=1
+[split] train cells: 135, val cells: 28, test cells: 28
+[windows] window=20  train: (29640, 20, 1), val: (4329, 20, 1), test: (6243, 20, 1)
+  [windows:train] EV1=18046, EV2=10546, EV3=1048
+  [windows:val] EV1=2751, EV2=1547, EV3=31
+  [windows:test] EV1=4180, EV2=2063
+[preprocessing] cached to C:\Users\User\PycharmProjects\cache\field_processed_split45.npz
+[train:field_split45] using device: cuda
+[field_split45][epoch 001] train_loss=0.05965  val_loss=0.06671
+[field_split45][epoch 002] train_loss=0.05855  val_loss=0.06657
+[field_split45][epoch 003] train_loss=0.05847  val_loss=0.06675
+[field_split45][epoch 004] train_loss=0.05818  val_loss=0.06656
+[field_split45][epoch 005] train_loss=0.05815  val_loss=0.06643
+[field_split45][epoch 006] train_loss=0.05809  val_loss=0.06657
+[field_split45][epoch 007] train_loss=0.05803  val_loss=0.06657
+[field_split45][epoch 008] train_loss=0.05798  val_loss=0.06640
+[field_split45][epoch 009] train_loss=0.05805  val_loss=0.06632
+[field_split45][epoch 010] train_loss=0.05790  val_loss=0.06630
+[field_split45][epoch 011] train_loss=0.05794  val_loss=0.06646
+[field_split45][epoch 012] train_loss=0.05793  val_loss=0.06653
+[field_split45][epoch 013] train_loss=0.05800  val_loss=0.06672
+[field_split45][epoch 014] train_loss=0.05793  val_loss=0.06640
+[field_split45][epoch 015] train_loss=0.05785  val_loss=0.06633
+[field_split45][epoch 016] train_loss=0.05790  val_loss=0.06640
+[field_split45][epoch 017] train_loss=0.05775  val_loss=0.06675
+[field_split45][epoch 018] train_loss=0.05782  val_loss=0.06642
+[field_split45][epoch 019] train_loss=0.05772  val_loss=0.06642
+[field_split45][epoch 020] train_loss=0.05772  val_loss=0.06629
+[field_split45][epoch 021] train_loss=0.05771  val_loss=0.06622
+[field_split45][epoch 022] train_loss=0.05777  val_loss=0.06657
+[field_split45][epoch 023] train_loss=0.05768  val_loss=0.06634
+[field_split45][epoch 024] train_loss=0.05762  val_loss=0.06640
+[field_split45][epoch 025] train_loss=0.05752  val_loss=0.06628
+[field_split45][epoch 026] train_loss=0.05747  val_loss=0.06625
+[field_split45][epoch 027] train_loss=0.05765  val_loss=0.06622
+[field_split45][epoch 028] train_loss=0.05738  val_loss=0.06628
+[field_split45][epoch 029] train_loss=0.05737  val_loss=0.06605
+[field_split45][epoch 030] train_loss=0.05748  val_loss=0.06621
+[field_split45][epoch 031] train_loss=0.05747  val_loss=0.06615
+[field_split45][epoch 032] train_loss=0.05748  val_loss=0.06636
+[field_split45][epoch 033] train_loss=0.05741  val_loss=0.06620
+[field_split45][epoch 034] train_loss=0.05740  val_loss=0.06625
+[field_split45][epoch 035] train_loss=0.05735  val_loss=0.06636
+[field_split45][epoch 036] train_loss=0.05730  val_loss=0.06591
+[field_split45][epoch 037] train_loss=0.05729  val_loss=0.06628
+[field_split45][epoch 038] train_loss=0.05726  val_loss=0.06633
+[field_split45][epoch 039] train_loss=0.05730  val_loss=0.06612
+[field_split45][epoch 040] train_loss=0.05724  val_loss=0.06640
+[field_split45][epoch 041] train_loss=0.05735  val_loss=0.06627
+[field_split45][epoch 042] train_loss=0.05725  val_loss=0.06631
+[field_split45][epoch 043] train_loss=0.05722  val_loss=0.06652
+[field_split45][epoch 044] train_loss=0.05715  val_loss=0.06606
+[field_split45][epoch 045] train_loss=0.05720  val_loss=0.06636
+[field_split45][epoch 046] train_loss=0.05734  val_loss=0.06619
+[field_split45][epoch 047] train_loss=0.05715  val_loss=0.06587
+[field_split45][epoch 048] train_loss=0.05708  val_loss=0.06641
+[field_split45][epoch 049] train_loss=0.05694  val_loss=0.06640
+[field_split45][epoch 050] train_loss=0.05703  val_loss=0.06647
+[field_split45][epoch 051] train_loss=0.05699  val_loss=0.06651
+[field_split45][epoch 052] train_loss=0.05694  val_loss=0.06625
+[field_split45][epoch 053] train_loss=0.05694  val_loss=0.06624
+[field_split45][epoch 054] train_loss=0.05676  val_loss=0.06647
+[field_split45][epoch 055] train_loss=0.05687  val_loss=0.06616
+[field_split45][epoch 056] train_loss=0.05689  val_loss=0.06634
+[field_split45][epoch 057] train_loss=0.05701  val_loss=0.06610
+[field_split45][epoch 058] train_loss=0.05685  val_loss=0.06598
+[field_split45][epoch 059] train_loss=0.05683  val_loss=0.06644
+[field_split45][epoch 060] train_loss=0.05676  val_loss=0.06665
+[field_split45][epoch 061] train_loss=0.05664  val_loss=0.06617
+[field_split45][epoch 062] train_loss=0.05654  val_loss=0.06635
+[field_split45] early stopping at epoch 62 (best val_loss=0.06587)
+
+[field_split45][test] overall MAE=0.05314  RMSE=0.09872
+[field_split45][test] overall coverage @ 90% target: 93.10%
+  EV1: MAE=0.06225  coverage=90.98%
+  EV2: MAE=0.03467  coverage=97.38%
+[split] EV1: 100 cells -> train=70, val=15, test=15
+[split] EV2: 83 cells -> train=59, val=12, test=12
+[split] EV3: 8 cells -> train=6, val=1, test=1
+[split] train cells: 135, val cells: 28, test cells: 28
+[windows] window=20  train: (26920, 20, 1), val: (5969, 20, 1), test: (7323, 20, 1)
+  [windows:train] EV1=16934, EV2=9404, EV3=582
+  [windows:val] EV1=3059, EV2=2621, EV3=289
+  [windows:test] EV1=4984, EV2=2131, EV3=208
+[preprocessing] cached to C:\Users\User\PycharmProjects\cache\field_processed_split46.npz
+[train:field_split46] using device: cuda
+[field_split46][epoch 001] train_loss=0.06115  val_loss=0.05420
+[field_split46][epoch 002] train_loss=0.06016  val_loss=0.05376
+[field_split46][epoch 003] train_loss=0.05968  val_loss=0.05384
+[field_split46][epoch 004] train_loss=0.05960  val_loss=0.05425
+[field_split46][epoch 005] train_loss=0.05943  val_loss=0.05381
+[field_split46][epoch 006] train_loss=0.05966  val_loss=0.05359
+[field_split46][epoch 007] train_loss=0.05936  val_loss=0.05356
+[field_split46][epoch 008] train_loss=0.05943  val_loss=0.05395
+[field_split46][epoch 009] train_loss=0.05918  val_loss=0.05356
+[field_split46][epoch 010] train_loss=0.05897  val_loss=0.05374
+[field_split46][epoch 011] train_loss=0.05957  val_loss=0.05345
+[field_split46][epoch 012] train_loss=0.05915  val_loss=0.05343
+[field_split46][epoch 013] train_loss=0.05891  val_loss=0.05347
+[field_split46][epoch 014] train_loss=0.05894  val_loss=0.05342
+[field_split46][epoch 015] train_loss=0.05897  val_loss=0.05342
+[field_split46][epoch 016] train_loss=0.05933  val_loss=0.05337
+[field_split46][epoch 017] train_loss=0.05888  val_loss=0.05345
+[field_split46][epoch 018] train_loss=0.05877  val_loss=0.05331
+[field_split46][epoch 019] train_loss=0.05895  val_loss=0.05333
+[field_split46][epoch 020] train_loss=0.05865  val_loss=0.05329
+[field_split46][epoch 021] train_loss=0.05881  val_loss=0.05346
+[field_split46][epoch 022] train_loss=0.05896  val_loss=0.05326
+[field_split46][epoch 023] train_loss=0.05854  val_loss=0.05329
+[field_split46][epoch 024] train_loss=0.05874  val_loss=0.05323
+[field_split46][epoch 025] train_loss=0.05863  val_loss=0.05345
+[field_split46][epoch 026] train_loss=0.05846  val_loss=0.05318
+[field_split46][epoch 027] train_loss=0.05891  val_loss=0.05311
+[field_split46][epoch 028] train_loss=0.05833  val_loss=0.05350
+[field_split46][epoch 029] train_loss=0.05847  val_loss=0.05317
+[field_split46][epoch 030] train_loss=0.05849  val_loss=0.05315
+[field_split46][epoch 031] train_loss=0.05834  val_loss=0.05347
+[field_split46][epoch 032] train_loss=0.05871  val_loss=0.05355
+[field_split46][epoch 033] train_loss=0.05882  val_loss=0.05312
+[field_split46][epoch 034] train_loss=0.05873  val_loss=0.05354
+[field_split46][epoch 035] train_loss=0.05842  val_loss=0.05344
+[field_split46][epoch 036] train_loss=0.05850  val_loss=0.05321
+[field_split46][epoch 037] train_loss=0.05825  val_loss=0.05319
+[field_split46][epoch 038] train_loss=0.05825  val_loss=0.05319
+[field_split46][epoch 039] train_loss=0.05814  val_loss=0.05310
+[field_split46][epoch 040] train_loss=0.05806  val_loss=0.05311
+[field_split46][epoch 041] train_loss=0.05816  val_loss=0.05300
+[field_split46][epoch 042] train_loss=0.05810  val_loss=0.05311
+[field_split46][epoch 043] train_loss=0.05804  val_loss=0.05314
+[field_split46][epoch 044] train_loss=0.05818  val_loss=0.05340
+[field_split46][epoch 045] train_loss=0.05804  val_loss=0.05316
+[field_split46][epoch 046] train_loss=0.05801  val_loss=0.05322
+[field_split46][epoch 047] train_loss=0.05817  val_loss=0.05350
+[field_split46][epoch 048] train_loss=0.05810  val_loss=0.05348
+[field_split46][epoch 049] train_loss=0.05793  val_loss=0.05322
+[field_split46][epoch 050] train_loss=0.05781  val_loss=0.05328
+[field_split46][epoch 051] train_loss=0.05764  val_loss=0.05331
+[field_split46][epoch 052] train_loss=0.05793  val_loss=0.05342
+[field_split46][epoch 053] train_loss=0.05786  val_loss=0.05324
+[field_split46][epoch 054] train_loss=0.05773  val_loss=0.05330
+[field_split46][epoch 055] train_loss=0.05788  val_loss=0.05334
+[field_split46][epoch 056] train_loss=0.05765  val_loss=0.05321
+[field_split46] early stopping at epoch 56 (best val_loss=0.05300)
+
+[field_split46][test] overall MAE=0.05784  RMSE=0.10533
+[field_split46][test] overall coverage @ 90% target: 89.54%
+  EV1: MAE=0.06443  coverage=89.27%
+  EV2: MAE=0.04414  coverage=89.63%
+  EV3: MAE=0.04036  coverage=95.19%

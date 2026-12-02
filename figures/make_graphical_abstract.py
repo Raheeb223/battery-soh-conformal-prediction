@@ -1,21 +1,23 @@
 """
 Graphical abstract (submitted as a separate file, in colour; not part of the manuscript body).
 
-A one-line message and three panels, all values from results_registry.json: coverage of a pooled
-vs. a groupwise quantile per dataset; borrowing from other datasets vs. own-data calibration; and
-calibration of new data (a dataset left out of training, and field vehicles) on other data vs. on
-its own data. One colour key serves all panels: red is calibration on pooled or other data, blue on
-the dataset's own data. Landscape at 5:2, as Elsevier asks for graphical abstracts (at least
+A one-line message and three panels, all values from outputs/*.json and results_registry.json:
+(a) a pooled laboratory quantile on each dataset and on the vehicle fleet; (b) coverage of every
+transferred interval against the error-scale ratio, with the common curve and the two external tests;
+(c) without any labelled target cell, the pooled quantile against the noise start with online updating,
+on the seven datasets left out of training and on the two external datasets (HUST, Tongji). Red is calibration taken from other data,
+blue the method of the paper. Landscape at 5:2, as Elsevier asks for graphical abstracts (at least
 1328 x 531 px).
 
 Run from the repository root:  python figures/make_graphical_abstract.py [--out DIR]
 """
 import numpy as np
 import matplotlib.pyplot as plt
-from matplotlib.patches import Patch
 from matplotlib.lines import Line2D
+from matplotlib.patches import Patch
+from matplotlib.ticker import FixedLocator, FuncFormatter, NullLocator
 
-from style import DATASETS, number, output_dir, registry_values, save, setup
+from style import DATASETS, coverage_axis, number, output, output_dir, registry_values, save, setup
 
 OUT = output_dir()
 V = registry_values()
@@ -25,34 +27,32 @@ plt.rcParams.update({
     "font.sans-serif": ["Arial", "Helvetica", "DejaVu Sans"],
     "font.size": 11,
     "axes.labelsize": 11,
-    "xtick.labelsize": 10.5,
+    "xtick.labelsize": 10,
     "ytick.labelsize": 10,
     "axes.linewidth": 0.8,
 })
 
 OTHER = "#C44E52"
-OWN = "#4C72B0"
-NEUTRAL = "#9a9a9a"
+OURS = "#4C72B0"
+NEUTRAL = "#b0b0b0"
 INK = "#222222"
 GRID = "#e6e6e6"
-W = 0.38
 
 fig = plt.figure(figsize=(13.3, 5.85))
-gs = fig.add_gridspec(1, 3, width_ratios=[1.45, 1.0, 1.0], left=0.045, right=0.99, bottom=0.12,
-                      top=0.72, wspace=0.42)
+gs = fig.add_gridspec(1, 3, width_ratios=[1.25, 1.0, 1.25], left=0.05, right=0.99, bottom=0.15,
+                      top=0.68, wspace=0.32)
 axes = [fig.add_subplot(gs[0, i]) for i in range(3)]
 
-fig.text(0.045, 0.955, "Calibrated uncertainty for battery state of health transfers poorly "
-         "between datasets", fontsize=17, fontweight="bold", color=INK, va="top")
-fig.text(0.045, 0.885, f"Conformal 90% intervals on seven public laboratory datasets "
-         f"({V['TotalCellsLoaded']} cells) and an electric-vehicle fleet "
-         f"({V['FieldVehiclesTotal']} vehicles)", fontsize=12.5, color="#555555", va="top")
-fig.legend(handles=[Patch(color=OTHER, label="Calibrated on pooled or other data"),
-                    Patch(color=OWN, label="Calibrated on the dataset's own data"),
-                    Line2D([], [], color=INK, linestyle=(0, (4, 2)), linewidth=1.1,
-                           label="90% target")],
-           loc="upper right", bbox_to_anchor=(0.99, 0.975), ncol=1, fontsize=10.5,
-           frameon=False, handlelength=1.6)
+fig.text(0.05, 0.955, "One error-scale ratio predicts when battery-health intervals fail, "
+         "and each cell's own history repairs them", fontsize=16, fontweight="bold", color=INK, va="top")
+fig.text(0.05, 0.885, f"Conformal 90% SOH intervals: seven laboratory datasets ({V['TotalCellsLoaded']} cells), "
+         f"{V['FieldVehiclesTotal']} vehicles; external tests on HUST ({V['XvCells']}) and Tongji ({V['XtCells']} cells), "
+         "rule locked first", fontsize=11.5, color="#555555", va="top")
+fig.legend(handles=[Patch(color=OTHER, label="Interval calibrated on other data"),
+                    Patch(color=OURS, label="This work: no labelled target cells"),
+                    Line2D([], [], color=INK, linestyle=(0, (4, 2)), linewidth=1.1, label="90% target")],
+           loc="upper left", bbox_to_anchor=(0.045, 0.835), ncol=3, fontsize=10.5, frameon=False,
+           handlelength=1.6)
 
 
 def style(ax):
@@ -63,61 +63,76 @@ def style(ax):
 
 
 def title(ax, letter, text):
-    ax.set_title(f"{letter}  {text}", fontsize=12.5, fontweight="bold", loc="left", pad=10,
-                 color=INK)
+    ax.set_title(f"{letter}  {text}", fontsize=12.5, fontweight="bold", loc="left", pad=10, color=INK)
 
 
-def coverage_bars(ax, labels, left, right):
-    x = np.arange(len(labels))
-    ax.bar(x - W / 2, left, W, color=OTHER, zorder=2)
-    ax.bar(x + W / 2, right, W, color=OWN, zorder=2)
-    for xs, vals in ((x - W / 2, left), (x + W / 2, right)):
-        for xi, v in zip(xs, vals):
-            ax.text(xi, v + 1.5, f"{v:.0f}", ha="center", va="bottom", fontsize=9, color=INK,
-                    zorder=4, bbox=dict(facecolor="white", edgecolor="none", pad=0.4))
-    ax.axhline(90, color=INK, linestyle=(0, (4, 2)), linewidth=1.1, zorder=3)
-    ax.set_xticks(x, labels)
-    ax.set_xlim(-0.6, len(labels) - 0.4)
-    ax.set_ylim(0, 110)
-    ax.set_yticks([0, 20, 40, 60, 80, 100])
-    ax.set_ylabel("Test coverage (%)")
-    style(ax)
+def labels(ax, xs, vals):
+    for xi, v in zip(xs, vals):
+        ax.text(xi, v + 1.5, f"{v:.0f}", ha="center", va="bottom", fontsize=8.5, color=INK, zorder=4,
+                bbox=dict(facecolor="white", edgecolor="none", pad=0.3))
 
 
-# (a) One pooled quantile vs. each dataset on its own cells
+# (a) a pooled laboratory quantile on each dataset and on the fleet
 ax = axes[0]
-coverage_bars(ax, DATASETS, [number(V, f"PooledCoverage{d}") for d in DATASETS],
-              [number(V, f"Coverage{d}") for d in DATASETS])
-title(ax, "a", "One pooled quantile fails on single datasets")
+names = DATASETS + ["EV1", "EV2"]
+vals = [number(V, f"Im{d}PooledCov") for d in DATASETS] + [number(V, "FnEvOneLabCov"), number(V, "FnEvTwoLabCov")]
+x = np.arange(len(names))
+ax.bar(x, vals, 0.62, color=OTHER, zorder=2)
+labels(ax, x, vals)
+ax.axhline(90, color=INK, linestyle=(0, (4, 2)), linewidth=1.1, zorder=3)
+ax.set_xticks(x, names, rotation=35, ha="right")
+ax.set_xlim(-0.6, len(names) - 0.4)
+coverage_axis(ax)
+ax.set_ylabel("Test coverage (%)")
+style(ax)
+title(ax, "a", "Intervals do not travel")
 
-# (b) Borrowing vs. own data, averaged over the cell-level splits
+# (b) coverage against the error-scale ratio
 ax = axes[1]
-rows = [("Own cells only", "BvOwnDevMean", OWN),
-        ("Bayesian borrowing,\nlog scale", "BvBayesLogDevMean", NEUTRAL),
-        ("Shrinkage borrowing,\nlinear scale", "BvHierLinDevMean", OTHER),
-        ("Best method\nwithout own cells", "BvPriorNoiseDevMean", OTHER)]
-y = np.arange(len(rows))[::-1]
-vals = [number(V, k) for _, k, _ in rows]
-ax.barh(y, vals, color=[c for *_, c in rows], height=0.62, zorder=2)
-for yi, v in zip(y, vals):
-    ax.text(v + 0.25, yi, f"{v:.1f}", va="center", fontsize=10, color=INK)
-ax.set_yticks(y, [r[0] for r in rows], fontsize=10)
-ax.set_xlim(0, max(vals) * 1.22)
-ax.set_xlabel(f"Points from the 90% target (mean of {V['RepeatedSplitNSplits']} splits)")
-ax.xaxis.grid(True, color=GRID, linewidth=0.8, zorder=0)
-ax.set_axisbelow(True)
-ax.tick_params(length=0)
-ax.spines["left"].set_visible(False)
-title(ax, "b", "Borrowing does not beat own data")
+t, xv, xt = output("transfer_law"), output("external_validation"), output("external_validation_tongji")
+p = [q for q in t["pairs"] if q["kind"] != "predictor"]
+ax.scatter([q["ratio"] for q in p], [q["coverage"] for q in p], s=9, color=NEUTRAL, zorder=2, linewidths=0)
+ax.plot(t["curve"]["x"], t["curve"]["G"], color=INK, linewidth=2.0, zorder=3)
+m = output("label_free_law_frozen")["guard_margin"]
+for run in (xv["runs"][0], xt["runs"][0]):
+    ext = [(run["q_label_free"] / run["q_own"], run["label_free"]["coverage"]),
+           (run["q_label_free"] * m / run["q_own"], run["guarded"]["coverage"]),
+           (run["q_pooled"] / run["q_own"], run["pooled"]["coverage"])]
+    ax.scatter([e[0] for e in ext], [e[1] for e in ext], s=150, marker="*", color=OURS, edgecolors="white",
+               linewidths=0.6, zorder=5)
+ax.text(1.3, 25, f"{V['SlAllN']} transfers:\nratio explains {V['SlAllRsqPercent']}%\n"
+        f"external (stars): within\n{V['XvLawMae']} and {V['XtLawMae']} points", fontsize=9.5, color=INK,
+        va="center")
+ax.axhline(90, color=INK, linestyle=(0, (4, 2)), linewidth=1.1, zorder=1)
+ax.set_xscale("log")
+ax.set_xlim(0.01, 100)
+ax.xaxis.set_major_locator(FixedLocator([0.01, 0.1, 1, 10, 100]))
+ax.xaxis.set_major_formatter(FuncFormatter(lambda v, _: f"{v:g}"))
+ax.xaxis.set_minor_locator(NullLocator())
+coverage_axis(ax)
+ax.set_xlabel("Error-scale ratio  $q_\\mathrm{source}/q_\\mathrm{target}$")
+ax.set_ylabel("Test coverage (%)")
+style(ax)
+title(ax, "b", "One ratio predicts the failure")
 
-# (c) New data: calibrated on other data vs. on its own data
+# (c) no labelled target cell: pooled quantile vs. noise start with online updating
 ax = axes[2]
-cases = [("BIT\nunseen", "LodoTBITOthers", "LodoTBITOwnVal"),
-         ("XJTU\nunseen", "LodoTXJTUOthers", "LodoTXJTUOwnVal"),
-         ("EV\nmaker 1", "FieldLabPooledEvOne", "FieldLabOwnEvOne"),
-         ("EV\nmaker 2", "FieldLabPooledEvTwo", "FieldLabOwnEvTwo")]
-coverage_bars(ax, [c[0] for c in cases], [number(V, a) for _, a, _ in cases],
-              [number(V, b) for *_, b in cases])
-title(ax, "c", "New data needs its own calibration")
+names = DATASETS + ["HUST", "Tongji"]
+left = [number(V, f"Ns{d}PoolFixCov") for d in DATASETS] + [number(V, "XvPoolFixedCov"), number(V, "XtPoolFixedCov")]
+right = [number(V, f"Ns{d}NoiseTrackCov") for d in DATASETS] + [number(V, "XvGuardTrackCov"),
+                                                                  number(V, "XtGuardTrackCov")]
+x = np.arange(len(names))
+w = 0.38
+ax.bar(x - w / 2, left, w, color=OTHER, zorder=2)
+ax.bar(x + w / 2, right, w, color=OURS, zorder=2)
+labels(ax, x + w / 2, right)
+ax.axhline(90, color=INK, linestyle=(0, (4, 2)), linewidth=1.1, zorder=3)
+ax.axvline(len(names) - 2.5, color="#888888", linewidth=0.8, linestyle=":")
+ax.set_xticks(x, names, rotation=35, ha="right")
+ax.set_xlim(-0.6, len(names) - 0.4)
+coverage_axis(ax)
+ax.set_ylabel("Test coverage (%)")
+style(ax)
+title(ax, "c", "History noise + online update repair it")
 
 save(fig, OUT, "graphical_abstract")

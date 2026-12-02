@@ -1,0 +1,24 @@
+Inputs (real SOH units)
+Dataset  val cells       q_g   sigma2_g (cell bootstrap)  in RE fit
+MIT             20   0.00033                   2.795e-09  yes
+RWTH             7   0.00122                   3.513e-09  yes
+XJTU             7   0.00172                   2.538e-07  yes
+BIT             11   0.05576                   2.564e-03  yes
+CALCE            2   0.00861                   9.079e-09  yes
+Oxford           1   0.00250                   undefined  no
+NASA             3   0.02071                   7.424e-05  yes
+
+All 6 groups   : mu_hat=0.00367  tau2_hat=1.285e-05  group-bootstrap 95% CI for tau2: [0.00e+00, 3.30e-05]
+Excluding CALCE (5): mu_hat=0.00104  tau2_hat=4.078e-07   (sensitivity to CALCE, a group of two validation cells)
+
+Calibration-level leave-one-dataset-out, coverage on the target's test set (90% nominal)
+Target      mu_-t   tau2_-t   w_EB  prior-only  EB-shrunk   own q  x-src pooled  width p/o
+MIT       0.00537  2.63e-05  1.000      100.0%      92.4%   92.4%         99.9%      16.12x
+RWTH      0.00535  3.30e-05  1.000       98.8%      88.0%   88.0%         96.2%       4.38x
+XJTU      0.00429  1.30e-05  0.981       99.6%      94.8%   94.1%         91.2%       2.50x
+BIT       0.00361  1.29e-05  0.005       53.4%      56.4%   87.8%         23.2%       0.06x
+CALCE     0.00104  4.08e-07  0.978       34.2%      80.7%   81.1%         35.4%       0.12x
+Oxford    0.00367  1.29e-05    n/a       93.1%       n/a   91.4%         65.5%       1.47x
+NASA      0.00304  1.28e-05  0.148       19.1%      30.9%   86.2%         10.5%       0.15x
+
+saved C:\Users\User\PycharmProjects\outputs\hierarchical_calibration_v2.json

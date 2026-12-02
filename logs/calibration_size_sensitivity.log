@@ -1,0 +1,20 @@
+Calibration-cell-budget sensitivity (groupwise conformal), 90% nominal target
+Dataset  n_cells_avail  budgets swept
+MIT                 20  [1, 2, 3, 5, 7, 10, 15, 20]
+RWTH                 7  [1, 2, 3, 5, 7]
+XJTU                 7  [1, 2, 3, 5, 7]
+BIT                 11  [1, 2, 3, 5, 7, 10, 11]
+CALCE                2  [1, 2]
+Oxford               1  [1]
+NASA                 3  [1, 2, 3]
+
+Per-dataset, per-budget mean coverage (%):
+MIT       b=1   86.3%  b=2   89.4%  b=3   90.5%  b=5   91.5%  b=7   91.7%  b=10  92.2%  b=15  92.3%  b=20  92.4%
+RWTH      b=1   87.9%  b=2   87.8%  b=3   87.9%  b=5   88.1%  b=7   88.0%
+XJTU      b=1   92.3%  b=2   91.9%  b=3   93.2%  b=5   94.0%  b=7   94.1%
+BIT       b=1   80.7%  b=2   86.5%  b=3   86.8%  b=5   87.8%  b=7   87.9%  b=10  87.6%  b=11  87.8%
+CALCE     b=1   81.1%  b=2   81.1%
+Oxford    b=1   91.4%
+NASA      b=1   66.3%  b=2   75.2%  b=3   86.2%
+
+saved C:\Users\User\PycharmProjects\outputs\calibration_size_sensitivity.json

@@ -1,0 +1,48 @@
+  [NASA] several discharge currents or temperatures within the cell (README): 544 rows, 7 whole cells
+  [NASA] control software crashed (README): 100 rows, 4 whole cells
+  [NASA] aborted discharge (below 65% of the cell's median): 26 rows
+  [NASA] kept 2124 of 2794 rows, 23 cells
+[preprocessing] NASA: 23 cells, 2124 rows
+  [CALCE] same cycle in two workbooks: 100 rows
+  [CALCE] no complete discharge to 2.7 V: 129 rows
+  [CALCE] not charged to 4.2 V before: 1 rows
+  [CALCE] several discharges in one record: 1 rows
+  [CALCE] kept 15919 of 16150 rows, 11 cells
+[preprocessing] CALCE: 11 cells, 15919 rows
+  [Oxford] no capacity value: 0 rows
+  [Oxford] kept 519 of 519 rows, 8 cells
+[preprocessing] Oxford: 8 cells, 519 rows
+  [MIT] cycle_index 0 (partial first record of a file): 140 rows, 1 whole cells
+  [MIT] no capacity value: 0 rows
+  [MIT] closing record with two discharges (above 1.2 Ah): 45 rows
+  [MIT] kept 114129 of 114314 rows, 134 cells
+[preprocessing] MIT: 134 cells, 114129 rows
+  [BIT] charge without a discharge (last record): 72 rows
+  [BIT] discharge without a charge before it (first record): 72 rows
+  [BIT] kept 7128 of 7272 rows, 72 cells
+[preprocessing] BIT: 72 cells, 7128 rows
+  [XJTU] first characterization cycle at 0.4 A: 47 rows
+  [XJTU] discharge current other than the batch's reference: 16185 rows
+  [XJTU] discharge stopped above 2.5 V: 974 rows
+  [XJTU] kept 10436 of 27642 rows, 55 cells
+[preprocessing] XJTU: 55 cells, 10436 rows
+  [RWTH] reference, impedance, or preparation file: 904 rows
+  [RWTH] record before the first cycle: 697 rows
+  [RWTH] no discharge: 124 rows
+  [RWTH] first cycle of a session: 737 rows
+  [RWTH] not charged to 3.9 V before: 26 rows
+  [RWTH] kept 114385 of 116873 rows, 48 cells
+[preprocessing] RWTH: 48 cells, 114385 rows
+[split] BIT: 72 cells -> train=50, val=11, test=11
+[split] CALCE: 11 cells -> train=7, val=2, test=2
+[split] MIT: 134 cells -> train=94, val=20, test=20
+[split] NASA: 23 cells -> train=17, val=3, test=3
+[split] Oxford: 8 cells -> train=6, val=1, test=1
+[split] RWTH: 48 cells -> train=34, val=7, test=7
+[split] XJTU: 55 cells -> train=39, val=8, test=8
+[split] train cells: 247, val cells: 52, test cells: 52
+[windows] window=20  train: (181472, 20, 1), val: (39173, 20, 1), test: (36985, 20, 1)
+  [windows:train] BIT=3950, CALCE=9262, MIT=81593, NASA=1262, Oxford=245, RWTH=78971, XJTU=6189
+  [windows:val] BIT=869, CALCE=3706, MIT=15765, NASA=250, Oxford=56, RWTH=17622, XJTU=905
+  [windows:test] BIT=869, CALCE=2731, MIT=14091, NASA=152, Oxford=58, RWTH=16832, XJTU=2252
+[preprocessing] cached to C:\Users\User\PycharmProjects\cache\processed.npz

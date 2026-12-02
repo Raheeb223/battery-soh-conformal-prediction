@@ -1,0 +1,11 @@
+cells 130, windows 57074, MAE 1.544 points (persistence 1.555), noise 0.01444
+label_free {'coverage': 98.004, 'width': 4.711, 'interval_score': 32.849, 'coverage_min': 97.744, 'coverage_max': 98.512, 'width_over_own': 46.77} [97.11089934385306, 98.61521152955335]
+guarded    {'coverage': 98.099, 'width': 11.147, 'interval_score': 38.023, 'coverage_min': 97.775, 'coverage_max': 98.71} [97.18490913676214, 98.65351795267755]
+pooled     {'coverage': 96.04, 'width': 0.293, 'interval_score': 29.477, 'coverage_min': 95.271, 'coverage_max': 97.229, 'width_over_own': 2.884} [94.67297285393201, 97.28494030274355]
+own        {'coverage': 89.929, 'width': 0.103, 'interval_score': 29.397, 'coverage_min': 84.137, 'coverage_max': 94.946} [88.20606243673262, 94.42034303233763]
+per source {'MIT': 83.7, 'RWTH': 95.5, 'XJTU': 96.4, 'BIT': 98.1, 'CALCE': 97.6, 'Oxford': 97.0, 'NASA': 97.9}
+law {'n': 200, 'mae_law': 1.97, 'mae_nominal': 7.11, 'n_unsaturated': 200, 'mae_law_unsaturated': 1.97, 'mae_nominal_unsaturated': 7.11, 'label_free_pred': 99.97, 'guarded_pred': 99.98, 'pooled_pred': 97.23}
+guarded_track {'coverage': 95.6, 'cell_coverage': 94.15, 'cell_coverage_min': 77.78, 'cell_share_below_80': 3.08, 'width': 11.89, 'interval_score': 40.0, 'first': 97.26, 'later': 95.52}
+guarded_fixed {'coverage': 97.99, 'cell_coverage': 94.61, 'cell_coverage_min': 55.56, 'cell_share_below_80': 10.77, 'width': 12.08, 'interval_score': 40.86, 'first': 96.37, 'later': 98.07}
+pooled_track {'coverage': 92.32, 'cell_coverage': 88.91, 'cell_coverage_min': 22.22, 'cell_share_below_80': 9.23, 'width': 5.65, 'interval_score': 34.03, 'first': 95.49, 'later': 92.16}
+pooled_fixed {'coverage': 96.04, 'cell_coverage': 87.52, 'cell_coverage_min': 0.0, 'cell_share_below_80': 10.77, 'width': 0.29, 'interval_score': 31.67, 'first': 88.48, 'later': 96.41}

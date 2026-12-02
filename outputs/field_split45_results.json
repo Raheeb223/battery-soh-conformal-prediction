@@ -4,18 +4,18 @@
   "seed": 42,
   "conformal_mode": "groupwise",
   "calibration_predictor": "mc_mean",
-  "best_epoch": 20,
-  "best_val_loss": 0.22919679860420086,
-  "test_mae": 0.20066344738006592,
-  "test_rmse": 0.3193921446800232,
-  "overall_coverage": 0.9360884190293128,
+  "best_epoch": 47,
+  "best_val_loss": 0.06586826592683792,
+  "test_mae": 0.053137462586164474,
+  "test_rmse": 0.09871693700551987,
+  "overall_coverage": 0.9309626781995836,
   "per_dataset_mae": {
-    "EV1": 0.20054976642131805,
-    "EV2": 0.2008938044309616
+    "EV1": 0.062253259122371674,
+    "EV2": 0.03466726467013359
   },
   "per_dataset_coverage": {
-    "EV1": 0.9160287081339713,
-    "EV2": 0.9767329132331556
+    "EV1": 0.9098086124401914,
+    "EV2": 0.9738245273873001
   },
   "dataset_signature": [
     "EV1",

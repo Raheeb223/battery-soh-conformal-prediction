@@ -2,10 +2,10 @@
 HGC-CP with every design choice made from training and validation data only.
 
 Why. HGC-CP's original design (its representation, weighting, widening term and search grid) was
-settled in development rounds that looked at main-split test results, and its nested
-(lambda, beta) search (nested_hyperparameter_search.py) scores each stand-in dataset on that
-dataset's TEST windows. Neither reads the real target's test data, but together they mean the
-original HGC-CP numbers are not fully held-out. This script removes both problems.
+settled in development rounds that looked at main-split test results, and an earlier
+(lambda, beta) search scored each stand-in dataset on that dataset's TEST windows. Neither read the
+real target's test data, but together they meant those HGC-CP numbers were not fully held-out.
+This script removes both problems.
 
   1. The design space below is declared in advance and lets the search switch each HGC-CP
      component off: lambda = 0 gives every other dataset the same weight (no similarity
@@ -39,8 +39,8 @@ import hgc_cp_evaluation_harness as harness
 from hgc_cp import compute_hgc_cp_qstar, mmd_squared, pooled_quantile
 
 ALPHA = 0.1
-MMD_SAMPLE_SIZE = 300  # as in nested_hyperparameter_search.py
-CALIB_SIZE = 100       # as in nested_hyperparameter_search.py
+MMD_SAMPLE_SIZE = 300  # windows per dataset for the MMD distances
+CALIB_SIZE = 100       # calibration windows per stand-in target
 REPRESENTATIONS = ["summary5", "mean_slope", "window"]
 LAM_GRID = [0.0, 1.0, 3.0, 5.0, 10.0, 20.0, 50.0]
 BETA_GRID = [0.0, 0.25, 0.5, 1.0, 2.0]

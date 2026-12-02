@@ -1,15 +1,14 @@
-[full] params=292,033 det=1.61ms mc30=48.99ms mc30_batched=5.94ms
-[no_attention] params=283,777 det=1.48ms mc30=45.61ms mc30_batched=5.69ms
-[no_multiscale] params=146,113 det=0.87ms mc30=27.58ms mc30_batched=3.74ms
-[plain_lstm] params=141,953 det=0.81ms mc30=25.64ms mc30_batched=3.56ms
-[gru] params=42,049 det=1.40ms mc30=43.89ms mc30_batched=2.66ms
-[transformer] params=71,425 det=0.74ms mc30=24.14ms mc30_batched=4.08ms
+[full] params=293,057 det=1.71ms mc30=53.61ms mc30_batched=6.38ms
+[no_attention] params=284,801 det=1.64ms mc30=51.03ms mc30_batched=6.27ms
+[no_multiscale] params=146,625 det=1.01ms mc30=32.31ms mc30_batched=4.18ms
+[plain_lstm] params=142,465 det=0.93ms mc30=29.58ms mc30_batched=3.73ms
+[gru] params=42,241 det=1.70ms mc30=52.38ms mc30_batched=3.04ms
+[transformer] params=71,489 det=0.85ms mc30=27.16ms mc30_batched=3.48ms
 {
-  "n_calibration_samples": 41747,
-  "n_test_samples": 37164,
+  "n_calibration_samples": 39173,
+  "n_test_samples": 36985,
   "n_groups": 7,
-  "calibration_time_ms": 4.321399999753339,
-  "interval_time_per_sample_us": 0.017441610132853332
+  "calibration_time_ms": 4.198300001007738,
+  "interval_time_per_sample_us": 0.018629174000824446
 }
 wrote C:\Users\User\PycharmProjects\outputs\deployability_results.json
-exit=0

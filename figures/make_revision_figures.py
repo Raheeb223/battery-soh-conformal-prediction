@@ -1,0 +1,372 @@
+"""
+Figures of the what / why / how analyses, built from outputs/*.json and results_registry.json.
+
+  study_design     the three research questions and how each is answered
+  coverage_ci      WHAT: coverage per dataset with cell-bootstrap intervals, and interval score
+  transfer_matrix  WHAT: coverage when calibrated on one dataset (row) and tested on another (column)
+  scale_law        WHY: coverage against the error-scale ratio; history noise against the own quantile
+  gap_decomposition WHY: interval-score gap of an unseen dataset split into predictor and calibration
+  recovery         HOW: coverage against the number of a cell's own measurements already seen
+  label_free       HOW: half-width from history noise without target labels; online start from it
+  protocol         HOW: the calibration protocol as a decision chart
+
+Run from the repository root:  python figures/make_revision_figures.py [--out DIR]
+"""
+import numpy as np
+import matplotlib.pyplot as plt
+from matplotlib.patches import FancyArrowPatch, Rectangle
+from matplotlib.ticker import FixedLocator, FuncFormatter, NullLocator
+
+from style import (DARK, DATASETS, FS, FS_SMALL, INK, LIGHT, MID, TEXT_WIDTH, coverage_axis, output,
+                   output_dir, registry_values, save, setup, target_line)
+
+EVS = ["EV1", "EV2"]
+NINE = DATASETS + EVS
+
+
+def plain(x, _):
+    return f"{x:g}"
+
+
+def coverage_ci(out):
+    im = output("interval_metrics")["main"]
+    x = np.arange(len(DATASETS))
+    fig, (a, b) = plt.subplots(1, 2, figsize=(TEXT_WIDTH, 2.35), gridspec_kw={"width_ratios": [1.25, 1]})
+    for m, dx, face, label in (("pooled", -0.13, "white", "Pooled quantile"),
+                               ("groupwise", 0.13, INK, "Own cells (groupwise)")):
+        c = [im[d][m]["ci"] for d in DATASETS]
+        y = np.array([v["coverage_all"] for v in c])
+        lo, hi = np.array([v["lo"] for v in c]), np.array([v["hi"] for v in c])
+        a.errorbar(x + dx, y, yerr=[y - lo, hi - y], fmt="o", color=INK, markerfacecolor=face, ecolor=INK,
+                   elinewidth=0.8, capsize=2, markersize=3.8, label=label, clip_on=False, zorder=3)
+        s = [im[d][m]["mean"]["interval_score"] for d in DATASETS]
+        b.plot(x + dx, s, "o", color=INK, markerfacecolor=face, markersize=3.8)
+    coverage_axis(a, 20, 20)
+    target_line(a)
+    n = [im[d]["groupwise"]["ci"]["n_distinct_cells"] for d in DATASETS]
+    a.set_xticks(x, [f"{d}\n({k})" for d, k in zip(DATASETS, n)])
+    b.set_xticks(x, DATASETS, rotation=35)
+    a.tick_params(axis="x", labelsize=6.0)
+    b.tick_params(axis="x", labelsize=6.0)
+    a.set_ylabel("Test coverage (%)")
+    b.set_yscale("log")
+    b.yaxis.set_major_locator(FixedLocator([0.5, 1, 2, 5, 10, 20, 50]))
+    b.yaxis.set_major_formatter(FuncFormatter(plain))
+    b.yaxis.set_minor_locator(NullLocator())
+    b.set_ylabel("Interval score (SOH points)")
+    a.set_title("(a) Coverage", loc="left", pad=14)
+    b.set_title("(b) Interval score (lower is better)", loc="left", pad=14)
+    a.legend(loc="lower left", bbox_to_anchor=(0, 1.0), ncol=3, handlelength=1.4, columnspacing=0.9,
+             borderaxespad=0.1, fontsize=6.0)
+    fig.subplots_adjust(wspace=0.32)
+    save(fig, out, "coverage_ci")
+
+
+def transfer_matrix(out):
+    t = output("transfer_law")
+    m = np.array([[t["matrix9"][a][b] for b in NINE] for a in NINE], float)
+    fig, ax = plt.subplots(figsize=(TEXT_WIDTH * 0.86, 3.2))
+    under = np.clip((90 - m) / 90, 0, 1)
+    ax.imshow(1 - 0.85 * under, cmap="gray", vmin=0, vmax=1, aspect="auto")
+    for i in range(len(NINE)):
+        for j in range(len(NINE)):
+            v = m[i, j]
+            ax.text(j, i, f"{v:.0f}", ha="center", va="center", fontsize=6.8,
+                    color="white" if under[i, j] > 0.45 else INK,
+                    fontweight="bold" if i == j else "normal",
+                    style="italic" if v > 97.5 and i != j else "normal")
+        ax.add_patch(Rectangle((i - 0.5, i - 0.5), 1, 1, fill=False, edgecolor=INK, linewidth=1.1))
+    ax.axhline(6.5, color=INK, linewidth=0.8)
+    ax.axvline(6.5, color=INK, linewidth=0.8)
+    ax.set_xticks(range(9), NINE)
+    ax.set_yticks(range(9), NINE)
+    ax.xaxis.tick_top()
+    ax.xaxis.set_label_position("top")
+    ax.set_xlabel("Tested on")
+    ax.set_ylabel("Calibrated on")
+    ax.tick_params(length=0)
+    for s in ax.spines.values():
+        s.set_visible(False)
+    save(fig, out, "transfer_matrix")
+
+
+def scale_law(out):
+    t = output("transfer_law")
+    fig, (a, b) = plt.subplots(1, 2, figsize=(TEXT_WIDTH, 2.6), gridspec_kw={"width_ratios": [1.45, 1]})
+    styles = (("dataset", "o", 2.2, MID, "none", "dataset to dataset"),
+              ("condition", "^", 2.8, "white", INK, "operating condition"),
+              ("field", "s", 2.8, LIGHT, INK, "laboratory / fleet"),
+              ("unseen", "D", 3.2, INK, INK, "unseen dataset"))
+    for kind, mk, ms, face, edge, label in styles:
+        p = [q for q in t["pairs"] if q["kind"] == kind]
+        a.plot([q["ratio"] for q in p], [q["coverage"] for q in p], mk, markersize=ms, markerfacecolor=face,
+               markeredgecolor=edge, markeredgewidth=0.5, linestyle="none", label=label, clip_on=False,
+               zorder=2 if kind == "dataset" else 3)
+    xv = output("external_validation")
+    r0 = xv["runs"][0]
+    ext = [(r0["q_label_free"] / r0["q_own"], r0["label_free"]["coverage"]),
+           (r0["q_label_free"] * output("label_free_law_frozen")["guard_margin"] / r0["q_own"], r0["guarded"]["coverage"]),
+           (r0["q_pooled"] / r0["q_own"], r0["pooled"]["coverage"])]
+    a.plot([e[0] for e in ext], [e[1] for e in ext], "*", markersize=6.5, markerfacecolor="white",
+           markeredgecolor=INK, markeredgewidth=0.7, linestyle="none", label="external (HUST)", zorder=5,
+           clip_on=False)
+    xt = output("external_validation_tongji")
+    t0 = xt["runs"][0]  # first random half, as for HUST
+    ext2 = [(t0["q_label_free"] / t0["q_own"], t0["label_free"]["coverage"]),
+            (t0["q_label_free"] * output("label_free_law_frozen")["guard_margin"] / t0["q_own"], t0["guarded"]["coverage"]),
+            (t0["q_pooled"] / t0["q_own"], t0["pooled"]["coverage"])]
+    a.plot([e[0] for e in ext2], [e[1] for e in ext2], "*", markersize=6.5, markerfacecolor=MID,
+           markeredgecolor=INK, markeredgewidth=0.7, linestyle="none", label="external (Tongji)", zorder=5,
+           clip_on=False)
+    a.plot(t["curve"]["x"], t["curve"]["G"], color=INK, linewidth=1.2, label="common curve $G$", zorder=4)
+    a.axhline(90, color=INK, linestyle=(0, (4, 2)), linewidth=0.7)
+    a.axvline(1, color=INK, linestyle=":", linewidth=0.7)
+    a.set_xscale("log")
+    a.set_xlim(0.008, 130)
+    a.xaxis.set_major_locator(FixedLocator([0.01, 0.1, 1, 10, 100]))
+    a.xaxis.set_major_formatter(FuncFormatter(plain))
+    a.xaxis.set_minor_locator(NullLocator())
+    coverage_axis(a, 0, 20)
+    a.set_xlabel("Error-scale ratio $\\rho=q_\\mathrm{source}/q_\\mathrm{target}$")
+    a.set_ylabel("Coverage on the target (%)")
+    a.set_title("(a) Coverage follows the ratio", loc="left", pad=4)
+    a.legend(loc="lower right", handletextpad=0.3, borderaxespad=0.1, fontsize=6.0, labelspacing=0.3)
+
+    tab = t["scale_table"]
+    x = np.array([tab[d]["mean_step"] for d in NINE])
+    y = np.array([tab[d]["q_model"] for d in NINE])
+    k = np.polyfit(np.log(x), np.log(y), 1)
+    g = np.geomspace(x.min() * 0.7, x.max() * 1.4, 50)
+    b.plot(g, np.exp(np.polyval(k, np.log(g))), color=MID, linewidth=0.9, zorder=1)
+    hx, hy = 100 * xv["summary"]["noise"], 100 * np.mean([r["q_own"] for r in xv["runs"]])
+    xt = output("external_validation_tongji")
+    g2 = np.geomspace(hx * 0.8, x.min() * 0.7, 20)
+    b.plot(g2, np.exp(np.polyval(k, np.log(g2))), color=MID, linewidth=0.9, linestyle=(0, (2, 1.5)), zorder=1)
+    b.plot(hx, hy, "*", markersize=7, markerfacecolor="white", markeredgecolor=INK, markeredgewidth=0.7)
+    b.annotate("HUST (external)", (hx, hy), xytext=(-6, -11), textcoords="offset points", fontsize=6.0)
+    tx, ty = 100 * xt["summary"]["noise"], 100 * np.mean([r["q_own"] for r in xt["runs"]])
+    b.plot(tx, ty, "*", markersize=7, markerfacecolor=MID, markeredgecolor=INK, markeredgewidth=0.7)
+    b.annotate("Tongji (external)", (tx, ty), xytext=(6, -3), textcoords="offset points", fontsize=6.0)
+    off = {"MIT": (3, 4), "RWTH": (4, 2), "XJTU": (3, -8), "BIT": (-16, -2), "CALCE": (4, -7), "Oxford": (3, -8),
+           "NASA": (4, 2), "EV1": (-5, 5), "EV2": (-15, -8)}
+    for d, u, v in zip(NINE, x, y):
+        b.plot(u, v, "s" if d in EVS else "o", color=INK, markerfacecolor=LIGHT if d in EVS else INK, markersize=3.4,
+               markeredgewidth=0.6)
+        b.annotate(d, (u, v), xytext=off[d], textcoords="offset points", fontsize=6.0)
+    b.set_xscale("log")
+    b.set_yscale("log")
+    for axis, ticks in ((b.xaxis, [0.01, 0.1, 1]), (b.yaxis, [0.03, 0.1, 0.3, 1, 3, 10])):
+        axis.set_major_locator(FixedLocator(ticks))
+        axis.set_major_formatter(FuncFormatter(plain))
+        axis.set_minor_locator(NullLocator())
+    b.set_xlabel("History noise, mean $|\\Delta$SOH$|$ (points)")
+    b.set_ylabel("Own 90% quantile (points)")
+    b.set_title("(b) What sets the scale", loc="left", pad=4)
+    fig.subplots_adjust(wspace=0.33, left=0.08, right=0.98, bottom=0.17)
+    save(fig, out, "scale_law")
+
+
+def gap_decomposition(out):
+    tr = output("lodo_transfer_summary")
+    fi = output("interval_metrics")["field"]
+    rows = []
+    for d in DATASETS[:5]:
+        g = tr[d]["decomposition"]
+        rows.append((d, tr[d]["main"]["interval_score"], g["model"], g["calibration"]))
+    for e in EVS:
+        v = {k: fi[e][k]["per_split"]["42"]["interval_score"] for k in ("field_model/own", "lab_model/own",
+                                                                        "lab_model/lab_quantile")}
+        rows.append((e, v["field_model/own"], v["lab_model/own"] - v["field_model/own"],
+                     v["lab_model/lab_quantile"] - v["lab_model/own"]))
+    fig, ax = plt.subplots(figsize=(TEXT_WIDTH, 2.1))
+    y = np.arange(len(rows))[::-1]
+    for yi, (d, base, model, cal) in zip(y, rows):
+        tot = base + model + cal
+        left = 0
+        for v, face, hatch in ((base, "white", None), (model, MID, None), (cal, "white", "/////")):
+            ax.barh(yi, 100 * v / tot, 0.62, left=left, facecolor=face, edgecolor=INK, linewidth=0.6, hatch=hatch)
+            left += 100 * v / tot
+        ax.text(101.5, yi, f"{tot:.2f}" if tot < 10 else f"{tot:.1f}", va="center", fontsize=6.5, clip_on=False)
+    ax.set_yticks(y, [r[0] for r in rows])
+    ax.set_xlim(0, 100)
+    ax.set_xlabel("Share of the interval score of the transferred interval (%)")
+    h = [Rectangle((0, 0), 1, 1, facecolor=f, edgecolor=INK, linewidth=0.6, hatch=t)
+         for f, t in (("white", None), (MID, None), ("white", "/////"))]
+    ax.legend(h, ["trained and calibrated on the target", "added by the prediction model", "added by the calibration"],
+              loc="lower left", bbox_to_anchor=(0, 1.0), ncol=3, handlelength=1.4, columnspacing=1.0,
+              borderaxespad=0.2)
+    save(fig, out, "gap_decomposition")
+
+
+def recovery(out):
+    on = output("online_calibration")
+    bins = on["settings"]["bins"]
+    names = [(d, on["unseen_all"][d]) for d in DATASETS if d != "NASA" and d in on["unseen_all"]]
+    names += [(e, on["field"][e]) for e in EVS]
+    mid = [0.5 * (p + min(q, p * 1.5 + 5)) for p, q in zip(bins[:-1], bins[1:])]
+    fig, axes = plt.subplots(2, 4, figsize=(TEXT_WIDTH, 2.9), sharey=True, sharex=True)
+    for ax, (d, v) in zip(axes.flat, names):
+        for m, kw in (("transferred", dict(color=MID, linestyle=(0, (3, 2)), marker="o", markersize=2.0,
+                                           label="transferred, fixed")),
+                      ("own_cells", dict(color=INK, linestyle=":", marker=None, label="target's own cells, fixed")),
+                      ("tracking", dict(color=INK, linestyle="-", marker="o", markersize=2.4,
+                                        label="transferred, updated online"))):
+            y = [a for a in v[m]["recovery"]]
+            k = [i for i, a in enumerate(y) if a is not None]
+            ax.plot([mid[i] for i in k], [y[i] for i in k], linewidth=0.9, clip_on=False, **kw)
+        ax.axhline(90, color=INK, linewidth=0.5, linestyle=(0, (4, 2)), zorder=1)
+        ax.set_xscale("log")
+        ax.xaxis.set_major_locator(FixedLocator([3, 10, 30, 100, 300]))
+        ax.xaxis.set_major_formatter(FuncFormatter(plain))
+        ax.xaxis.set_minor_locator(NullLocator())
+        coverage_axis(ax, 0, 20)
+        ax.set_title(d, pad=2, fontsize=FS_SMALL)
+        ax.tick_params(labelsize=6)
+    for ax in axes[1]:
+        ax.set_xlabel("Own measurements seen", fontsize=FS_SMALL)
+    for ax in axes[:, 0]:
+        ax.set_ylabel("Coverage (%)", fontsize=FS_SMALL)
+    h, lab = axes.flat[0].get_legend_handles_labels()
+    fig.legend(h, lab, loc="upper center", ncol=3, bbox_to_anchor=(0.5, 1.0), handlelength=2.2)
+    fig.subplots_adjust(top=0.85, hspace=0.35, wspace=0.12)
+    save(fig, out, "recovery")
+
+
+def box(ax, x, y, w, h, text, size=FS_SMALL, face="white", weight="normal", align="center", lw=0.7):
+    ax.add_patch(Rectangle((x, y), w, h, facecolor=face, edgecolor=INK, linewidth=lw))
+    tx = x + w / 2 if align == "center" else x + 1.2
+    ax.text(tx, y + h / 2, text, fontsize=size, ha="center" if align == "center" else "left", va="center",
+            fontweight=weight, linespacing=1.3)
+
+
+def arrow(ax, p, q, text=None, dx=0.8, ha="left"):
+    ax.add_patch(FancyArrowPatch(p, q, arrowstyle="-|>", mutation_scale=7, linewidth=0.8, color=INK,
+                                 shrinkA=0, shrinkB=0))
+    if text:
+        ax.text((p[0] + q[0]) / 2 + dx, (p[1] + q[1]) / 2, text, fontsize=6.4, va="center", ha=ha, style="italic")
+
+
+def study_design(out):
+    v = registry_values()
+    fig = plt.figure(figsize=(TEXT_WIDTH, 3.15))
+    ax = fig.add_axes([0, 0, 1, 1])
+    ax.set_xlim(0, 100)
+    ax.set_ylim(0, 60)
+    ax.axis("off")
+    box(ax, 0.5, 49.5, 99, 9.5,
+        f"Seven laboratory datasets ({v['TotalCellsLoaded']} cells) and one vehicle fleet "
+        f"({v['FieldVehiclesTotal']} vehicles), split by cell or vehicle\n"
+        "one fixed predictor of the next SOH value; interval $\\hat{y}\\pm q$, 90% target\n"
+        f"external tests: HUST ({v['XvCells']} LFP cells), Tongji ({v['XtCells']} NCA/NCM cells); rule locked before "
+        "their data were opened",
+        face=LIGHT, size=6.9)
+    cols = [("WHAT happens?", ["one quantile pooled over datasets", "a dataset unseen in training",
+                               "another charging condition", "laboratory to vehicle fleet"],
+             f"A quantile calibrated elsewhere covers\n{v['SlAllMin']}–{v['SlAllMax']}% instead of 90%"),
+            ("WHY does it happen?", ["ratio of error scales (+ simulation)", "history noise sets the scale",
+                                     "when the noise stands for the error", "predictor or calibration?",
+                                     "dependent windows, few cells"],
+             f"One ratio explains {v['SlAllRsqPercent']}% of the variance;\n"
+             f"external error {v['XvLawMae']} and {v['XtLawMae']} points"),
+            ("HOW to restore it?", ["half-width from history noise", "online update from own errors",
+                                    "width against safety", "own cells: how many",
+                                    "borrowing, adapting the predictor"],
+             f"Noise start + online update:\n{v['NsNoiseTrackMin']}–{v['NsNoiseTrackMax']}% on 7 unseen datasets;\n"
+             f"{v['XvGuardTrackCov']}% and {v['XtGuardTrackCov']}% on the external ones")]
+    w = 31.6
+    for i, (head, items, ans) in enumerate(cols):
+        x = 0.5 + i * (w + 2.1)
+        arrow(ax, (x + w / 2, 49.5), (x + w / 2, 45.8))
+        box(ax, x, 40.2, w, 5.6, head, size=8.2, weight="bold", face="white")
+        ax.add_patch(Rectangle((x, 16.0), w, 24.2, facecolor="white", edgecolor=INK, linewidth=0.7))
+        for k, it in enumerate(items):
+            ax.text(x + 1.6, 37.4 - k * 4.7, f"({'abc'[i]}{k + 1})  {it}", fontsize=7.0, va="center")
+        arrow(ax, (x + w / 2, 16.0), (x + w / 2, 11.8))
+        box(ax, x, 1.0, w, 10.8, ans, size=7.0, face=LIGHT)
+    save(fig, out, "study_design")
+
+
+def protocol(out):
+    fig = plt.figure(figsize=(TEXT_WIDTH, 3.5))
+    ax = fig.add_axes([0, 0, 1, 1])
+    ax.set_xlim(0, 100)
+    ax.set_ylim(0, 66)
+    ax.axis("off")
+    box(ax, 14, 58.5, 72, 6.5, "Fix the predictor. Express errors and intervals in SOH points.", size=7.4, face=LIGHT)
+    arrow(ax, (50, 58.5), (50, 54.8))
+    box(ax, 14, 48.0, 72, 6.8, "How many cells (vehicles) of the target population have measured SOH?", size=7.4,
+        weight="bold")
+    w = 31.0
+    xs = [0.5, 34.5, 68.5]
+    heads = ["none", "one to about nine", "about ten or more"]
+    body = ["Start each cell from its noise\nhalf-width (first 20 cycles,\nwith the margin); its first\nforecasts are then conservative",
+            "Own-cell quantile, checked with\nthe budget sweep; a curve below\nthe target means cells from the\nmissing conditions are needed",
+            "Own-cell quantile; with at least\nnine cells the hierarchical version\nkeeps a finite-sample guarantee\nfor a new cell"]
+    for x, h, b in zip(xs, heads, body):
+        arrow(ax, (x + w / 2, 48.0), (x + w / 2, 43.4))
+        box(ax, x, 38.2, w, 5.2, h, size=7.4, face=LIGHT, weight="bold")
+        box(ax, x, 22.4, w, 15.8, b, size=6.9)
+        arrow(ax, (x + w / 2, 22.4), (x + w / 2, 18.2))
+    box(ax, 0.5, 10.8, 99, 7.4, "In operation: update every cell's half-width online from its own errors, "
+        "and recalibrate when the\nerror-scale ratio leaves the range in which the old quantile is still valid",
+        size=7.2, face=LIGHT)
+    arrow(ax, (50, 10.8), (50, 7.2))
+    box(ax, 0.5, 0.6, 99, 6.6, "Coverage correct but intervals too wide: the predictor is the limit. "
+        "Fine-tune it on labelled target cells.", size=7.2)
+    save(fig, out, "protocol")
+
+
+def label_free(out):
+    """(a) coverage of label-free half-widths per group, each group held out; (b) online start."""
+    lf, ns, xv = output("label_free_transfer"), output("noise_start_online"), output("external_validation")
+    fig, (a, b) = plt.subplots(1, 2, figsize=(TEXT_WIDTH, 3.0), gridspec_kw={"width_ratios": [1.5, 1]})
+    xt = output("external_validation_tongji")
+    groups = NINE + ["HUST", "Tongji"]
+    meth = (("pooled", "pooled (no target labels)", "white", INK),
+            ("label_free", "history noise", MID, INK),
+            ("guarded", "history noise, with margin", INK, INK),
+            ("own", "own labelled cells", LIGHT, INK))
+    xs = np.arange(len(groups))
+    wd = 0.2
+    for i, (m, lab, face, edge) in enumerate(meth):
+        ext = {"HUST": xv, "Tongji": xt}
+        vals = [ext[g]["summary"][m]["coverage"] if g in ext else lf["per_group"][g][m] for g in groups]
+        a.bar(xs + (i - 1.5) * wd, vals, wd, color=face, edgecolor=edge, linewidth=0.4, label=lab)
+    a.axvline(len(groups) - 2.5, color=INK, linewidth=0.5, linestyle=":")
+    target_line(a, label=False)
+    a.set_xticks(xs)
+    a.set_xticklabels([g + "*" if g in ("HUST", "Tongji") else g for g in groups], rotation=35, ha="right",
+                      fontsize=6.0)
+    coverage_axis(a, 0, 20)
+    a.set_ylabel("Coverage on test cells (%)")
+    a.set_title("(a) Half-width without target labels", loc="left", pad=4)
+    h, lab = a.get_legend_handles_labels()
+    fig.legend(h, lab, loc="upper left", bbox_to_anchor=(0.06, 1.0), fontsize=6.0, ncol=4, handlelength=1.0,
+               columnspacing=0.9, frameon=False)
+    centers = np.array([2.5, 7.5, 15, 25, 40, 62.5, 87.5, 125, 175])
+    for m, lab, ls in (("pooled_track", "online, pooled start", (0, (3, 1.5))),
+                       ("noise_track", "online, noise start", "-"),
+                       ("pooled_fixed", "pooled, fixed", ":")):
+        curves = np.array([[np.nan if c is None else c for c in ns["per_dataset"][d][m]["recovery"][:9]]
+                           for d in DATASETS], float)
+        b.plot(centers, np.nanmean(curves, 0), color=INK, linestyle=ls, linewidth=1.0, marker="o", markersize=2.2,
+               label=lab)
+    target_line(b)
+    b.set_xscale("log")
+    b.xaxis.set_major_locator(FixedLocator([3, 10, 30, 100]))
+    b.xaxis.set_major_formatter(FuncFormatter(plain))
+    b.xaxis.set_minor_locator(NullLocator())
+    coverage_axis(b, 0, 20)
+    b.set_xlabel("Own measurements already seen")
+    b.set_ylabel("Coverage (%)")
+    b.set_title("(b) Online, seven unseen datasets", loc="left", pad=4)
+    b.legend(loc="lower right", fontsize=5.6, handlelength=2.0, borderaxespad=0.2)
+    fig.subplots_adjust(wspace=0.3, left=0.07, right=0.99, bottom=0.17, top=0.83)
+    save(fig, out, "label_free")
+
+
+if __name__ == "__main__":
+    setup()
+    o = output_dir()
+    for f in (study_design, coverage_ci, transfer_matrix, scale_law, gap_decomposition, recovery, protocol, label_free):
+        f(o)

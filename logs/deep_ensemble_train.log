@@ -1,0 +1,32 @@
+[split 43] training member split43_ens_seed123
+[split 43] member split43_ens_seed123: test MAE 0.01249, best epoch 98
+[split 43] training member split43_ens_seed2024
+[split 43] member split43_ens_seed2024: test MAE 0.01274, best epoch 98
+[split 43] training member split43_ens_seed7
+[split 43] member split43_ens_seed7: test MAE 0.01303, best epoch 100
+[split 43] training member split43_ens_seed99
+[split 43] member split43_ens_seed99: test MAE 0.01266, best epoch 95
+[split 44] training member split44_ens_seed123
+[split 44] member split44_ens_seed123: test MAE 0.01085, best epoch 77
+[split 44] training member split44_ens_seed2024
+[split 44] member split44_ens_seed2024: test MAE 0.01170, best epoch 57
+[split 44] training member split44_ens_seed7
+[split 44] member split44_ens_seed7: test MAE 0.01113, best epoch 100
+[split 44] training member split44_ens_seed99
+[split 44] member split44_ens_seed99: test MAE 0.01035, best epoch 94
+[split 45] training member split45_ens_seed123
+[split 45] member split45_ens_seed123: test MAE 0.01412, best epoch 84
+[split 45] training member split45_ens_seed2024
+[split 45] member split45_ens_seed2024: test MAE 0.01441, best epoch 44
+[split 45] training member split45_ens_seed7
+[split 45] member split45_ens_seed7: test MAE 0.01397, best epoch 80
+[split 45] training member split45_ens_seed99
+[split 45] member split45_ens_seed99: test MAE 0.01368, best epoch 93
+[split 46] training member split46_ens_seed123
+[split 46] member split46_ens_seed123: test MAE 0.00959, best epoch 82
+[split 46] training member split46_ens_seed2024
+[split 46] member split46_ens_seed2024: test MAE 0.01026, best epoch 58
+[split 46] training member split46_ens_seed7
+[split 46] member split46_ens_seed7: test MAE 0.00980, best epoch 92
+[split 46] training member split46_ens_seed99
+[split 46] member split46_ens_seed99: test MAE 0.00934, best epoch 100

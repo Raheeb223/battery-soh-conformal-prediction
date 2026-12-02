@@ -1,0 +1,17 @@
+Dataset       n | real-unit MAE:    model  persist     lag2   linext | real-unit RMSE:    model  persist
+MIT       14091 |                 0.00013  0.00035  0.00062  0.00025 |                  0.00080  0.00119
+RWTH      16832 |                 0.00084  0.00112  0.00153  0.00171 |                  0.00429  0.00482
+XJTU       2252 |                 0.00058  0.00099  0.00177  0.00079 |                  0.00094  0.00147
+BIT         869 |                 0.02812  0.04035  0.07808  0.07200 |                  0.07721  0.10376
+CALCE      2731 |                 0.00887  0.01190  0.01522  0.02034 |                  0.02812  0.03654
+Oxford       58 |                 0.00125  0.00268  0.00520  0.00270 |                  0.00163  0.00321
+NASA        152 |                 0.01205  0.01265  0.01510  0.02104 |                  0.01764  0.01755
+
+Pooled over all test windows
+predictor                 MAE z   RMSE z  MAE real  RMSE real
+model                    0.0135   0.1059   0.00184    0.01444
+persistence              0.0190   0.1400   0.00258    0.01908
+lag2                     0.0299   0.1864   0.00407    0.02540
+linear_extrapolation     0.0308   0.2091   0.00420    0.02850
+
+saved C:\Users\User\PycharmProjects\outputs\persistence_baselines.json

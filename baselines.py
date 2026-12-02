@@ -1,6 +1,6 @@
 """
-Point-prediction baselines on exactly the same windows, cells, and per-dataset normalization as the
-neural models.
+Point-prediction baselines on exactly the same windows, cells, standardization, inputs (the window and ten
+times its difference from the last value), and target (the change from the last value) as the neural models.
 
   - linear   : linear regression on the flattened window
   - svr      : support vector regression (RBF kernel) on the flattened window
@@ -30,13 +30,15 @@ from train import load_cached
 
 
 def flatten(X):
-    """(N, window, 1) -> (N, window) for sklearn models that expect 2D input."""
-    return X.reshape(X.shape[0], -1)
+    """(N, window, 1) -> (N, 2 x window): the window and ten times its difference from the last value."""
+    x = X[:, :, 0]
+    return np.concatenate([x, 10 * (x[:, :-1] - x[:, -1:])], axis=1)
 
 
 def run_baseline(name: str, model, cache_path=None, save_outputs=True, max_train_samples=None):
     data = load_cached(cache_path)
-    X_train, y_train = flatten(data["X_train"]), data["y_train"]
+    last = {p: data[f"X_{p}"][:, -1, 0] for p in ("train", "val", "test")}
+    X_train, y_train = flatten(data["X_train"]), 10 * (data["y_train"] - last["train"])
     X_val, y_val = flatten(data["X_val"]), data["y_val"]
     X_test, y_test = flatten(data["X_test"]), data["y_test"]
     lab_val = data["lab_val"]
@@ -53,11 +55,11 @@ def run_baseline(name: str, model, cache_path=None, save_outputs=True, max_train
 
     print(f"[baseline:{name}] training on {X_train.shape[0]} samples...")
     model.fit(X_train, y_train)
-    pred = model.predict(X_test)
+    pred = last["test"] + model.predict(X_test) / 10
     # Also predict on the VALIDATION set, so conformal
     # calibration (which needs held-out residuals, never test residuals) can
     # be computed for this architecture downstream (baseline_conformal_coverage.py).
-    val_pred = model.predict(X_val)
+    val_pred = last["val"] + model.predict(X_val) / 10
 
     mae = float(np.mean(np.abs(y_test - pred)))
     rmse = float(np.sqrt(np.mean((y_test - pred) ** 2)))

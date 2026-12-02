@@ -1,64 +1,37 @@
 """
-MIT / Stanford / Toyota (Severson et al.) fast-charging dataset loader.
+MIT / Stanford / Toyota fast-charging data (Severson et al.): one discharge capacity per cycle, from the
+"summary" of each FastCharge_*_structure.json file.
 
-Each FastCharge_XXXXX_CHYY_structure.json file is a BEEP-style structure with
-a top-level "summary" dict containing a "QDischarge" array (discharge
-capacity per cycle, in Ah) and a "cycle_index" array of matching length.
+Three corrections (nominal capacity 1.1 Ah):
+  - cycle_index 0 of every file is the partial first record of the test (its capacity is up to 1.6 times the
+    nominal one) and is removed;
+  - the closing record of many files holds a second discharge (about 1.76 Ah) and is removed;
+  - five batteries were tested in two consecutive batches and have two files with the same barcode. The
+    second file continues the first, so the two are joined, in test order, under the name of the first and
+    share its reference capacity. Treating them as two cells would put one battery into two splits.
+
+Run extract_cycles.py MIT first.
 """
-
-import os
-import json
-import pandas as pd
-import config
+import extract_cycles
+from selection import Selection
 
 
-def load_mit_cell(json_path: str) -> pd.DataFrame:
-    with open(json_path) as fh:
-        d = json.load(fh)
-
-    summary = d.get("summary", {})
-    q = summary.get("discharge_capacity")
-    cyc = summary.get("cycle_index")
-    if q is None or cyc is None:
-        raise KeyError("summary missing discharge_capacity/cycle_index — check inspect_data.py output")
-
-    df = pd.DataFrame({"cycle": cyc, "capacity": q})
-    cell_id = os.path.basename(json_path).replace("_structure.json", "")
-    df["cell_id"] = cell_id
-    df["dataset"] = "MIT"
-    return df
-
-
-def load_all() -> pd.DataFrame:
-    if not os.path.isdir(config.MIT_DIR):
-        raise FileNotFoundError(f"MIT_DIR not found: {config.MIT_DIR}")
-
-    # the JSON files sometimes sit loose directly in ROOT_DIR rather than a
-    # dedicated subfolder, so search recursively rather than assuming a flat layout.
-    json_paths = []
-    for dirpath, _, filenames in os.walk(config.MIT_DIR):
-        for f in filenames:
-            if f.endswith("_structure.json"):
-                json_paths.append(os.path.join(dirpath, f))
-
-    frames = []
-    for path in sorted(json_paths):
-        f = os.path.basename(path)
-        if os.path.getsize(path) == 0:
-            print(f"  [MIT] skipping empty/corrupt file: {f}")
-            continue
-        try:
-            df = load_mit_cell(path)
-            if len(df) > 5:
-                frames.append(df)
-        except Exception as e:
-            print(f"  [MIT] skipped {f}: {e}")
-    if not frames:
-        raise RuntimeError("MIT: no cells parsed — run inspect_data.py and fix mit_loader.py")
-    return pd.concat(frames, ignore_index=True)
+def load_all():
+    raw = extract_cycles.load("MIT")
+    first = raw.groupby("cell_id").agg(barcode=("barcode", "first"), t0=("t_start", "min")).reset_index()
+    assert first["barcode"].notna().all()
+    owner = first.sort_values("t0").groupby("barcode")["cell_id"].first()
+    raw = raw.assign(cell_id=raw["barcode"].map(owner), record=raw["cell_id"])
+    s = Selection("MIT", raw)
+    s.counts["files"] = int(first["cell_id"].nunique())
+    s.counts["joined_batteries"] = int((first.groupby("barcode").size() > 1).sum())
+    s.drop(s.df["cycle_raw"] == 0, "cycle_index 0 (partial first record of a file)")
+    s.drop(~(s.df["capacity"] > 0), "no capacity value")
+    s.drop(s.df["capacity"] > 1.2, "closing record with two discharges (above 1.2 Ah)")
+    t0 = s.df.groupby("record")["t_start"].transform("min")
+    s.df = s.df.assign(record_start=t0)
+    return s.finish(["record_start", "cycle_raw"])
 
 
 if __name__ == "__main__":
-    df = load_all()
-    print(df.groupby("cell_id").size())
-    print(df.head())
+    print(load_all().groupby("cell_id").size().describe())

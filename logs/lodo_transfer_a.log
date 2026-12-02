@@ -1,0 +1,20 @@
+  [XJTU 42 source] epochs 71 best val 0.00896
+  [XJTU 42 ft_few] epochs 21 best val 0.03521
+  [XJTU 42 ft_all] epochs 44 best val 0.00161
+[transfer] XJTU seed 42 done in 36.1 min
+  [BIT 42 source] epochs 27 best val 0.00721
+  [BIT 42 ft_few] epochs 50 best val 1.70878
+  [BIT 42 ft_all] epochs 50 best val 0.50985
+[transfer] BIT seed 42 done in 15.2 min
+  [CALCE 42 source] epochs 100 best val 0.00558
+  [CALCE 42 ft_few] epochs 41 best val 0.14487
+  [CALCE 42 ft_all] epochs 50 best val 0.11303
+[transfer] CALCE seed 42 done in 45.7 min
+  [Oxford 42 source] epochs 65 best val 0.00851
+  [Oxford 42 ft_few] epochs 17 best val 0.00020
+  [Oxford 42 ft_all] epochs 20 best val 0.00130
+[transfer] Oxford seed 42 done in 34.0 min
+  [XJTU 43 source] epochs 82 best val 0.00841
+  [XJTU 43 ft_few] epochs 50 best val 0.00156
+  [XJTU 43 ft_all] epochs 50 best val 0.00289
+[transfer] XJTU seed 43 done in 56.6 min

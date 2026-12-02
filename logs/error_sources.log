@@ -1,0 +1,10 @@
+MIT     {'fade': 0.024, 'step': 0.038, 'q': 0.036, 'overlap': 43.235, 'jump_share': 96.554, 'q_calm': 0.027, 'ratio': 1.615}
+RWTH    {'fade': 0.032, 'step': 0.119, 'q': 0.128, 'overlap': 58.257, 'jump_share': 98.443, 'q_calm': 0.101, 'ratio': 3.718}
+XJTU    {'fade': 0.067, 'step': 0.124, 'q': 0.16, 'overlap': 42.709, 'jump_share': 61.86, 'q_calm': 0.128, 'ratio': 1.846}
+BIT     {'fade': 0.558, 'step': 3.751, 'q': 7.207, 'overlap': 71.724, 'jump_share': 79.175, 'q_calm': 1.093, 'ratio': 6.726}
+CALCE   {'fade': 0.051, 'step': 1.08, 'q': 1.036, 'overlap': 70.664, 'jump_share': 96.55, 'q_calm': 0.623, 'ratio': 21.123}
+Oxford  {'fade': 0.378, 'step': 0.335, 'q': 0.538, 'overlap': 46.667, 'jump_share': 39.744, 'q_calm': 0.249, 'ratio': 0.888}
+NASA    {'fade': 0.114, 'step': 0.997, 'q': 1.741, 'overlap': 65.506, 'jump_share': 74.271, 'q_calm': 1.247, 'ratio': 8.777}
+EV1     {'fade': 0.03, 'step': 0.965, 'q': 2.382, 'overlap': 72.478, 'jump_share': 67.973, 'q_calm': 1.631, 'ratio': 32.55}
+EV2     {'fade': 0.013, 'step': 0.627, 'q': 1.573, 'overlap': 81.059, 'jump_share': 70.427, 'q_calm': 1.01, 'ratio': 49.347}
+{'switch_share': 16.920534458509145, 'q_switch': 30.14836486816406, 'q_rest': 0.9026368713378912, 'q_fixed': 0.4287570953369141}

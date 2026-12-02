@@ -1,0 +1,273 @@
+
+unseen BIT  runs 3 cells 11 windows/cell 79
+   transferred  cov   7.9 [7.5, 8.6] cell   7.9 (min   1.7) width   0.24 IS 213.12 first   4.2 later 9.1 
+   own_history  cov  77.4 [76.2, 79.7] cell  77.4 (min  66.2) width  47.59 IS  83.63 first  53.2 later 85.7 
+   tracking     cov  77.5 [77.1, 78.0] cell  77.5 (min  72.2) width  40.92 IS  84.43 first  58.9 later 83.8 
+   aci          cov  81.6 [80.8, 83.2] cell  81.6 (min  75.1) width  51.76 IS  81.38 first  53.3 later 91.2 
+   wide_start   cov  78.8 [78.5, 79.4] cell  78.8 (min  72.2) width  41.64 IS  82.64 first  63.3 later 84.1 
+   own_cells    cov  88.7 [87.8, 89.6] cell  88.7 (min  70.0) width  58.83 IS  77.46 first  92.0 later 87.6 
+
+unseen CALCE  runs 3 cells 2 windows/cell 1366
+   transferred  cov  29.3 [28.3, 30.9] cell  33.1 (min  24.7) width   0.23 IS  20.97 first  69.2 later 28.7 
+   own_history  cov  88.6 [88.5, 88.8] cell  88.5 (min  88.1) width   4.15 IS  13.04 first  80.0 later 88.7 
+   tracking     cov  89.9 [89.9, 89.9] cell  89.7 (min  89.3) width   5.33 IS  13.13 first  76.7 later 90.1 
+   aci          cov  90.0 [89.9, 90.0] cell  89.8 (min  89.6) width   5.23 IS  13.48 first  80.0 later 90.1 
+   wide_start   cov  90.5 [90.3, 90.6] cell  90.4 (min  90.2) width   5.62 IS  13.34 first 100.0 later 90.3 
+   own_cells    cov  81.5 [80.8, 81.9] cell  85.4 (min  76.6) width   2.56 IS  15.71 first 100.0 later 81.2 
+
+unseen MIT  runs 3 cells 20 windows/cell 684
+   transferred  cov  99.8 [99.8, 99.8] cell  99.8 (min  99.0) width   0.42 IS   0.44 first 100.0 later 99.8 
+   own_history  cov  85.6 [84.9, 86.9] cell  86.0 (min  81.3) width   0.10 IS   0.16 first  95.5 later 85.4 
+   tracking     cov  93.8 [93.3, 94.1] cell  93.7 (min  91.1) width   0.19 IS   0.23 first 100.0 later 93.6 
+   aci          cov  89.3 [89.0, 89.5] cell  89.2 (min  87.8) width   0.11 IS   0.16 first  95.5 later 89.1 
+   wide_start   cov 100.0 [99.9, 100.0] cell  99.9 (min  98.7) width  10.21 IS  10.22 first 100.0 later 100.0 
+   own_cells    cov  91.7 [90.9, 92.4] cell  89.2 (min  60.5) width   0.12 IS   0.18 first  96.0 later 91.5 
+
+unseen NASA  runs 3 cells 3 windows/cell 50
+   transferred  cov   9.4 [7.2, 11.8] cell  12.3 (min   5.7) width   0.27 IS  24.43 first  13.3 later 6.9 
+   own_history  cov  76.5 [74.3, 78.3] cell  73.0 (min  65.0) width   5.51 IS  11.07 first  57.2 later 89.1 
+   tracking     cov  76.8 [75.7, 77.6] cell  72.3 (min  63.3) width   4.15 IS   9.42 first  61.1 later 87.0 
+   aci          cov  79.6 [78.9, 80.3] cell  75.5 (min  65.0) width   6.90 IS  12.13 first  58.9 later 93.1 
+   wide_start   cov  92.8 [91.4, 94.1] cell  94.8 (min  89.8) width   6.25 IS   8.77 first  96.1 later 90.6 
+   own_cells    cov  89.3 [86.2, 91.4] cell  92.4 (min  84.6) width   5.03 IS   8.04 first  94.4 later 85.9 
+
+unseen Oxford  runs 3 cells 1 windows/cell 58
+   transferred  cov  48.9 [48.3, 50.0] cell  48.9 (min  48.9) width   0.25 IS   1.32 first  41.7 later 52.6 
+   own_history  cov  85.1 [82.8, 87.9] cell  85.1 (min  85.1) width   0.63 IS   0.89 first  73.3 later 91.2 
+   tracking     cov  79.9 [79.3, 81.0] cell  79.9 (min  79.9) width   0.57 IS   0.87 first  63.3 later 88.6 
+   aci          cov  85.6 [84.5, 87.9] cell  85.6 (min  85.6) width   0.68 IS   0.92 first  75.0 later 91.2 
+   wide_start   cov 100.0 [100.0, 100.0] cell 100.0 (min 100.0) width   7.39 IS   7.39 first 100.0 later 100.0 
+   own_cells    cov  90.2 [87.9, 91.4] cell  90.2 (min  90.2) width   0.63 IS   0.78 first  91.7 later 89.5 
+
+unseen RWTH  runs 3 cells 7 windows/cell 2441
+   transferred  cov  82.3 [81.1, 83.0] cell  82.2 (min  77.7) width   0.26 IS   1.16 first  75.2 later 82.3 
+   own_history  cov  89.9 [89.8, 90.0] cell  89.9 (min  89.4) width   0.43 IS   1.14 first  82.4 later 89.9 
+   tracking     cov  90.3 [90.3, 90.5] cell  90.3 (min  90.0) width   0.52 IS   1.07 first  82.4 later 90.4 
+   aci          cov  90.1 [90.1, 90.1] cell  90.1 (min  90.0) width   0.53 IS   1.18 first  82.4 later 90.1 
+   wide_start   cov  92.6 [91.7, 93.7] cell  92.6 (min  92.0) width   2.86 IS   3.30 first 100.0 later 92.5 
+   own_cells    cov  88.5 [88.2, 89.0] cell  88.5 (min  84.8) width   0.32 IS   1.13 first  82.9 later 88.6 
+
+unseen XJTU  runs 3 cells 8 windows/cell 300
+   transferred  cov  78.5 [73.2, 83.0] cell  72.7 (min  36.6) width   0.24 IS   0.75 first  52.5 later 80.5 
+   own_history  cov  88.2 [87.4, 89.0] cell  87.6 (min  80.8) width   0.39 IS   0.60 first  70.6 later 89.6 
+   tracking     cov  88.2 [87.8, 88.5] cell  87.3 (min  80.1) width   0.35 IS   0.52 first  74.4 later 89.3 
+   aci          cov  88.9 [88.3, 89.3] cell  88.4 (min  84.1) width   0.41 IS   0.60 first  70.6 later 90.3 
+   wide_start   cov 100.0 [100.0, 100.0] cell 100.0 (min  99.9) width  11.59 IS  11.59 first 100.0 later 100.0 
+   own_cells    cov  96.1 [94.9, 96.8] cell  93.3 (min  74.1) width   0.66 IS   0.77 first  83.3 later 97.1 
+
+unseen_all BIT  runs 3 cells 72 windows/cell 79
+   transferred  cov  11.7 [10.4, 12.6] cell  11.7 (min   0.0) width   0.24 IS 162.80 first   9.4 later 12.5 [8.6, 15.5]
+   own_history  cov  80.0 [79.0, 81.6] cell  80.0 (min  64.6) width  38.73 IS  65.90 first  54.5 later 88.6 [78.7, 81.2]
+   tracking     cov  78.7 [78.2, 79.3] cell  78.7 (min  70.5) width  31.94 IS  67.36 first  57.2 later 85.9 [77.7, 79.6]
+   aci          cov  83.1 [82.7, 83.9] cell  83.1 (min  73.4) width  42.23 IS  64.96 first  54.6 later 92.7 [82.3, 83.8]
+   wide_start   cov  82.8 [82.5, 83.2] cell  82.8 (min  72.2) width  32.68 IS  65.87 first  70.4 later 87.0 [81.1, 84.8]
+   own_cells    cov  89.9 [89.9, 90.0] cell  89.9 (min  55.7) width  53.75 IS  71.50 first  93.6 later 88.7 [87.6, 92.2]
+
+unseen_all CALCE  runs 3 cells 11 windows/cell 1660
+   transferred  cov  31.8 [30.3, 33.6] cell  32.7 (min  24.7) width   0.23 IS  17.56 first  52.6 later 31.5 [29.0, 34.9]
+   own_history  cov  89.1 [89.1, 89.2] cell  89.1 (min  88.1) width   3.41 IS  13.32 first  74.1 later 89.4 [88.8, 89.5]
+   tracking     cov  89.7 [89.7, 89.7] cell  89.6 (min  89.0) width   4.45 IS  13.27 first  72.4 later 90.0 [89.5, 89.9]
+   aci          cov  90.0 [90.0, 90.1] cell  90.0 (min  89.4) width   4.26 IS  13.71 first  74.7 later 90.3 [89.9, 90.2]
+   wide_start   cov  90.4 [90.3, 90.5] cell  90.4 (min  90.0) width   4.69 IS  13.41 first  97.1 later 90.3 [90.2, 90.6]
+   own_cells    cov  89.7 [89.7, 89.8] cell  90.4 (min  77.1) width   3.06 IS  13.66 first  95.8 later 89.7 [86.0, 92.4]
+
+unseen_all MIT  runs 3 cells 134 windows/cell 772
+   transferred  cov  99.2 [99.1, 99.2] cell  99.3 (min  74.3) width   0.42 IS   0.50 first  99.7 later 99.2 [98.2, 99.7]
+   own_history  cov  86.3 [85.7, 87.0] cell  86.2 (min  77.4) width   0.13 IS   0.23 first  95.7 later 86.0 [85.8, 86.8]
+   tracking     cov  92.8 [92.5, 92.9] cell  93.0 (min  89.7) width   0.21 IS   0.28 first  99.7 later 92.6 [92.5, 93.1]
+   aci          cov  89.4 [89.2, 89.5] cell  89.3 (min  86.8) width   0.15 IS   0.23 first  95.6 later 89.3 [89.3, 89.6]
+   wide_start   cov  99.7 [99.6, 99.7] cell  99.7 (min  92.6) width   9.48 IS   9.50 first 100.0 later 99.6 [99.3, 99.9]
+   own_cells    cov  90.0 [89.9, 90.0] cell  89.7 (min  42.9) width   0.13 IS   0.29 first  95.5 later 89.8 [87.7, 91.9]
+
+unseen_all NASA  runs 3 cells 23 windows/cell 49
+   transferred  cov  16.3 [15.3, 18.0] cell  15.0 (min   0.0) width   0.27 IS  22.24 first  14.2 later 17.0 [10.5, 22.0]
+   own_history  cov  82.8 [82.3, 83.1] cell  67.0 (min   0.0) width   5.44 IS  13.09 first  55.4 later 91.8 [78.5, 85.3]
+   tracking     cov  82.2 [82.0, 82.4] cell  68.7 (min  16.7) width   4.56 IS  12.18 first  61.0 later 89.2 [78.2, 84.4]
+   aci          cov  84.6 [84.4, 84.7] cell  68.3 (min   0.0) width   7.10 IS  13.79 first  55.7 later 94.1 [80.3, 87.0]
+   wide_start   cov  92.5 [91.5, 93.4] cell  94.5 (min  81.9) width   6.40 IS  11.89 first  95.0 later 91.7 [91.2, 94.0]
+   own_cells    cov  89.7 [89.5, 89.8] cell  91.3 (min  57.1) width   5.19 IS  12.18 first  90.9 later 89.3 [84.5, 94.3]
+
+unseen_all Oxford  runs 3 cells 8 windows/cell 54
+   transferred  cov  41.5 [39.3, 43.2] cell  39.9 (min  19.4) width   0.25 IS   4.76 first  37.7 later 44.6 [31.4, 49.6]
+   own_history  cov  81.0 [79.1, 82.5] cell  78.7 (min  60.7) width   0.95 IS   3.50 first  69.6 later 90.1 [74.5, 85.3]
+   tracking     cov  76.8 [76.3, 77.2] cell  74.9 (min  62.8) width   0.77 IS   3.49 first  63.5 later 87.4 [72.1, 80.1]
+   aci          cov  82.0 [80.5, 83.3] cell  79.7 (min  62.0) width   1.21 IS   3.43 first  70.0 later 91.6 [76.2, 85.7]
+   wide_start   cov  99.0 [98.6, 99.4] cell  98.8 (min  94.9) width   7.43 IS   8.82 first 100.0 later 98.2 [97.6, 99.9]
+   own_cells    cov  90.1 [90.0, 90.3] cell  89.9 (min  53.5) width   0.83 IS   4.01 first  94.8 later 86.3 [76.5, 98.1]
+
+unseen_all RWTH  runs 3 cells 48 windows/cell 2438
+   transferred  cov  82.8 [81.7, 83.5] cell  82.7 (min  60.4) width   0.26 IS   1.31 first  80.5 later 82.8 [80.9, 84.3]
+   own_history  cov  89.8 [89.8, 89.9] cell  89.9 (min  88.7) width   0.43 IS   1.30 first  87.7 later 89.9 [89.7, 90.0]
+   tracking     cov  90.4 [90.4, 90.4] cell  90.4 (min  89.5) width   0.57 IS   1.25 first  85.8 later 90.4 [90.3, 90.5]
+   aci          cov  90.1 [90.0, 90.1] cell  90.1 (min  89.6) width   0.54 IS   1.34 first  87.8 later 90.1 [90.0, 90.1]
+   wide_start   cov  92.7 [91.7, 94.1] cell  92.7 (min  91.7) width   3.04 IS   3.60 first 100.0 later 92.7 [92.6, 92.9]
+   own_cells    cov  90.0 [90.0, 90.0] cell  90.0 (min  71.1) width   0.34 IS   1.29 first  89.7 later 90.0 [88.6, 91.2]
+
+unseen_all XJTU  runs 3 cells 51 windows/cell 144
+   transferred  cov  70.8 [66.0, 76.0] cell  58.3 (min   0.0) width   0.24 IS   1.20 first  47.6 later 73.5 [65.2, 75.3]
+   own_history  cov  87.3 [86.7, 87.8] cell  79.3 (min   0.0) width   0.49 IS   0.90 first  68.0 later 89.5 [86.2, 88.3]
+   tracking     cov  86.4 [86.4, 86.5] cell  78.2 (min   0.0) width   0.42 IS   0.78 first  67.8 later 88.5 [85.2, 87.3]
+   aci          cov  87.8 [87.3, 88.0] cell  79.9 (min   0.0) width   0.50 IS   0.89 first  68.1 later 90.0 [86.9, 88.5]
+   wide_start   cov  99.9 [99.8, 100.0] cell  97.4 (min  33.3) width  11.71 IS  11.76 first  99.5 later 100.0 [99.8, 100.0]
+   own_cells    cov  89.9 [89.9, 90.0] cell  79.3 (min   0.0) width   0.54 IS   0.99 first  75.4 later 91.6 [86.4, 92.8]
+
+unseen_all_persistence MIT  runs 1 cells 134 windows/cell 772
+   transferred  cov  99.4 [99.4, 99.4] cell  99.5 (min  81.3) width   0.63 IS   0.72 first  99.9 later 99.4 [98.7, 99.8]
+   own_history  cov  82.3 [82.3, 82.3] cell  81.2 (min  63.3) width   0.13 IS   0.26 first  96.5 later 82.0 [81.2, 83.3]
+   tracking     cov  93.9 [93.9, 93.9] cell  93.9 (min  89.8) width   0.31 IS   0.40 first  99.9 later 93.7 [93.4, 94.4]
+   aci          cov  88.5 [88.5, 88.5] cell  88.1 (min  84.7) width   0.14 IS   0.25 first  96.5 later 88.3 [88.2, 88.7]
+   wide_start   cov  99.9 [99.9, 99.9] cell  99.9 (min  94.3) width  25.04 IS  25.04 first 100.0 later 99.9 [99.7, 100.0]
+   own_cells    cov  90.0 [90.0, 90.0] cell  86.9 (min  28.5) width   0.19 IS   0.38 first  96.5 later 89.8 [88.1, 91.6]
+
+unseen_all_persistence RWTH  runs 1 cells 48 windows/cell 2438
+   transferred  cov  93.0 [93.0, 93.0] cell  93.0 (min  79.9) width   0.42 IS   1.30 first  91.8 later 93.1 [92.1, 93.8]
+   own_history  cov  90.4 [90.4, 90.4] cell  90.4 (min  89.5) width   0.43 IS   1.32 first  92.8 later 90.4 [90.3, 90.5]
+   tracking     cov  90.5 [90.5, 90.5] cell  90.5 (min  89.7) width   0.59 IS   1.27 first  92.5 later 90.4 [90.4, 90.6]
+   aci          cov  90.1 [90.1, 90.1] cell  90.1 (min  89.6) width   0.53 IS   1.38 first  92.8 later 90.1 [90.1, 90.2]
+   wide_start   cov  94.0 [94.0, 94.0] cell  94.0 (min  92.7) width   7.07 IS   7.47 first 100.0 later 94.0 [93.9, 94.2]
+   own_cells    cov  90.0 [90.0, 90.0] cell  90.0 (min  73.2) width   0.35 IS   1.29 first  86.1 later 90.0 [88.8, 91.0]
+
+unseen_all_persistence XJTU  runs 1 cells 51 windows/cell 144
+   transferred  cov  78.8 [78.8, 78.8] cell  65.0 (min   0.0) width   0.35 IS   1.17 first  85.8 later 78.0 [72.9, 83.3]
+   own_history  cov  82.9 [82.9, 82.9] cell  73.4 (min   0.0) width   0.39 IS   0.81 first  91.2 later 82.0 [80.5, 84.9]
+   tracking     cov  85.6 [85.6, 85.6] cell  76.8 (min   0.0) width   0.42 IS   0.67 first  86.8 later 85.4 [84.0, 86.7]
+   aci          cov  84.6 [84.6, 84.6] cell  76.0 (min   0.0) width   0.40 IS   0.74 first  91.2 later 83.9 [83.0, 86.0]
+   wide_start   cov 100.0 [100.0, 100.0] cell 100.0 (min 100.0) width  26.38 IS  26.38 first 100.0 later 100.0 [100.0, 100.0]
+   own_cells    cov  89.8 [89.8, 89.8] cell  78.0 (min   0.0) width   0.62 IS   1.04 first  94.2 later 89.3 [86.0, 92.8]
+
+unseen_all_persistence BIT  runs 1 cells 72 windows/cell 79
+   transferred  cov  18.5 [18.5, 18.5] cell  18.5 (min   2.5) width   0.36 IS  62.63 first  13.1 later 20.3 [15.1, 22.6]
+   own_history  cov  83.7 [83.7, 83.7] cell  83.7 (min  77.2) width  28.65 IS  51.72 first  59.2 later 91.9 [82.8, 84.5]
+   tracking     cov  84.7 [84.7, 84.7] cell  84.7 (min  77.2) width  12.24 IS  52.71 first  73.4 later 88.5 [84.0, 85.3]
+   aci          cov  85.1 [85.1, 85.1] cell  85.1 (min  79.7) width  36.83 IS  53.80 first  59.2 later 93.8 [84.4, 85.7]
+   wide_start   cov  88.3 [88.3, 88.3] cell  88.3 (min  82.3) width  12.89 IS  52.27 first  86.0 later 89.1 [87.3, 89.5]
+   own_cells    cov  90.0 [90.0, 90.0] cell  90.0 (min  81.0) width  24.20 IS  53.57 first  90.6 later 89.8 [88.7, 91.5]
+
+unseen_all_persistence CALCE  runs 1 cells 11 windows/cell 1660
+   transferred  cov  49.4 [49.4, 49.4] cell  49.6 (min  40.6) width   0.33 IS  19.55 first  65.5 later 49.2 [45.9, 53.0]
+   own_history  cov  89.4 [89.4, 89.4] cell  89.4 (min  88.2) width   4.57 IS  18.01 first  83.2 later 89.5 [88.9, 89.9]
+   tracking     cov  89.8 [89.8, 89.8] cell  89.7 (min  88.8) width   5.03 IS  17.52 first  79.1 later 90.0 [89.6, 90.0]
+   aci          cov  90.1 [90.1, 90.1] cell  90.0 (min  89.4) width   5.38 IS  18.12 first  83.6 later 90.2 [89.9, 90.2]
+   wide_start   cov  91.0 [91.0, 91.0] cell  91.1 (min  90.4) width   7.12 IS  18.61 first  99.1 later 90.8 [90.8, 91.2]
+   own_cells    cov  89.9 [89.9, 89.9] cell  90.5 (min  79.4) width   2.44 IS  17.27 first  95.9 later 89.8 [86.7, 92.2]
+
+unseen_all_persistence Oxford  runs 1 cells 8 windows/cell 54
+   transferred  cov  29.8 [29.8, 29.8] cell  28.8 (min  23.1) width   0.36 IS   5.77 first  26.9 later 32.2 [25.9, 33.6]
+   own_history  cov  77.2 [77.2, 77.2] cell  74.3 (min  61.5) width   1.08 IS   4.29 first  57.5 later 93.0 [70.5, 81.5]
+   tracking     cov  76.3 [76.3, 76.3] cell  73.7 (min  57.7) width   1.02 IS   4.00 first  60.0 later 89.4 [70.4, 80.0]
+   aci          cov  79.7 [79.7, 79.7] cell  76.6 (min  61.5) width   1.35 IS   4.32 first  57.5 later 97.5 [73.0, 83.7]
+   wide_start   cov  99.7 [99.7, 99.7] cell  99.5 (min  96.2) width  26.66 IS  27.06 first 100.0 later 99.5 [99.0, 100.0]
+   own_cells    cov  90.0 [90.0, 90.0] cell  88.5 (min  69.8) width   1.15 IS   3.84 first  87.5 later 92.0 [81.2, 96.0]
+
+unseen_all_persistence NASA  runs 1 cells 23 windows/cell 49
+   transferred  cov  13.7 [13.7, 13.7] cell   9.5 (min   0.0) width   0.39 IS  21.13 first  10.4 later 14.8 [8.6, 19.0]
+   own_history  cov  81.9 [81.9, 81.9] cell  64.1 (min   0.0) width   4.96 IS  12.51 first  54.1 later 91.1 [76.9, 84.8]
+   tracking     cov  82.8 [82.8, 82.8] cell  71.0 (min  25.0) width   4.30 IS  11.79 first  63.6 later 89.1 [79.0, 84.9]
+   aci          cov  83.7 [83.7, 83.7] cell  65.5 (min   0.0) width   6.85 IS  13.44 first  54.1 later 93.5 [78.8, 86.5]
+   wide_start   cov  98.1 [98.1, 98.1] cell  99.2 (min  93.2) width  20.22 IS  23.16 first  99.8 later 97.6 [96.6, 99.9]
+   own_cells    cov  89.7 [89.7, 89.7] cell  91.2 (min  54.3) width   4.92 IS  11.92 first  90.3 later 89.5 [84.1, 94.5]
+
+field EV1  runs 1 cells 15 windows/cell 274
+   transferred  cov  25.2 [25.2, 25.2] cell  23.6 (min   9.7) width   0.29 IS  19.88 first  19.3 later 25.6 [21.9, 28.3]
+   own_history  cov  86.9 [86.9, 86.9] cell  85.8 (min  76.4) width   5.50 IS  10.31 first  60.0 later 88.8 [85.5, 88.0]
+   tracking     cov  86.7 [86.7, 86.7] cell  85.5 (min  77.4) width   5.28 IS   9.45 first  58.7 later 88.7 [85.4, 87.5]
+   aci          cov  88.5 [88.5, 88.5] cell  87.6 (min  82.1) width   6.35 IS  10.35 first  60.0 later 90.6 [87.7, 89.2]
+   own_cells    cov  89.4 [89.4, 89.4] cell  89.0 (min  81.1) width   5.37 IS  10.05 first  88.7 later 89.4 [86.6, 92.0]
+
+field EV2  runs 1 cells 12 windows/cell 129
+   transferred  cov  30.9 [30.9, 30.9] cell  30.7 (min  13.8) width   0.29 IS  12.77 first  26.7 later 31.6 [24.3, 37.3]
+   own_history  cov  85.9 [85.9, 85.9] cell  85.5 (min  75.0) width   4.19 IS   7.03 first  60.8 later 90.1 [83.4, 88.4]
+   tracking     cov  84.0 [84.0, 84.0] cell  82.9 (min  72.4) width   3.35 IS   6.40 first  57.9 later 88.4 [81.9, 85.6]
+   aci          cov  87.8 [87.8, 87.8] cell  87.4 (min  78.9) width   4.78 IS   7.17 first  60.8 later 92.3 [86.2, 89.4]
+   own_cells    cov  91.0 [91.0, 91.0] cell  91.2 (min  79.2) width   4.12 IS   6.60 first  87.1 later 91.7 [87.2, 94.6]
+
+own MIT  runs 5 cells 20 windows/cell 737
+   transferred  cov  90.1 [83.6, 93.7] cell  88.3 (min  43.7) width   0.07 IS   0.25 first  92.7 later 90.0 
+   own_history  cov  89.2 [88.8, 89.8] cell  89.1 (min  86.2) width   0.08 IS   0.18 first  92.8 later 89.1 
+   tracking     cov  90.4 [90.2, 90.6] cell  90.3 (min  88.3) width   0.10 IS   0.18 first  95.3 later 90.3 
+   aci          cov  89.8 [89.5, 89.9] cell  89.8 (min  88.6) width   0.09 IS   0.18 first  92.8 later 89.7 
+   own_cells    cov  90.1 [83.6, 93.7] cell  88.3 (min  43.7) width   0.07 IS   0.25 first  92.7 later 90.0 
+
+own RWTH  runs 5 cells 7 windows/cell 2378
+   transferred  cov  90.2 [88.0, 92.1] cell  90.2 (min  87.4) width   0.26 IS   0.95 first  86.1 later 90.3 
+   own_history  cov  90.1 [89.9, 90.4] cell  90.1 (min  89.7) width   0.30 IS   0.96 first  89.0 later 90.2 
+   tracking     cov  90.5 [90.2, 90.6] cell  90.5 (min  90.0) width   0.43 IS   0.96 first  88.9 later 90.5 
+   aci          cov  90.1 [90.0, 90.1] cell  90.1 (min  89.9) width   0.38 IS   0.99 first  89.1 later 90.1 
+   own_cells    cov  90.2 [88.0, 92.1] cell  90.2 (min  87.4) width   0.26 IS   0.95 first  86.1 later 90.3 
+
+own XJTU  runs 5 cells 8 windows/cell 225
+   transferred  cov  86.3 [72.8, 94.1] cell  79.5 (min  48.7) width   0.27 IS   0.70 first  90.2 later 85.9 
+   own_history  cov  88.1 [87.3, 89.2] cell  84.3 (min  68.0) width   0.31 IS   0.59 first  91.1 later 87.8 
+   tracking     cov  89.1 [87.6, 89.9] cell  84.7 (min  68.5) width   0.30 IS   0.58 first  91.2 later 88.9 
+   aci          cov  88.7 [88.4, 89.2] cell  84.8 (min  69.0) width   0.32 IS   0.59 first  91.1 later 88.5 
+   own_cells    cov  86.3 [72.8, 94.1] cell  79.5 (min  48.7) width   0.27 IS   0.70 first  90.2 later 85.9 
+
+own BIT  runs 5 cells 11 windows/cell 79
+   transferred  cov  88.3 [86.0, 91.4] cell  88.3 (min  80.0) width   9.19 IS  43.22 first  89.9 later 87.8 
+   own_history  cov  90.8 [90.2, 91.9] cell  90.8 (min  87.1) width  23.28 IS  43.59 first  92.5 later 90.2 
+   tracking     cov  89.9 [88.7, 92.3] cell  89.9 (min  85.1) width  15.43 IS  42.84 first  90.7 later 89.6 
+   aci          cov  90.7 [90.3, 91.7] cell  90.7 (min  87.1) width  23.50 IS  43.37 first  92.5 later 90.1 
+   own_cells    cov  88.3 [86.0, 91.4] cell  88.3 (min  80.0) width   9.19 IS  43.22 first  89.9 later 87.8 
+
+own CALCE  runs 5 cells 2 windows/cell 1389
+   transferred  cov  89.3 [81.1, 95.4] cell  90.1 (min  87.4) width   2.07 IS  10.73 first  95.0 later 89.2 
+   own_history  cov  89.5 [88.9, 90.3] cell  89.3 (min  88.9) width   2.04 IS  10.15 first  95.0 later 89.4 
+   tracking     cov  90.2 [90.1, 90.5] cell  90.2 (min  90.1) width   2.97 IS  10.53 first  96.5 later 90.1 
+   aci          cov  90.0 [90.0, 90.3] cell  90.0 (min  89.9) width   2.36 IS  10.28 first  95.0 later 90.0 
+   own_cells    cov  89.3 [81.1, 95.4] cell  90.1 (min  87.4) width   2.07 IS  10.73 first  95.0 later 89.2 
+
+own Oxford  runs 5 cells 1 windows/cell 45
+   transferred  cov  89.7 [80.8, 92.9] cell  89.7 (min  89.7) width   1.30 IS   2.10 first  95.0 later 77.5 
+   own_history  cov  89.7 [84.6, 93.1] cell  89.7 (min  89.7) width   0.96 IS   2.18 first  95.0 later 77.5 
+   tracking     cov  89.4 [80.8, 92.9] cell  89.4 (min  89.4) width   1.30 IS   2.03 first  95.0 later 76.9 
+   aci          cov  89.7 [84.6, 93.1] cell  89.7 (min  89.7) width   0.96 IS   2.20 first  95.0 later 77.5 
+   own_cells    cov  89.7 [80.8, 92.9] cell  89.7 (min  89.7) width   1.30 IS   2.10 first  95.0 later 77.5 
+
+own NASA  runs 5 cells 3 windows/cell 88
+   transferred  cov  85.4 [55.3, 98.6] cell  89.5 (min  81.1) width   4.65 IS  11.47 first  89.3 later 83.1 
+   own_history  cov  92.1 [89.8, 94.3] cell  93.1 (min  90.2) width   5.57 IS  10.45 first  93.0 later 91.6 
+   tracking     cov  92.3 [89.3, 96.4] cell  92.5 (min  90.1) width   5.57 IS  10.07 first  92.3 later 92.0 
+   aci          cov  92.1 [90.8, 93.2] cell  93.2 (min  90.7) width   5.89 IS  10.84 first  93.0 later 91.8 
+   own_cells    cov  85.4 [55.3, 98.6] cell  89.5 (min  81.1) width   4.65 IS  11.47 first  89.3 later 83.1 
+
+shift BIT:fixed->arbitrary  runs 5 cells 9 windows/cell 79
+   transferred  cov  54.0 [37.1, 64.9] cell  54.0 (min  34.9) width   0.78 IS  55.37 first  53.3 later 54.2 
+   own_history  cov  85.8 [83.1, 87.1] cell  85.8 (min  80.8) width  25.76 IS  51.27 first  74.4 later 89.6 
+   tracking     cov  84.9 [84.4, 85.2] cell  84.9 (min  81.8) width  12.08 IS  49.91 first  80.5 later 86.4 
+   aci          cov  86.9 [85.4, 87.7] cell  86.9 (min  82.5) width  30.56 IS  51.60 first  74.4 later 91.2 
+   own_cells    cov  89.2 [88.0, 90.5] cell  89.2 (min  83.0) width  20.40 IS  46.86 first  91.4 later 88.5 
+
+shift BIT:arbitrary->fixed  runs 5 cells 2 windows/cell 79
+   transferred  cov 100.0 [100.0, 100.0] cell 100.0 (min 100.0) width  20.40 IS  20.40 first 100.0 later 100.0 
+   own_history  cov  94.3 [91.1, 97.5] cell  94.3 (min  93.4) width   3.25 IS   3.43 first  99.0 later 92.7 
+   tracking     cov 100.0 [100.0, 100.0] cell 100.0 (min 100.0) width  19.91 IS  19.91 first 100.0 later 100.0 
+   aci          cov  93.6 [88.6, 97.5] cell  93.6 (min  92.7) width   3.22 IS   3.41 first  99.0 later 91.8 
+   own_cells    cov  79.7 [65.4, 98.7] cell  79.7 (min  76.2) width   0.78 IS   1.57 first  77.3 later 80.5 
+
+shift EV1:temp_c:high->low  runs 5 cells 15 windows/cell 132
+   transferred  cov  77.6 [74.5, 80.6] cell  74.9 (min  44.5) width   3.50 IS  12.16 first  78.3 later 77.5 
+   own_history  cov  84.2 [82.9, 85.1] cell  83.6 (min  68.5) width   5.42 IS  11.03 first  84.2 later 84.2 
+   tracking     cov  86.3 [85.4, 86.8] cell  84.7 (min  67.8) width   5.58 IS  10.32 first  82.8 later 86.9 
+   aci          cov  85.4 [84.3, 86.3] cell  84.7 (min  69.7) width   5.89 IS  10.98 first  84.1 later 85.7 
+   own_cells    cov  88.8 [86.2, 91.1] cell  87.3 (min  67.7) width   5.96 IS  10.69 first  88.1 later 88.9 
+
+shift EV1:temp_c:low->high  runs 5 cells 14 windows/cell 144
+   transferred  cov  96.6 [95.3, 97.5] cell  95.5 (min  80.2) width   5.96 IS   6.82 first  94.7 later 96.9 
+   own_history  cov  93.0 [92.5, 93.8] cell  92.5 (min  80.6) width   4.37 IS   5.79 first  94.2 later 92.8 
+   tracking     cov  92.2 [91.7, 93.2] cell  92.0 (min  83.6) width   4.02 IS   5.50 first  95.1 later 91.8 
+   aci          cov  92.4 [91.6, 93.2] cell  91.9 (min  80.9) width   4.24 IS   5.75 first  93.9 later 92.2 
+   own_cells    cov  90.2 [87.0, 94.0] cell  87.3 (min  51.2) width   3.50 IS   5.83 first  84.4 later 91.1 
+
+shift EV2:temp_c:high->low  runs 5 cells 12 windows/cell 77
+   transferred  cov  82.3 [76.4, 90.7] cell  79.6 (min  47.8) width   2.75 IS   7.71 first  85.8 later 81.2 
+   own_history  cov  83.5 [83.1, 83.8] cell  82.3 (min  64.6) width   3.40 IS   6.65 first  87.4 later 82.3 
+   tracking     cov  86.8 [85.9, 88.9] cell  84.5 (min  62.6) width   3.61 IS   6.34 first  88.4 later 86.4 
+   aci          cov  84.3 [83.9, 84.7] cell  82.6 (min  65.7) width   3.57 IS   6.55 first  87.1 later 83.5 
+   own_cells    cov  90.9 [88.2, 97.4] cell  88.6 (min  63.7) width   4.69 IS   7.46 first  93.1 later 90.2 
+
+shift EV2:temp_c:low->high  runs 5 cells 12 windows/cell 92
+   transferred  cov  97.2 [94.8, 99.5] cell  94.9 (min  75.8) width   4.69 IS   5.17 first  95.9 later 97.5 
+   own_history  cov  92.9 [91.9, 93.7] cell  90.7 (min  66.9) width   3.24 IS   4.21 first  91.0 later 93.5 
+   tracking     cov  93.6 [91.9, 96.5] cell  92.1 (min  73.7) width   3.22 IS   4.02 first  95.6 later 93.1 
+   aci          cov  93.2 [92.2, 93.9] cell  91.3 (min  69.4) width   3.28 IS   4.20 first  92.4 later 93.4 
+   own_cells    cov  91.5 [87.1, 96.3] cell  89.0 (min  67.9) width   2.75 IS   4.06 first  87.1 later 92.7 

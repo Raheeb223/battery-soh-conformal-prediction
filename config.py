@@ -22,7 +22,7 @@ CALCE_DIRS = {
     "CX2": [os.path.join(ROOT_DIR, "CX2_16"), os.path.join(ROOT_DIR, "CX2_31"),
             os.path.join(ROOT_DIR, "CX2_33"), os.path.join(ROOT_DIR, "CX2_34"),
             os.path.join(ROOT_DIR, "CX2_35"), os.path.join(ROOT_DIR, "CX2_36"),
-            os.path.join(ROOT_DIR, "CX2_37")],
+            os.path.join(ROOT_DIR, "CX2_37"), os.path.join(ROOT_DIR, "CX2_38")],
 }
 OXFORD_MAT = os.path.join(ROOT_DIR, "Oxford_Battery_Degradation_Dataset_1.mat")
 # The MIT loader searches MIT_DIR recursively for FastCharge_..._structure.json
@@ -52,12 +52,15 @@ RANDOM_SEED = 42          # model init / training seed
 # seed-42 results reproduce exactly when this is left unset.
 SPLIT_SEED = RANDOM_SEED
 
+# Resamples of every cell (or population) bootstrap whose interval is reported.
+N_BOOT = 10_000
+
 # ---- 4. Model hyperparameters -----------------------------------------------
 HIDDEN_SIZE   = 64
 NUM_LSTM_LAYERS = 2
 DROPOUT       = 0.2        # also used for MC-Dropout at inference
 ATTENTION_DIM = 32
-BATCH_SIZE    = 64
+BATCH_SIZE    = 256
 LEARNING_RATE = 1e-3
 NUM_EPOCHS    = 100
 PATIENCE      = 15         # early stopping patience

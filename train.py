@@ -16,7 +16,6 @@ import json
 import numpy as np
 import torch
 import torch.nn as nn
-from torch.utils.data import TensorDataset, DataLoader
 
 import config
 from model import build_model, mc_dropout_predict, predict_in_batches
@@ -30,9 +29,27 @@ def load_cached(cache_path=None):
     return np.load(path, allow_pickle=True)
 
 
+class Batches:
+    """Mini-batches of tensors that stay on the training device; shuffled anew on every pass with torch's
+    seeded generator. The last, smaller batch is kept."""
+
+    def __init__(self, X, y, batch_size, shuffle, device=None):
+        device = device or ("cuda" if torch.cuda.is_available() else "cpu")
+        self.X, self.y = torch.as_tensor(X, device=device), torch.as_tensor(y, device=device)
+        self.n, self.b, self.shuffle = len(self.X), batch_size, shuffle
+
+    def __len__(self):
+        return (self.n + self.b - 1) // self.b
+
+    def __iter__(self):
+        p = torch.randperm(self.n, device=self.X.device) if self.shuffle else torch.arange(self.n, device=self.X.device)
+        for i in range(0, self.n, self.b):
+            k = p[i:i + self.b]
+            yield self.X[k], self.y[k]
+
+
 def to_loader(X, y, batch_size, shuffle):
-    ds = TensorDataset(torch.tensor(X), torch.tensor(y))
-    return DataLoader(ds, batch_size=batch_size, shuffle=shuffle)
+    return Batches(X, y, batch_size, shuffle)
 
 
 def set_seed(seed: int):
@@ -90,18 +107,27 @@ def train_one(cache_path=None, model_variant="full", seed=config.RANDOM_SEED,
         raise RuntimeError("Training set is empty — check preprocessing.py output/cell counts.")
 
     train_loader = to_loader(X_train, y_train, config.BATCH_SIZE, shuffle=True)
-    val_loader = to_loader(X_val, y_val, config.BATCH_SIZE, shuffle=False)
+    val_loader = to_loader(X_val, y_val, 8192, shuffle=False)
 
     model = build_model(model_variant).to(device)
     optimizer = torch.optim.Adam(model.parameters(), lr=config.LEARNING_RATE)
-    criterion = nn.MSELoss()
+    criterion = nn.L1Loss()   # absolute error: robust to the abrupt capacity changes
 
     best_val_loss = float("inf")
     patience_counter = 0
     best_state = None
     best_epoch = 0
 
-    for epoch in range(1, config.NUM_EPOCHS + 1):
+    # One training run per (data, architecture, seed): the calibration modes only differ after training.
+    key = os.path.splitext(os.path.basename(cache_path or "processed.npz"))[0]
+    stored = os.path.join(config.OUTPUT_DIR, "trained", f"{key}_{model_variant}_seed{seed}.pt")
+    if os.path.exists(stored):
+        d = torch.load(stored, map_location="cpu", weights_only=True)
+        best_state, best_epoch, best_val_loss = d["state"], int(d["best_epoch"]), float(d["best_val_loss"])
+        if verbose:
+            print(f"[{run_name}] weights of the same training run loaded from {stored}")
+
+    for epoch in range(1, 0 if best_state is not None else config.NUM_EPOCHS + 1):
         model.train()
         train_losses = []
         for xb, yb in train_loader:
@@ -110,8 +136,9 @@ def train_one(cache_path=None, model_variant="full", seed=config.RANDOM_SEED,
             pred, _ = model(xb)
             loss = criterion(pred, yb)
             loss.backward()
+            nn.utils.clip_grad_norm_(model.parameters(), 1.0)
             optimizer.step()
-            train_losses.append(loss.item())
+            train_losses.append(loss.detach())
 
         model.eval()
         val_losses = []
@@ -119,10 +146,10 @@ def train_one(cache_path=None, model_variant="full", seed=config.RANDOM_SEED,
             for xb, yb in val_loader:
                 xb, yb = xb.to(device), yb.to(device)
                 pred, _ = model(xb)
-                val_losses.append(criterion(pred, yb).item())
+                val_losses.append(criterion(pred, yb).item() * len(yb) / len(y_val))
 
-        train_loss = float(np.mean(train_losses))
-        val_loss = float(np.mean(val_losses))
+        train_loss = float(torch.stack(train_losses).mean())
+        val_loss = float(np.sum(val_losses))
         if verbose:
             print(f"[{run_name}][epoch {epoch:03d}] train_loss={train_loss:.5f}  val_loss={val_loss:.5f}")
 
@@ -139,6 +166,10 @@ def train_one(cache_path=None, model_variant="full", seed=config.RANDOM_SEED,
                 break
 
     model.load_state_dict(best_state)
+    if not os.path.exists(stored):
+        os.makedirs(os.path.dirname(stored), exist_ok=True)
+        torch.save({"state": best_state, "best_epoch": best_epoch, "best_val_loss": best_val_loss}, stored)
+    set_seed(seed)   # MC-Dropout draws do not depend on whether the weights were trained now or loaded
 
     if save_outputs:
         os.makedirs(config.OUTPUT_DIR, exist_ok=True)

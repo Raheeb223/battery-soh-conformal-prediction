@@ -50,7 +50,6 @@ import os
 import numpy as np
 import torch
 import torch.nn as nn
-from torch.utils.data import TensorDataset, DataLoader
 
 import config
 from model import MultiScaleBiLSTMAttention, predict_in_batches
@@ -65,9 +64,7 @@ def pinball_loss(y, q, tau):
     return torch.mean(torch.maximum(tau * diff, (tau - 1) * diff))
 
 
-def to_loader(X, y, batch_size, shuffle):
-    ds = TensorDataset(torch.tensor(X), torch.tensor(y))
-    return DataLoader(ds, batch_size=batch_size, shuffle=shuffle)
+from train import to_loader  # noqa: E402
 
 
 def main(seed=config.RANDOM_SEED, run_name="cqr"):
@@ -103,6 +100,7 @@ def main(seed=config.RANDOM_SEED, run_name="cqr"):
             pred, _ = model(xb)
             loss = pinball_loss(yb, pred[:, 0], TAU_LO) + pinball_loss(yb, pred[:, 1], TAU_HI)
             loss.backward()
+            nn.utils.clip_grad_norm_(model.parameters(), 1.0)
             optimizer.step()
             train_losses.append(loss.item())
 

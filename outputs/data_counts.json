@@ -1,23 +1,22 @@
 {
-  "train_windows": 182710,
-  "val_windows": 41747,
+  "train_windows": 181472,
+  "val_windows": 39173,
   "test_cells": {
-    "MIT": 21,
-    "RWTH": 6,
+    "MIT": 20,
+    "RWTH": 7,
     "XJTU": 8,
     "BIT": 11,
     "CALCE": 2,
     "Oxford": 1,
-    "NASA": 1
-  },
-  "test_windows": {
-    "MIT": 17513,
-    "RWTH": 13446,
-    "XJTU": 2605,
-    "BIT": 798,
-    "CALCE": 2743,
-    "Oxford": 56,
     "NASA": 3
   },
-  "calce_raw_files": 366
+  "test_windows": {
+    "MIT": 14091,
+    "RWTH": 16832,
+    "XJTU": 2252,
+    "BIT": 869,
+    "CALCE": 2731,
+    "Oxford": 58,
+    "NASA": 152
+  }
 }

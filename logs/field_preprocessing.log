@@ -1,0 +1,9 @@
+[split] EV1: 100 cells -> train=70, val=15, test=15
+[split] EV2: 83 cells -> train=59, val=12, test=12
+[split] EV3: 8 cells -> train=6, val=1, test=1
+[split] train cells: 135, val cells: 28, test cells: 28
+[windows] window=20  train: (28596, 20, 1), val: (5127, 20, 1), test: (6489, 20, 1)
+  [windows:train] EV1=17339, EV2=10467, EV3=790
+  [windows:val] EV1=3109, EV2=2018
+  [windows:test] EV1=4529, EV2=1671, EV3=289
+[preprocessing] cached to C:\Users\User\PycharmProjects\cache\field_processed.npz

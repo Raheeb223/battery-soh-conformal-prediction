@@ -35,5 +35,6 @@ jobs:
 
       - name: Redraw the results figures
         run: |
+          python figures/make_revision_figures.py
           python figures/make_results_figures.py
           python figures/make_prediction_figures.py

@@ -1,0 +1,12 @@
+pooled quantile: z-units = 0.0108, real SOH units = 0.00147
+
+Dataset   n_test  groupwise        window CP CI        cell-boot CI  pooled(z)  pooled(real)
+MIT        14091      92.4%      [ 92.0,  92.9]      [ 87.4,  96.1]      99.7%         99.7%
+RWTH       16832      88.0%      [ 87.5,  88.4]      [ 85.7,  90.5]      91.8%         91.8%
+XJTU        2252      94.1%      [ 93.1,  95.1]      [ 90.5,  96.3]      91.3%         91.3%
+BIT          869      87.8%      [ 85.4,  89.9]      [ 84.9,  91.0]      25.3%         25.3%
+CALCE       2731      81.1%      [ 79.6,  82.6]      [ 76.7,  92.7]      43.6%         43.6%
+Oxford        58      91.4%      [ 81.0,  97.1]      n/a (<2 cells)      65.5%         65.5%
+NASA         152      86.2%      [ 79.7,  91.2]      [ 82.9, 100.0]      10.5%         10.5%
+
+saved C:\Users\User\PycharmProjects\outputs\predictor_consistent_recalibration.json

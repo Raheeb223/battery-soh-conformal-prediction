@@ -1,109 +1,30 @@
 """
-Beijing Institute of Technology (BIT) dataset loader.
+Beijing Institute of Technology data (DOI 10.17632/kw34hhw7xg.3; LR1865SZ cells, 72 used): the charge of the
+discharge half of every cycle.
 
-Folder structure: kw34hhw7xg-3/
-  Cycled with Arbitrary Uses Profiles/#N/  (55 cells)
-    LR1865SZ_cyclesYYMMDD_XXX_Y.xlsx        <- full cycle life data (use this)
-    LR1865SZ_first20cycleYYMMDD_XXX_Y.xlsx  <- redundant subset, first 20
-                                                cycles only (SKIPPED — this
-                                                overlaps with the main file
-                                                and would double-count early
-                                                cycles if included)
-  Cycled with Fixed Current Profiles/#N/   (additional cells, same file pattern)
+  fixed      17 cells, one charge and one discharge current per cell
+  arbitrary  55 cells, always discharged at 3C (7.2 A); the charging current is drawn at random (1C, 2C, or 3C)
+             and stays for a few cycles. Charging stops at 4.2 V without a constant-voltage step, so a faster
+             charge stores less and the next discharge delivers less. The capacity series steps whenever the
+             charging current changes. This is the recorded behaviour of the cell in use, not ageing, and the
+             paper treats it as such.
 
-Each main "*_cycles*.xlsx" file has ONE sheet ('记录表', Chinese for "record
-sheet") with columns including Cycle_Index and Capacity(Ah) — no separate
-charge/discharge capacity columns, so we take the MAX Capacity(Ah) recorded
-per Cycle_Index as that cycle's capacity (same heuristic used for CALCE,
-where capacity accumulates through a cycle and peaks near end-of-discharge).
+Removed: the first record of each cell (the discharge that follows the preparation, no charge before it) and
+the last (a charge without a discharge). The first20cycle files are an earlier test at 1C / C/2 and are not
+part of this series. One folder has no main file.
 
-Cell model: LR1865SZ, 18650 form factor (see the dataset's Readme.txt and
-associated paper for the chemistry).
+Run extract_cycles.py BIT first.
 """
-
-import os
-import re
-import pandas as pd
-import config
-
-BIT_ROOT = getattr(config, "BIT_DIR", None)
+import extract_cycles
+from selection import Selection
 
 
-def _find_main_cycle_file(cell_dir: str):
-    """Pick the '*_cycles*.xlsx' file, explicitly skipping '*_first20cycle*'
-    files which are a redundant subset."""
-    candidates = [
-        f for f in os.listdir(cell_dir)
-        if f.lower().endswith(".xlsx") and "first20cycle" not in f.lower()
-    ]
-    return os.path.join(cell_dir, candidates[0]) if candidates else None
-
-
-def load_bit_cell(cell_dir: str, cell_id: str, protocol_group: str) -> pd.DataFrame:
-    path = _find_main_cycle_file(cell_dir)
-    if path is None:
-        raise FileNotFoundError(f"No main '*_cycles*.xlsx' file found in {cell_dir}")
-
-    xls = pd.ExcelFile(path)
-    sheet = xls.sheet_names[0]  # single sheet, name is Chinese ('记录表')
-    df = pd.read_excel(path, sheet_name=sheet)
-
-    if "Cycle_Index" not in df.columns or "Capacity(Ah)" not in df.columns:
-        raise KeyError(f"Expected columns not found in {path}; "
-                        f"got columns: {list(df.columns)}")
-
-    per_cycle = (
-        df.groupby("Cycle_Index")["Capacity(Ah)"]
-        .max()
-        .reset_index()
-        .rename(columns={"Cycle_Index": "cycle", "Capacity(Ah)": "capacity"})
-    )
-    per_cycle["cell_id"] = cell_id
-    per_cycle["dataset"] = "BIT"
-    per_cycle["protocol_group"] = protocol_group  # 'arbitrary' or 'fixed'
-    return per_cycle[["cycle", "capacity", "cell_id", "dataset", "protocol_group"]]
-
-
-def load_all() -> pd.DataFrame:
-    if not BIT_ROOT or not os.path.isdir(BIT_ROOT):
-        raise FileNotFoundError(
-            f"BIT_DIR not set or not found: {BIT_ROOT}. Add BIT_DIR to config.py."
-        )
-
-    subfolders = {
-        "arbitrary": "Cycled with Arbitrary Uses Profiles",
-        "fixed": "Cycled with Fixed Current Profiles",
-    }
-
-    frames = []
-    total_cells = 0
-    for group_name, subfolder in subfolders.items():
-        group_dir = os.path.join(BIT_ROOT, subfolder)
-        if not os.path.isdir(group_dir):
-            print(f"  [BIT] subfolder not found, skipping: {group_dir}")
-            continue
-        cell_folders = sorted(f for f in os.listdir(group_dir)
-                              if os.path.isdir(os.path.join(group_dir, f)))
-        print(f"  [BIT] {group_name}: found {len(cell_folders)} cell folders, starting parse...")
-        for i, cell_folder in enumerate(cell_folders, 1):
-            cell_dir = os.path.join(group_dir, cell_folder)
-            cell_id = f"BIT_{cell_folder.strip('#')}_{group_name}"
-            print(f"  [BIT] ({i}/{len(cell_folders)}) parsing {cell_folder} ...", flush=True)
-            try:
-                df = load_bit_cell(cell_dir, cell_id, group_name)
-                if len(df) > 5:
-                    frames.append(df)
-                    total_cells += 1
-            except Exception as e:
-                print(f"  [BIT] skipped {cell_folder}: {e}")
-    print(f"  [BIT] done — {total_cells} cells parsed successfully")
-
-    if not frames:
-        raise RuntimeError("BIT: no cells parsed — check BIT_DIR and file structure")
-    return pd.concat(frames, ignore_index=True)
+def load_all():
+    s = Selection("BIT", extract_cycles.load("BIT"))
+    s.drop(s.df["capacity"].isna(), "charge without a discharge (last record)")
+    s.drop(s.df["charge_capacity"].isna(), "discharge without a charge before it (first record)")
+    return s.finish(["cycle_raw"])
 
 
 if __name__ == "__main__":
-    df = load_all()
-    print(df.groupby("cell_id").size())
-    print(df.head())
+    print(load_all().groupby("cell_id").size().describe())

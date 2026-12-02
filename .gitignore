@@ -54,3 +54,7 @@ paper/
 
 # EVBattery field data (download from figshare, not redistributed)
 EVBattery/
+external_data/
+
+# Journal submission package (private, not pushed)
+submission/

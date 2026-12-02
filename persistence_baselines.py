@@ -9,10 +9,9 @@ zero-training baselines are:
   linear extrapolation: yhat = 2*x[-1] - x[-2]
 None of these was included in the baseline comparison of the manuscript.
 
-UNITS. The pipeline z-scores SOH per dataset, and the pooled MAE
-and RMSE are in those z-units, not in physical SOH units. This script reports
-both: `z` (per-dataset z-units, pooled over windows) and `real` (physical SOH
-units, used for the per-dataset persistence comparison).
+UNITS. The pipeline standardises SOH with one mean and standard deviation for all datasets
+(training cells only). This script reports both: `z` (standardised units, pooled over windows) and
+`real` (physical SOH units, used for the per-dataset persistence comparison).
 
 Model predictions are the MC-Dropout means stored in
 outputs/conformal_groupwise_predictions.npz (the same predictions used for

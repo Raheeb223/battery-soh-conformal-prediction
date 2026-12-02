@@ -1,0 +1,4 @@
+  [Oxford 44 source] epochs 68 best val 0.00830
+  [Oxford 44 ft_few] epochs 13 best val 0.00027
+  [Oxford 44 ft_all] epochs 9 best val 0.00039
+[transfer] Oxford seed 44 done in 49.9 min

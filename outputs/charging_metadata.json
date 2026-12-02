@@ -1,0 +1,731 @@
+{
+ "MIT": {
+  "FastCharge_000000_CH19": {
+   "protocol": "2017-06-30_tests\\\\20170630-4_4C_55per_6C.sdu",
+   "mean_c_rate": 4.800000000000001
+  },
+  "FastCharge_000001_CH16": {
+   "protocol": "2018-04-12_batch8\\\\20180412-3_7C_31per_5_9C_newstructure.sdu",
+   "mean_c_rate": 4.795167490389896
+  },
+  "FastCharge_000001_CH30": {
+   "protocol": "2018-04-12_batch8\\\\20180412-3_7C_31per_5_9C_newstructure.sdu",
+   "mean_c_rate": 4.795167490389896
+  },
+  "FastCharge_000001_CH38": {
+   "protocol": "2018-04-12_batch8\\\\20180412-3_7C_31per_5_9C_newstructure.sdu",
+   "mean_c_rate": 4.795167490389896
+  },
+  "FastCharge_000002_CH10": {
+   "protocol": "2018-04-12_batch8\\\\20180412-5C_67per_4C_newstructure.sdu",
+   "mean_c_rate": 4.804804804804805
+  },
+  "FastCharge_000002_CH18": {
+   "protocol": "2018-04-12_batch8\\\\20180412-5C_67per_4C_newstructure.sdu",
+   "mean_c_rate": 4.804804804804805
+  },
+  "FastCharge_000002_CH26": {
+   "protocol": "2018-04-12_batch8\\\\20180412-5C_67per_4C_newstructure.sdu",
+   "mean_c_rate": 4.804804804804805
+  },
+  "FastCharge_000002_CH2": {
+   "protocol": "2018-04-12_batch8\\\\20180412-5C_67per_4C_newstructure.sdu",
+   "mean_c_rate": 4.804804804804805
+  },
+  "FastCharge_000002_CH34": {
+   "protocol": "2018-04-12_batch8\\\\20180412-5C_67per_4C_newstructure.sdu",
+   "mean_c_rate": 4.804804804804805
+  },
+  "FastCharge_000002_CH42": {
+   "protocol": "2018-04-12_batch8\\\\20180412-5C_67per_4C_newstructure.sdu",
+   "mean_c_rate": 4.804804804804805
+  },
+  "FastCharge_000002_CH47": {
+   "protocol": "2018-04-12_batch8\\\\20180412-5C_67per_4C_newstructure.sdu",
+   "mean_c_rate": 4.804804804804805
+  },
+  "FastCharge_000002_CH7": {
+   "protocol": "2018-04-12_batch8\\\\20180412-5C_67per_4C_newstructure.sdu",
+   "mean_c_rate": 4.804804804804805
+  },
+  "FastCharge_000003_CH39": {
+   "protocol": "2017-05-12_TESTS\\\\20170512-7C-30PER_3_6C.SDU",
+   "mean_c_rate": 4.401746724890829
+  },
+  "FastCharge_000003_CH40": {
+   "protocol": "2017-05-12_TESTS\\\\20170512-7C-30PER_3_6C.SDU",
+   "mean_c_rate": 4.401746724890829
+  },
+  "FastCharge_000004_CH1": {
+   "protocol": "2017-05-12_TESTS\\\\20170512-3_6C-80PER_3_6C.SDU",
+   "mean_c_rate": 3.6
+  },
+  "FastCharge_000004_CH2": {
+   "protocol": "2017-05-12_TESTS\\\\20170512-3_6C-80PER_3_6C.SDU",
+   "mean_c_rate": 3.6
+  },
+  "FastCharge_000004_CH3": {
+   "protocol": "2017-05-12_TESTS\\\\20170512-3_6C-80PER_3_6C.SDU",
+   "mean_c_rate": 3.6
+  },
+  "FastCharge_000005_CH18": {
+   "protocol": "2017-06-30_tests\\\\20170630-4_4C_47per_5_5C.sdu",
+   "mean_c_rate": 4.7956403269754775
+  },
+  "FastCharge_000006_CH11": {
+   "protocol": "2018-04-12_batch8\\\\20180412-5_3C_54per_4C_newstructure.sdu",
+   "mean_c_rate": 4.7936687394007915
+  },
+  "FastCharge_000006_CH19": {
+   "protocol": "2018-04-12_batch8\\\\20180412-5_3C_54per_4C_newstructure.sdu",
+   "mean_c_rate": 4.7936687394007915
+  },
+  "FastCharge_000006_CH27": {
+   "protocol": "2018-04-12_batch8\\\\20180412-5_3C_54per_4C_newstructure.sdu",
+   "mean_c_rate": 4.7936687394007915
+  },
+  "FastCharge_000006_CH35": {
+   "protocol": "2018-04-12_batch8\\\\20180412-5_3C_54per_4C_newstructure.sdu",
+   "mean_c_rate": 4.7936687394007915
+  },
+  "FastCharge_000006_CH3": {
+   "protocol": "2018-04-12_batch8\\\\20180412-5_3C_54per_4C_newstructure.sdu",
+   "mean_c_rate": 4.7936687394007915
+  },
+  "FastCharge_000006_CH43": {
+   "protocol": "2018-04-12_batch8\\\\20180412-5_3C_54per_4C_newstructure.sdu",
+   "mean_c_rate": 4.7936687394007915
+  },
+  "FastCharge_000006_CH48": {
+   "protocol": "2018-04-12_batch8\\\\20180412-5_3C_54per_4C_newstructure.sdu",
+   "mean_c_rate": 4.7936687394007915
+  },
+  "FastCharge_000006_CH8": {
+   "protocol": "2018-04-12_batch8\\\\20180412-5_3C_54per_4C_newstructure.sdu",
+   "mean_c_rate": 4.7936687394007915
+  },
+  "FastCharge_000007_CH24": {
+   "protocol": "2018-04-12_batch8\\\\20180412-5_9C_15per_4_6C_newstructure.sdu",
+   "mean_c_rate": 4.798232044198895
+  },
+  "FastCharge_000007_CH39": {
+   "protocol": "2018-04-12_batch8\\\\20180412-5_9C_15per_4_6C_newstructure.sdu",
+   "mean_c_rate": 4.798232044198895
+  },
+  "FastCharge_000008_CH47": {
+   "protocol": "2017-05-12_TESTS\\\\20170512-8C-35PER_3_6C.SDU",
+   "mean_c_rate": 4.7407407407407405
+  },
+  "FastCharge_000008_CH48": {
+   "protocol": "2017-05-12_TESTS\\\\20170512-8C-35PER_3_6C.SDU",
+   "mean_c_rate": 4.7407407407407405
+  },
+  "FastCharge_000009_CH4": {
+   "protocol": "2017-06-30_tests\\\\20170630-4_8C_80per_4_8C.sdu",
+   "mean_c_rate": 4.8
+  },
+  "FastCharge_000009_CH7": {
+   "protocol": "2017-06-30_tests\\\\20170630-4_8C_80per_4_8C.sdu",
+   "mean_c_rate": 4.8
+  },
+  "FastCharge_000009_CH8": {
+   "protocol": "2017-06-30_tests\\\\20170630-4_8C_80per_4_8C.sdu",
+   "mean_c_rate": 4.8
+  },
+  "FastCharge_000010_CH44": {
+   "protocol": "2017-06-30_tests\\\\20170630-6C_31per_4_25C.sdu",
+   "mean_c_rate": 4.791544333529066
+  },
+  "FastCharge_000011_CH26": {
+   "protocol": "2017-06-30_tests\\\\20170630-4_9C_69per_4_25C.sdu",
+   "mean_c_rate": 4.7990782082673205
+  },
+  "FastCharge_000012_CH13": {
+   "protocol": "2018-04-12_batch8\\\\20180412-5_6C_36per_4_3C_newstructure.sdu",
+   "mean_c_rate": 4.8015952143569285
+  },
+  "FastCharge_000012_CH15": {
+   "protocol": "2018-04-12_batch8\\\\20180412-5_6C_36per_4_3C_newstructure.sdu",
+   "mean_c_rate": 4.8015952143569285
+  },
+  "FastCharge_000012_CH21": {
+   "protocol": "2018-04-12_batch8\\\\20180412-5_6C_36per_4_3C_newstructure.sdu",
+   "mean_c_rate": 4.8015952143569285
+  },
+  "FastCharge_000012_CH23": {
+   "protocol": "2018-04-12_batch8\\\\20180412-5_6C_36per_4_3C_newstructure.sdu",
+   "mean_c_rate": 4.8015952143569285
+  },
+  "FastCharge_000012_CH29": {
+   "protocol": "2018-04-12_batch8\\\\20180412-5_6C_36per_4_3C_newstructure.sdu",
+   "mean_c_rate": 4.8015952143569285
+  },
+  "FastCharge_000012_CH37": {
+   "protocol": "2018-04-12_batch8\\\\20180412-5_6C_36per_4_3C_newstructure.sdu",
+   "mean_c_rate": 4.8015952143569285
+  },
+  "FastCharge_000012_CH45": {
+   "protocol": "2018-04-12_batch8\\\\20180412-5_6C_36per_4_3C_newstructure.sdu",
+   "mean_c_rate": 4.8015952143569285
+  },
+  "FastCharge_000012_CH5": {
+   "protocol": "2018-04-12_batch8\\\\20180412-5_6C_36per_4_3C_newstructure.sdu",
+   "mean_c_rate": 4.8015952143569285
+  },
+  "FastCharge_000013_CH13": {
+   "protocol": "2017-05-12_TESTS\\\\20170512-5_4C-50PER_3C.SDU",
+   "mean_c_rate": 4.153846153846154
+  },
+  "FastCharge_000013_CH14": {
+   "protocol": "2017-05-12_TESTS\\\\20170512-5_4C-50PER_3C.SDU",
+   "mean_c_rate": 4.153846153846154
+  },
+  "FastCharge_000014_CH23": {
+   "protocol": "2017-05-12_TESTS\\\\20170512-5_4C-60PER_3_6C.SDU",
+   "mean_c_rate": 4.8
+  },
+  "FastCharge_000014_CH24": {
+   "protocol": "2017-05-12_TESTS\\\\20170512-5_4C-60PER_3_6C.SDU",
+   "mean_c_rate": 4.8
+  },
+  "FastCharge_000015_CH12": {
+   "protocol": "2018-04-12_batch8\\\\20180412-5_6C_19per_4_6C_newstructure.sdu",
+   "mean_c_rate": 4.803729603729602
+  },
+  "FastCharge_000015_CH14": {
+   "protocol": "2018-04-12_batch8\\\\20180412-5_6C_19per_4_6C_newstructure.sdu",
+   "mean_c_rate": 4.803729603729602
+  },
+  "FastCharge_000015_CH20": {
+   "protocol": "2018-04-12_batch8\\\\20180412-5_6C_19per_4_6C_newstructure.sdu",
+   "mean_c_rate": 4.803729603729602
+  },
+  "FastCharge_000015_CH22": {
+   "protocol": "2018-04-12_batch8\\\\20180412-5_6C_19per_4_6C_newstructure.sdu",
+   "mean_c_rate": 4.803729603729602
+  },
+  "FastCharge_000015_CH28": {
+   "protocol": "2018-04-12_batch8\\\\20180412-5_6C_19per_4_6C_newstructure.sdu",
+   "mean_c_rate": 4.803729603729602
+  },
+  "FastCharge_000015_CH36": {
+   "protocol": "2018-04-12_batch8\\\\20180412-5_6C_19per_4_6C_newstructure.sdu",
+   "mean_c_rate": 4.803729603729602
+  },
+  "FastCharge_000015_CH44": {
+   "protocol": "2018-04-12_batch8\\\\20180412-5_6C_19per_4_6C_newstructure.sdu",
+   "mean_c_rate": 4.803729603729602
+  },
+  "FastCharge_000015_CH4": {
+   "protocol": "2018-04-12_batch8\\\\20180412-5_6C_19per_4_6C_newstructure.sdu",
+   "mean_c_rate": 4.803729603729602
+  },
+  "FastCharge_000016_CH17": {
+   "protocol": "2017-06-30_tests\\\\20170630-4_4C_24per_5C.sdu",
+   "mean_c_rate": 4.8034934497816595
+  },
+  "FastCharge_000017_CH17": {
+   "protocol": "2018-04-12_batch8\\\\20180412-4_8C_80per_4_8C_newstructure.sdu",
+   "mean_c_rate": 4.8
+  },
+  "FastCharge_000017_CH1": {
+   "protocol": "2018-04-12_batch8\\\\20180412-4_8C_80per_4_8C_newstructure.sdu",
+   "mean_c_rate": 4.8
+  },
+  "FastCharge_000017_CH25": {
+   "protocol": "2018-04-12_batch8\\\\20180412-4_8C_80per_4_8C_newstructure.sdu",
+   "mean_c_rate": 4.8
+  },
+  "FastCharge_000017_CH33": {
+   "protocol": "2018-04-12_batch8\\\\20180412-4_8C_80per_4_8C_newstructure.sdu",
+   "mean_c_rate": 4.8
+  },
+  "FastCharge_000017_CH41": {
+   "protocol": "2018-04-12_batch8\\\\20180412-4_8C_80per_4_8C_newstructure.sdu",
+   "mean_c_rate": 4.8
+  },
+  "FastCharge_000017_CH46": {
+   "protocol": "2018-04-12_batch8\\\\20180412-4_8C_80per_4_8C_newstructure.sdu",
+   "mean_c_rate": 4.8
+  },
+  "FastCharge_000017_CH6": {
+   "protocol": "2018-04-12_batch8\\\\20180412-4_8C_80per_4_8C_newstructure.sdu",
+   "mean_c_rate": 4.8
+  },
+  "FastCharge_000017_CH9": {
+   "protocol": "2018-04-12_batch8\\\\20180412-4_8C_80per_4_8C_newstructure.sdu",
+   "mean_c_rate": 4.8
+  },
+  "FastCharge_000018_CH18": {
+   "protocol": "2017-05-12_TESTS\\\\20170512-5_4C-70PER_3C.SDU",
+   "mean_c_rate": 4.909090909090909
+  },
+  "FastCharge_000019_CH29": {
+   "protocol": "2017-05-12_TESTS\\\\20170512-6C-60PER_3C.SDU",
+   "mean_c_rate": 4.8
+  },
+  "FastCharge_000019_CH30": {
+   "protocol": "2017-05-12_TESTS\\\\20170512-6C-60PER_3C.SDU",
+   "mean_c_rate": 4.8
+  },
+  "FastCharge_000020_CH23": {
+   "protocol": "2017-06-30_tests\\\\20170630-4_65C_69per_6C.sdu",
+   "mean_c_rate": 4.798452112221864
+  },
+  "FastCharge_000021_CH28": {
+   "protocol": "2017-06-30_tests\\\\20170630-4C_31per_5.5C.sdu",
+   "mean_c_rate": 4.8021828103683495
+  },
+  "FastCharge_000022_CH24": {
+   "protocol": "2017-06-30_tests\\\\20170630-4_9C_27per_4_75C.sdu",
+   "mean_c_rate": 4.799587575718521
+  },
+  "FastCharge_000023_CH37": {
+   "protocol": "2017-05-12_TESTS\\\\20170512-7C-40PER_3C.SDU",
+   "mean_c_rate": 4.2
+  },
+  "FastCharge_000023_CH38": {
+   "protocol": "2017-05-12_TESTS\\\\20170512-7C-40PER_3C.SDU",
+   "mean_c_rate": 4.2
+  },
+  "FastCharge_000024_CH45": {
+   "protocol": "2017-06-30_tests\\\\20170630-6C_40per_4C.sdu",
+   "mean_c_rate": 4.8
+  },
+  "FastCharge_000025_CH7": {
+   "protocol": "2017-05-12_TESTS\\\\20170512-4_4C-80PER_4_4C.SDU",
+   "mean_c_rate": 4.4
+  },
+  "FastCharge_000026_CH5": {
+   "protocol": "2017-05-12_TESTS\\\\20170512-4C-80PER_4C.SDU",
+   "mean_c_rate": 4.0
+  },
+  "FastCharge_000026_CH6": {
+   "protocol": "2017-05-12_TESTS\\\\20170512-4C-80PER_4C.SDU",
+   "mean_c_rate": 4.0
+  },
+  "FastCharge_000027_CH31": {
+   "protocol": "2017-06-30_tests\\\\20170630-5_2C_10per_4_75C.sdu",
+   "mean_c_rate": 4.801944106925881
+  },
+  "FastCharge_000028_CH19": {
+   "protocol": "2017-05-12_TESTS\\\\20170512-5_4C-40PER_3_6C.SDU",
+   "mean_c_rate": 4.32
+  },
+  "FastCharge_000028_CH20": {
+   "protocol": "2017-05-12_TESTS\\\\20170512-5_4C-40PER_3_6C.SDU",
+   "mean_c_rate": 4.32
+  },
+  "FastCharge_000029_CH10": {
+   "protocol": "2017-05-12_TESTS\\\\20170512-4_8C-80PER_4_8C.SDU",
+   "mean_c_rate": 4.8
+  },
+  "FastCharge_000029_CH9": {
+   "protocol": "2017-05-12_TESTS\\\\20170512-4_8C-80PER_4_8C.SDU",
+   "mean_c_rate": 4.8
+  },
+  "FastCharge_000030_CH30": {
+   "protocol": "2017-06-30_tests\\\\20170630-4C_4per_4_85C.sdu",
+   "mean_c_rate": 4.799010513296227
+  },
+  "FastCharge_000031_CH9": {
+   "protocol": "2017-06-30_tests\\\\20170629-1C_4per_6C.sdu",
+   "mean_c_rate": 4.8
+  },
+  "FastCharge_000032_CH22": {
+   "protocol": "2017-06-30_tests\\\\20170630-4_65C_44per_5C.sdu",
+   "mean_c_rate": 4.80123902942695
+  },
+  "FastCharge_000033_CH14": {
+   "protocol": "2017-06-30_tests\\\\20170630-3_6C_2per_4_85C.sdu",
+   "mean_c_rate": 4.808261617900172
+  },
+  "FastCharge_000034_CH27": {
+   "protocol": "2017-06-30_tests\\\\20170630-4C_13per_5C.sdu",
+   "mean_c_rate": 4.804804804804805
+  },
+  "FastCharge_000035_CH12": {
+   "protocol": "2017-06-30_tests\\\\20170629-2C_7per_5_5C.sdu",
+   "mean_c_rate": 4.769647696476965
+  },
+  "FastCharge_000036_CH48": {
+   "protocol": "2017-06-30_tests\\\\20170630-6C_60per_3C.sdu",
+   "mean_c_rate": 4.8
+  },
+  "FastCharge_000037_CH21": {
+   "protocol": "2017-05-12_TESTS\\\\20170512-5_4C-50PER_3_6C.SDU",
+   "mean_c_rate": 4.5473684210526315
+  },
+  "FastCharge_000037_CH22": {
+   "protocol": "2017-05-12_TESTS\\\\20170512-5_4C-50PER_3_6C.SDU",
+   "mean_c_rate": 4.5473684210526315
+  },
+  "FastCharge_000038_CH13": {
+   "protocol": "2017-06-30_tests\\\\20170630-3_6C_22per_5_5C.sdu",
+   "mean_c_rate": 4.802910855063675
+  },
+  "FastCharge_000039_CH27": {
+   "protocol": "2017-05-12_TESTS\\\\20170512-6C-50PER_3C.SDU",
+   "mean_c_rate": 4.363636363636363
+  },
+  "FastCharge_000039_CH28": {
+   "protocol": "2017-05-12_TESTS\\\\20170512-6C-50PER_3C.SDU",
+   "mean_c_rate": 4.363636363636363
+  },
+  "FastCharge_000040_CH32": {
+   "protocol": "2017-06-30_tests\\\\20170630-5_2C_37per_4_5C.sdu",
+   "mean_c_rate": 4.798769546270187
+  },
+  "FastCharge_000041_CH10": {
+   "protocol": "2017-06-30_tests\\\\20170629-2C_10per_6C.sdu",
+   "mean_c_rate": 4.8
+  },
+  "FastCharge_000042_CH36": {
+   "protocol": "2017-06-30_tests\\\\20170630-5_2C_71per_3C.sdu",
+   "mean_c_rate": 4.803695150115473
+  },
+  "FastCharge_000043_CH16": {
+   "protocol": "2017-06-30_tests\\\\20170630-3_6C_9per_5C.sdu",
+   "mean_c_rate": 4.790419161676646
+  },
+  "FastCharge_000044_CH11": {
+   "protocol": "2017-05-12_TESTS\\\\20170512-5_4C-80PER_5_4C.SDU",
+   "mean_c_rate": 5.4
+  },
+  "FastCharge_000044_CH12": {
+   "protocol": "2017-05-12_TESTS\\\\20170512-5_4C-80PER_5_4C.SDU",
+   "mean_c_rate": 5.4
+  },
+  "FastCharge_000045_CH1": {
+   "protocol": "2017-05-12_TESTS\\\\20170512-3_6C-80PER_3_6C.SDU",
+   "mean_c_rate": 3.6
+  },
+  "FastCharge_000045_CH2": {
+   "protocol": "2017-05-12_TESTS\\\\20170512-3_6C-80PER_3_6C.SDU",
+   "mean_c_rate": 3.6
+  },
+  "FastCharge_000045_CH3": {
+   "protocol": "2017-05-12_TESTS\\\\20170512-3_6C-80PER_3_6C.SDU",
+   "mean_c_rate": 3.6
+  },
+  "FastCharge_000046_CH31": {
+   "protocol": "2017-05-12_TESTS\\\\20170512-6C-30PER_3_6C.SDU",
+   "mean_c_rate": 4.235294117647059
+  },
+  "FastCharge_000046_CH32": {
+   "protocol": "2017-05-12_TESTS\\\\20170512-6C-30PER_3_6C.SDU",
+   "mean_c_rate": 4.235294117647059
+  },
+  "FastCharge_000047_CH21": {
+   "protocol": "2017-06-30_tests\\\\20170630-4_65C_19per_4_85C.sdu",
+   "mean_c_rate": 4.800957956359765
+  },
+  "FastCharge_000048_CH43": {
+   "protocol": "2017-05-12_TESTS\\\\20170512-8C-15PER_3_6C.SDU",
+   "mean_c_rate": 4.013937282229966
+  },
+  "FastCharge_000048_CH44": {
+   "protocol": "2017-05-12_TESTS\\\\20170512-8C-15PER_3_6C.SDU",
+   "mean_c_rate": 4.013937282229966
+  },
+  "FastCharge_000049_CH37": {
+   "protocol": "2017-06-30_tests\\\\20170630-5_6C_25per_4_5C.sdu",
+   "mean_c_rate": 4.794292508917954
+  },
+  "FastCharge_000050_CH32": {
+   "protocol": "2018-04-12_batch8\\\\20180412-5_9C_60per_3_1C_newstructure.sdu",
+   "mean_c_rate": 4.813157894736842
+  },
+  "FastCharge_000050_CH40": {
+   "protocol": "2018-04-12_batch8\\\\20180412-5_9C_60per_3_1C_newstructure.sdu",
+   "mean_c_rate": 4.813157894736842
+  },
+  "FastCharge_000051_CH15": {
+   "protocol": "2017-05-12_TESTS\\\\20170512-5_4C-60PER_3C.SDU",
+   "mean_c_rate": 4.499999999999999
+  },
+  "FastCharge_000051_CH16": {
+   "protocol": "2017-05-12_TESTS\\\\20170512-5_4C-60PER_3C.SDU",
+   "mean_c_rate": 4.499999999999999
+  },
+  "FastCharge_000052_CH41": {
+   "protocol": "2017-06-30_tests\\\\20170630-5_6C_5per_4_75C.sdu",
+   "mean_c_rate": 4.79549295774648
+  },
+  "FastCharge_000053_CH42": {
+   "protocol": "2017-06-30_tests\\\\20170630-5_6C_65per_3C.sdu",
+   "mean_c_rate": 4.817204301075268
+  },
+  "FastCharge_000054_CH15": {
+   "protocol": "2017-06-30_tests\\\\20170630-3_6C_30per_6C.sdu",
+   "mean_c_rate": 4.800000000000001
+  },
+  "FastCharge_000055_CH20": {
+   "protocol": "2017-06-30_tests\\\\20170630-4_4C_8per_4_85C.sdu",
+   "mean_c_rate": 4.80089988751406
+  },
+  "FastCharge_000056_CH11": {
+   "protocol": "2017-06-30_tests\\\\20170629-2C_2per_5C.sdu",
+   "mean_c_rate": 4.819277108433735
+  },
+  "FastCharge_000057_CH35": {
+   "protocol": "2017-05-12_TESTS\\\\20170512-6C-50PER_3_6C.SDU",
+   "mean_c_rate": 4.8
+  },
+  "FastCharge_000057_CH36": {
+   "protocol": "2017-05-12_TESTS\\\\20170512-6C-50PER_3_6C.SDU",
+   "mean_c_rate": 4.8
+  },
+  "FastCharge_000058_CH45": {
+   "protocol": "2017-05-12_TESTS\\\\20170512-8C-25PER_3_6C.SDU",
+   "mean_c_rate": 4.347169811320755
+  },
+  "FastCharge_000058_CH46": {
+   "protocol": "2017-05-12_TESTS\\\\20170512-8C-25PER_3_6C.SDU",
+   "mean_c_rate": 4.347169811320755
+  },
+  "FastCharge_000059_CH33": {
+   "protocol": "2017-06-30_tests\\\\20170630-5_2C_50per_4_25C.sdu",
+   "mean_c_rate": 4.797829036635006
+  },
+  "FastCharge_000060_CH29": {
+   "protocol": "2017-06-30_tests\\\\20170630-4C_40per_6C.sdu",
+   "mean_c_rate": 4.8
+  },
+  "FastCharge_000061_CH43": {
+   "protocol": "2017-06-30_tests\\\\20170630-6C_20per_4_5C.sdu",
+   "mean_c_rate": 4.8
+  },
+  "FastCharge_000062_CH47": {
+   "protocol": "2017-06-30_tests\\\\20170630-6C_52per_3_5C.sdu",
+   "mean_c_rate": 4.8
+  },
+  "FastCharge_000063_CH5": {
+   "protocol": "2017-05-12_TESTS\\\\20170512-4C-80PER_4C.SDU",
+   "mean_c_rate": 4.0
+  },
+  "FastCharge_000063_CH6": {
+   "protocol": "2017-05-12_TESTS\\\\20170512-4C-80PER_4C.SDU",
+   "mean_c_rate": 4.0
+  },
+  "FastCharge_000064_CH39": {
+   "protocol": "2017-06-30_tests\\\\20170630-5_6C_47per_4C.sdu",
+   "mean_c_rate": 4.806866952789699
+  },
+  "FastCharge_000065_CH33": {
+   "protocol": "2017-05-12_TESTS\\\\20170512-6C-40PER_3_6C.SDU",
+   "mean_c_rate": 4.5
+  },
+  "FastCharge_000065_CH34": {
+   "protocol": "2017-05-12_TESTS\\\\20170512-6C-40PER_3_6C.SDU",
+   "mean_c_rate": 4.5
+  },
+  "FastCharge_000066_CH25": {
+   "protocol": "2017-05-12_TESTS\\\\20170512-6C-40PER_3C.SDU",
+   "mean_c_rate": 4.0
+  },
+  "FastCharge_000066_CH26": {
+   "protocol": "2017-05-12_TESTS\\\\20170512-6C-40PER_3C.SDU",
+   "mean_c_rate": 4.0
+  },
+  "FastCharge_000067_CH41": {
+   "protocol": "2017-05-12_TESTS\\\\20170512-7C-40PER_3_6C.SDU",
+   "mean_c_rate": 4.754716981132075
+  },
+  "FastCharge_000067_CH42": {
+   "protocol": "2017-05-12_TESTS\\\\20170512-7C-40PER_3_6C.SDU",
+   "mean_c_rate": 4.754716981132075
+  },
+  "FastCharge_000068_CH38": {
+   "protocol": "2017-06-30_tests\\\\20170630-5_6C_38per_4_25C.sdu",
+   "mean_c_rate": 4.799596672548525
+  },
+  "FastCharge_000069_CH25": {
+   "protocol": "2017-06-30_tests\\\\20170630-4_9C_61per_4_5C.sdu",
+   "mean_c_rate": 4.7986942328618065
+  },
+  "FastCharge_000070_CH46": {
+   "protocol": "2017-06-30_tests\\\\20170630-6C_4per_4_75C.sdu",
+   "mean_c_rate": 4.800000000000001
+  },
+  "FastCharge_000071_CH40": {
+   "protocol": "2017-06-30_tests\\\\20170630-5_6C_58per_3_5C.sdu",
+   "mean_c_rate": 4.8068669527897
+  },
+  "FastCharge_000072_CH34": {
+   "protocol": "2017-06-30_tests\\\\20170630-5_2C_58per_4C.sdu",
+   "mean_c_rate": 4.803695150115473
+  },
+  "FastCharge_000073_CH35": {
+   "protocol": "2017-06-30_tests\\\\20170630-5_2C_66per_3_5C.sdu",
+   "mean_c_rate": 4.7926267281106
+  }
+ },
+ "XJTU": {
+  "Batch-1\\2C_battery-1.mat": {
+   "charge_c_rate": 2.0
+  },
+  "Batch-1\\2C_battery-2.mat": {
+   "charge_c_rate": 2.00005
+  },
+  "Batch-1\\2C_battery-3.mat": {
+   "charge_c_rate": 2.0001
+  },
+  "Batch-1\\2C_battery-4.mat": {
+   "charge_c_rate": 2.0001
+  },
+  "Batch-1\\2C_battery-5.mat": {
+   "charge_c_rate": 2.00005
+  },
+  "Batch-1\\2C_battery-6.mat": {
+   "charge_c_rate": 2.00005
+  },
+  "Batch-1\\2C_battery-7.mat": {
+   "charge_c_rate": 2.00005
+  },
+  "Batch-1\\2C_battery-8.mat": {
+   "charge_c_rate": 2.00005
+  },
+  "Batch-2\\3C_battery-1.mat": {
+   "charge_c_rate": 3.00005
+  },
+  "Batch-2\\3C_battery-10.mat": {
+   "charge_c_rate": 3.00005
+  },
+  "Batch-2\\3C_battery-11.mat": {
+   "charge_c_rate": 3.00005
+  },
+  "Batch-2\\3C_battery-12.mat": {
+   "charge_c_rate": 3.0001
+  },
+  "Batch-2\\3C_battery-13.mat": {
+   "charge_c_rate": 3.00005
+  },
+  "Batch-2\\3C_battery-14.mat": {
+   "charge_c_rate": 3.00005
+  },
+  "Batch-2\\3C_battery-15.mat": {
+   "charge_c_rate": 3.00005
+  },
+  "Batch-2\\3C_battery-2.mat": {
+   "charge_c_rate": 3.0
+  },
+  "Batch-2\\3C_battery-3.mat": {
+   "charge_c_rate": 3.00005
+  },
+  "Batch-2\\3C_battery-4.mat": {
+   "charge_c_rate": 3.00005
+  },
+  "Batch-2\\3C_battery-5.mat": {
+   "charge_c_rate": 3.00005
+  },
+  "Batch-2\\3C_battery-6.mat": {
+   "charge_c_rate": 3.00005
+  },
+  "Batch-2\\3C_battery-7.mat": {
+   "charge_c_rate": 3.00005
+  },
+  "Batch-2\\3C_battery-8.mat": {
+   "charge_c_rate": 3.00005
+  },
+  "Batch-2\\3C_battery-9.mat": {
+   "charge_c_rate": 3.00005
+  },
+  "Batch-3\\R2.5_battery-1.mat": {
+   "charge_c_rate": 2.0
+  },
+  "Batch-3\\R2.5_battery-2.mat": {
+   "charge_c_rate": 2.0001
+  },
+  "Batch-3\\R2.5_battery-3.mat": {
+   "charge_c_rate": 2.0001
+  },
+  "Batch-3\\R2.5_battery-4.mat": {
+   "charge_c_rate": 2.00005
+  },
+  "Batch-3\\R2.5_battery-5.mat": {
+   "charge_c_rate": 2.00005
+  },
+  "Batch-3\\R2.5_battery-6.mat": {
+   "charge_c_rate": 2.00005
+  },
+  "Batch-3\\R2.5_battery-7.mat": {
+   "charge_c_rate": 2.00005
+  },
+  "Batch-3\\R2.5_battery-8.mat": {
+   "charge_c_rate": 2.0001
+  },
+  "Batch-4\\R3_battery-1.mat": {
+   "charge_c_rate": 2.00005
+  },
+  "Batch-4\\R3_battery-2.mat": {
+   "charge_c_rate": 2.00005
+  },
+  "Batch-4\\R3_battery-3.mat": {
+   "charge_c_rate": 2.00015
+  },
+  "Batch-4\\R3_battery-4.mat": {
+   "charge_c_rate": 2.0001
+  },
+  "Batch-4\\R3_battery-5.mat": {
+   "charge_c_rate": 2.0001
+  },
+  "Batch-4\\R3_battery-6.mat": {
+   "charge_c_rate": 1.99995
+  },
+  "Batch-4\\R3_battery-7.mat": {
+   "charge_c_rate": 2.00005
+  },
+  "Batch-4\\R3_battery-8.mat": {
+   "charge_c_rate": 2.0001
+  },
+  "Batch-5\\RW_battery-1.mat": {
+   "charge_c_rate": 3.0
+  },
+  "Batch-5\\RW_battery-2.mat": {
+   "charge_c_rate": 3.00005
+  },
+  "Batch-5\\RW_battery-3.mat": {
+   "charge_c_rate": 3.00005
+  },
+  "Batch-5\\RW_battery-4.mat": {
+   "charge_c_rate": 3.00005
+  },
+  "Batch-5\\RW_battery-5.mat": {
+   "charge_c_rate": 3.00005
+  },
+  "Batch-5\\RW_battery-6.mat": {
+   "charge_c_rate": 3.00005
+  },
+  "Batch-5\\RW_battery-7.mat": {
+   "charge_c_rate": 3.00005
+  },
+  "Batch-5\\RW_battery-8.mat": {
+   "charge_c_rate": 3.0001
+  },
+  "Batch-6\\Sim_satellite_battery-1.mat": {
+   "charge_c_rate": 2.00005
+  },
+  "Batch-6\\Sim_satellite_battery-2.mat": {
+   "charge_c_rate": 2.0001
+  },
+  "Batch-6\\Sim_satellite_battery-3.mat": {
+   "charge_c_rate": 2.00005
+  },
+  "Batch-6\\Sim_satellite_battery-4.mat": {
+   "charge_c_rate": 1.99995
+  },
+  "Batch-6\\Sim_satellite_battery-5.mat": {
+   "charge_c_rate": 2.0001
+  },
+  "Batch-6\\Sim_satellite_battery-6.mat": {
+   "charge_c_rate": 2.0001
+  },
+  "Batch-6\\Sim_satellite_battery-7.mat": {
+   "charge_c_rate": 2.00005
+  },
+  "Batch-6\\Sim_satellite_battery-8.mat": {
+   "charge_c_rate": 2.00005
+  }
+ }
+}

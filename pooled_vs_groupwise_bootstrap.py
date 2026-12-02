@@ -1,8 +1,7 @@
 """
 How sure are we that groupwise calibration beats pooled calibration on each dataset?
 
-dataset_level_wilcoxon.py tests the direction of the effect over 6 datasets, which can at best give
-p = 0.0156. This script measures its size on each dataset, with uncertainty that respects the
+This script measures the size of the effect on each dataset, with uncertainty that respects the
 dependence between windows of one cell. For each dataset and split, the gain is
 
     gain = |pooled coverage - 90| - |groupwise coverage - 90|     (coverage points)

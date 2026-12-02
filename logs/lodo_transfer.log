@@ -1,0 +1,84 @@
+  [XJTU 42 source] epochs 61 best val 0.00934
+  [XJTU 42 ft_few] epochs 50 best val 0.00998
+  [XJTU 42 ft_all] epochs 39 best val 0.00396
+[transfer] XJTU seed 42 done in 18.1 min
+  [BIT 42 source] epochs 58 best val 0.00859
+  [BIT 42 ft_few] epochs 50 best val 0.91494
+  [BIT 42 ft_all] epochs 50 best val 0.24334
+[transfer] BIT seed 42 done in 19.3 min
+  [RWTH 42 source] epochs 34 best val 0.01523
+  [RWTH 42 ft_few] epochs 50 best val 0.00845
+  [RWTH 42 ft_all] epochs 50 best val 0.00743
+[transfer] RWTH seed 42 done in 15.2 min
+  [MIT 42 source] epochs 45 best val 0.01687
+  [MIT 42 ft_few] epochs 32 best val 0.00040
+  [MIT 42 ft_all] epochs 26 best val 0.00148
+[transfer] MIT seed 42 done in 14.9 min
+  [CALCE 42 source] epochs 53 best val 0.00810
+  [CALCE 42 ft_few] epochs 26 best val 0.04907
+  [CALCE 42 ft_all] epochs 50 best val 0.05292
+[transfer] CALCE seed 42 done in 17.3 min
+  [Oxford 42 source] epochs 79 best val 0.00896
+  [Oxford 42 ft_few] epochs 50 best val 0.05171
+  [Oxford 42 ft_all] epochs 50 best val 0.06005
+[transfer] Oxford seed 42 done in 21.1 min
+  [NASA 42 source] epochs 69 best val 0.00930
+  [NASA 42 ft_few] epochs 50 best val 0.04281
+  [NASA 42 ft_all] epochs 19 best val 0.10566
+[transfer] NASA seed 42 done in 19.9 min
+  [XJTU 43 source] epochs 88 best val 0.00871
+  [XJTU 43 ft_few] epochs 50 best val 0.00277
+  [XJTU 43 ft_all] epochs 50 best val 0.00324
+[transfer] XJTU seed 43 done in 30.0 min
+  [BIT 43 source] epochs 57 best val 0.00854
+  [BIT 43 ft_few] epochs 50 best val 0.54729
+  [BIT 43 ft_all] epochs 50 best val 0.26208
+[transfer] BIT seed 43 done in 18.6 min
+  [RWTH 43 source] epochs 70 best val 0.01386
+  [RWTH 43 ft_few] epochs 50 best val 0.00938
+  [RWTH 43 ft_all] epochs 50 best val 0.00710
+[transfer] RWTH seed 43 done in 21.1 min
+  [MIT 43 source] epochs 100 best val 0.01504
+  [MIT 43 ft_few] epochs 23 best val 0.00132
+  [MIT 43 ft_all] epochs 49 best val 0.00113
+[transfer] MIT seed 43 done in 25.3 min
+  [CALCE 43 source] epochs 100 best val 0.00758
+  [CALCE 43 ft_few] epochs 50 best val 0.06289
+  [CALCE 43 ft_all] epochs 35 best val 0.05413
+[transfer] CALCE seed 43 done in 28.6 min
+  [Oxford 43 source] epochs 100 best val 0.00862
+  [Oxford 43 ft_few] epochs 33 best val 0.00721
+  [Oxford 43 ft_all] epochs 50 best val 0.01930
+[transfer] Oxford seed 43 done in 26.8 min
+  [NASA 43 source] epochs 100 best val 0.00895
+  [NASA 43 ft_few] epochs 50 best val 0.06994
+  [NASA 43 ft_all] epochs 50 best val 0.11626
+[transfer] NASA seed 43 done in 26.7 min
+  [XJTU 44 source] epochs 60 best val 0.00932
+  [XJTU 44 ft_few] epochs 33 best val 0.00608
+  [XJTU 44 ft_all] epochs 50 best val 0.00471
+[transfer] XJTU seed 44 done in 19.0 min
+  [BIT 44 source] epochs 59 best val 0.00851
+  [BIT 44 ft_few] epochs 50 best val 0.59305
+  [BIT 44 ft_all] epochs 50 best val 0.27659
+[transfer] BIT seed 44 done in 18.0 min
+  [RWTH 44 source] epochs 100 best val 0.01284
+  [RWTH 44 ft_few] epochs 50 best val 0.01041
+  [RWTH 44 ft_all] epochs 50 best val 0.00783
+[transfer] RWTH seed 44 done in 15.7 min
+  [MIT 44 source] epochs 100 best val 0.01616
+  [MIT 44 ft_few] epochs 50 best val 0.00181
+  [MIT 44 ft_all] epochs 33 best val 0.00203
+[transfer] MIT seed 44 done in 11.4 min
+  [CALCE 44 source] epochs 100 best val 0.00766
+  [CALCE 44 ft_few] epochs 50 best val 0.05809
+  [CALCE 44 ft_all] epochs 50 best val 0.04423
+[transfer] CALCE seed 44 done in 14.2 min
+  [Oxford 44 source] epochs 100 best val 0.00840
+  [Oxford 44 ft_few] epochs 9 best val 0.05732
+  [Oxford 44 ft_all] epochs 50 best val 0.00890
+[transfer] Oxford seed 44 done in 12.8 min
+  [NASA 44 source] epochs 76 best val 0.00957
+  [NASA 44 ft_few] epochs 50 best val 0.07082
+  [NASA 44 ft_all] epochs 47 best val 0.06881
+[transfer] NASA seed 44 done in 9.7 min

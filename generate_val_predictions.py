@@ -5,8 +5,7 @@ retraining.
 train.py calibrates its intervals on validation predictions but saves only the test predictions.
 This script reloads the main model (outputs/conformal_groupwise_model.pt), runs the same
 MC-Dropout inference train.py uses (model.mc_dropout_predict) on every validation window, and
-saves the result. hierarchical_calibration_v2.py, mwhc_calibration.py,
-calibration_size_sensitivity.py, run_nested_hp_search_all.py and
+saves the result. hierarchical_calibration_v2.py, calibration_size_sensitivity.py and
 predictor_consistent_recalibration.py all calibrate on this file.
 
 MC-Dropout is random, so a rerun reproduces the saved file closely but not bit-for-bit; the
@@ -16,7 +15,7 @@ the same pass of its own, so its comparisons are internally consistent.
 
 Requires: cache/processed.npz, outputs/conformal_groupwise_model.pt.
 Output:   outputs/conformal_groupwise_predictions_val.npz
-          (y_val, mean_pred, mc_std, lab_val, cell_val; values in per-dataset z-units)
+          (y_val, mean_pred, mc_std, lab_val, cell_val; values in standardised SOH units, one scale for all datasets)
 
 Run:  python generate_val_predictions.py
 """

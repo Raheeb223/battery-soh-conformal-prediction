@@ -23,13 +23,15 @@ set the environment variable `SOH_DATA_DIR` to that folder (`config.py` reads it
 | Dataset | Expected location | Loader | Source |
 |---|---|---|---|
 | NASA | `5. Battery Data Set/` (`B0005.mat`, `B0006.mat`, ...) | `nasa_loader.py` | [NASA PCoE Data Set Repository](https://www.nasa.gov/intelligent-systems-division/discovery-and-systems-health/pcoe/pcoe-data-set-repository/) |
-| CALCE (CS2) | `CS2_33/`, `CS2_34/`, `CS2_35/`, `CS2_38/` | `calce_loader_v2.py` | [CALCE Battery Research Group](https://calce.umd.edu/battery-data) |
-| CALCE (CX2) | `CX2_16/`, `CX2_31/`, `CX2_33/` to `CX2_37/` | `calce_loader_v2.py` | [CALCE Battery Research Group](https://calce.umd.edu/battery-data) |
+| CALCE (CS2) | `CS2_33/`, `CS2_34/`, `CS2_35/`, `CS2_38/` | `calce_loader.py` | [CALCE Battery Research Group](https://calce.umd.edu/battery-data) |
+| CALCE (CX2) | `CX2_16/`, `CX2_31/`, `CX2_33/` to `CX2_37/` | `calce_loader.py` | [CALCE Battery Research Group](https://calce.umd.edu/battery-data) |
 | Oxford | `Oxford_Battery_Degradation_Dataset_1.mat` | `oxford_loader.py` | [Oxford University Research Archive, DOI 10.5287/bodleian:KO2kdmYGg](https://ora.ox.ac.uk/objects/uuid:03ba4b01-cfed-46d3-9b1a-7d4a7bdf6fac) |
 | MIT / Stanford / TRI | `*_structure.json` files in the repository folder or a `FastCharge/` subfolder | `mit_loader.py` | [data.matr.io](https://data.matr.io/1/projects/5c48dd2bc625d700019f3204) (Severson et al., *Nature Energy* 2019) |
 | BIT | `kw34hhw7xg-3/` | `bit_loader.py` | [Mendeley Data, DOI 10.17632/kw34hhw7xg.3](https://data.mendeley.com/datasets/kw34hhw7xg/3) |
 | XJTU | `Battery Dataset/` | `xjtu_loader.py` | [Zenodo, DOI 10.5281/zenodo.10963339](https://doi.org/10.5281/zenodo.10963339) |
 | RWTH | `RWTH-2021-04545_818642/Rawdata/Rohdaten/` | `rwth_loader.py` | [RWTH Publications, DOI 10.18154/RWTH-2021-04545](https://publications.rwth-aachen.de/record/818642) |
+| HUST (external test only) | `external_data/hust/raw/our_data/*.pkl` (extract `our_data.zip`) | `hust_loader.py` | [Mendeley Data, DOI 10.17632/nsc7hnsg4s.2](https://doi.org/10.17632/nsc7hnsg4s.2) |
+| Tongji (second external test only) | `external_data/tongji/zip/Dataset_{1_NCA,2_NCM,3_NCM_NCA}_battery.zip` (not extracted; MD5 checked) | `tongji_loader.py` | [Zenodo, DOI 10.5281/zenodo.6405084](https://doi.org/10.5281/zenodo.6405084) |
 
 For the field check, put the three EVBattery archives (`battery_dataset1.tar.gz` to
 `battery_dataset3.tar.gz`, from [figshare, DOI 10.6084/m9.figshare.23301881](https://doi.org/10.6084/m9.figshare.23301881))
@@ -40,76 +42,69 @@ and collections types they contain, so a modified archive cannot run code.
 CS2_8, CS2_21 and CX2_31 contribute no rows: CALCE recorded them on a different instrument
 (`.txt` files), and the loader reads the Arbin `.xlsx`/`.xls` format only.
 
-### Data-quality corrections
+HUST's cell files are pickles as well; `hust_loader.py` reads them with an unpickler that admits only
+the numpy and pandas data classes they contain. Check the archive against the SHA-256 that Mendeley
+Data publishes (`071d2461...15125db`) before extracting it.
 
-Three datasets need corrections to raw-file artifacts that would otherwise look like degradation.
-Each was re-verified against the raw files; the paper's Appendix A gives the measured effect.
+### Cycle selection
 
-- **CALCE** (`calce_loader_v2.py`, checked by `verify_calce_v2.py`): 348 of the 366 workbooks for the
-  cells used store discharge capacity as a cumulative counter and are differenced; a final-cycle
-  truncation flag is applied after differencing; one self-discharge test file is excluded.
-  Dropping, rather than flagging, incompletely captured cycles removes 0.63% of rows.
-- **XJTU** (`xjtu_loader.py`, quantified by `xjtu_bridging_isolation.py` and
-  `xjtu_bridging_sensitivity.py`): periodic sentinel readings are removed from the eight
-  `Sim_satellite_*` cells. Cycle numbers are not renumbered afterwards, so test windows from these
-  cells span the removed blocks; the paper reports their effect on error and coverage.
-- **RWTH** (`rwth_loader.py`, `rwth_local_outlier_fix.py`, checked by `verify_rwth_v2.py`): the first
-  cycle of each session file under-reports capacity and is dropped, and a local-outlier filter
-  removes isolated artifacts.
+Which cycles measure capacity is decided by physical rules in the loaders and `selection.py` (current,
+voltage limits, recorded time), not by statistical outlier filters, except for aborted NASA discharges.
+`extract_cycles.py` extracts the per-cycle capacities once; the rows each rule removes are recorded and
+printed in the supplement's selection table, and `tests/check_data_layer.py` checks the data layer
+(results in `data_layer_report.json`). The main corrections: MIT batteries tested in two batches are
+joined into one record; XJTU keeps the one full discharge that each batch repeats; CALCE capacity is the
+rise of the charge counter within a cycle, checked against the integral of the measured current, with
+duplicated cycles removed; RWTH drops the partial first cycle of each session and uses the 3.5–3.9 V
+window in which the cells were aged; NASA keeps the cells with one discharge current and one ambient
+temperature each.
 
 ## 3. Run order
 
-`run_all.py` runs the same steps in this order. It prints the plan and does nothing by default;
-`--execute` runs any step whose main output is missing, `--force` reruns steps whose output exists,
-and `--only <step names>` restricts it to particular steps.
+`run_all.py` holds the run order. It prints the plan and does nothing by default; `--execute` runs any
+step whose main output is missing, `--force` reruns steps whose output exists, and
+`--only <step names>` restricts it to particular steps. The steps, in order:
 
 ```
-python preprocessing.py                    # SOH, cell-level split, 20-cycle windows -> cache/processed.npz
-python train.py                            # main model (multi-scale BiLSTM + attention)
-python generate_val_predictions.py         # its MC-Dropout validation predictions, used by every
-                                           # analysis below that recalibrates without retraining
-python experiments.py                      # baselines (linear, SVR, XGBoost), architecture ablations,
-                                           # window-size sweep, model seeds, pooled / groupwise /
-                                           # normalized-groupwise calibration
-python baseline_conformal_coverage.py      # pooled vs. groupwise coverage for every point predictor
-                                           # (--only <names> adds predictors, keeping the others)
-python persistence_baselines.py            # model vs. one-step persistence, real SOH units
-python leave_one_out.py                    # leave-one-dataset-out: each dataset withheld from training
-python hierarchical_calibration_v2.py      # empirical-Bayes hierarchical calibration
-python dataset_level_wilcoxon.py           # pooled vs. groupwise significance test at dataset level
-python run_nested_hp_search_all.py         # HGC-CP hyperparameters by nested held-out search
-python mwhc_calibration.py                 # MWHC and its temperature sweep (no retraining)
-python calibration_size_sensitivity.py     # coverage vs. number of calibration cells (no retraining)
-python train_cqr.py                        # conformalized quantile regression (retrains the backbone)
-python predictor_consistent_recalibration.py   # window-level and cell-clustered coverage intervals
-python xjtu_bridging_isolation.py          # locates XJTU windows that span removed sentinel blocks
-python xjtu_bridging_sensitivity.py        # their effect on error and coverage
-python verify_rwth_v2.py                   # re-checks the RWTH corrections against the raw files
-python verify_calce_v2.py > logs/verify_calce_v2.log   # re-checks the CALCE corrections
-python repeated_split_experiment.py        # four further cell-level splits, model seed fixed
-python split_replication.py                # strategy comparison (hierarchical, HGC-CP, ...) re-run
-                                           # on those splits with every design frozen (no retraining)
-python hgc_cp_validation_only.py           # HGC-CP with its design chosen on validation data only,
-                                           # all five splits (no retraining)
-python pooled_vs_groupwise_bootstrap.py    # size of the groupwise gain per dataset, paired cell bootstrap
-python lodo_target_calibration.py          # leave-one-dataset-out models retrained and saved, then
-                                           # calibrated on cells of the left-out dataset
-python deep_ensemble.py                    # five-member deep ensemble (trains seeds 7 and 99), calibrated
-                                           # like the MC-Dropout model
-python deep_ensemble_splits.py             # the same ensemble on the four further splits (trains four
-                                           # members per split; --split <seed> trains one split only)
-python borrowing_variants.py               # stronger borrowing baselines (log scale, Bayesian, covariates)
-                                           # on all five splits (no retraining)
-python budget_across_splits.py             # the calibration-cell budget on all five splits (no retraining)
-python horizon_experiment.py               # 10- and 50-cycle horizons: model vs. persistence and drift,
-                                           # and calibration of all three (trains two models)
-python field_check.py                      # field check on the EVBattery fleet data: builds the field
-                                           # caches, trains one model per vehicle split, repeats the
-                                           # main analyses, applies the laboratory model to the field
-python deterministic_predictor_comparison.py   # single pass vs. MC-Dropout mean as interval centre
-python deployability_benchmark.py          # model size, latency, calibration overhead
-python make_results_registry.py            # every result -> results_registry.json (+ the paper's
-                                           # numbers.tex)
+extract_cycles.py, preprocessing.py           # per-cycle capacity, SOH, cell-level split, 20-cycle windows
+tests/check_data_layer.py                     # data-layer checks -> data_layer_report.json
+experiments.py                                # main model, baselines, ablations, window sizes, seeds
+generate_val_predictions.py                   # validation predictions used by every recalibration step
+repeated_split_experiment.py                  # four further cell-level splits
+split_replication.py                          # calibration strategies on every split (no retraining)
+deep_ensemble.py, deep_ensemble_splits.py     # deep ensemble, main and further splits
+horizon_experiment.py                         # 10- and 50-cycle horizons
+train_cqr.py                                  # conformalized quantile regression
+lodo_transfer.py                              # leave-one-dataset-out models (source cells only), 3 seeds
+transfer_da_sensitivity.py                    # DANN and MMD adaptation, 3 seeds
+field_preprocessing.py, field_check.py        # EVBattery fleet: caches, field models, laboratory model
+baseline_conformal_coverage.py                # pooled vs. groupwise for every point predictor
+persistence_baselines.py                      # model vs. persistence in SOH units
+hierarchical_calibration_v2.py, borrowing_variants.py, hgc_cp_validation_only.py   # borrowing
+calibration_size_sensitivity.py, budget_across_splits.py                            # cell budgets
+predictor_consistent_recalibration.py, pooled_vs_groupwise_bootstrap.py             # cell-level intervals
+deterministic_predictor_comparison.py, deployability_benchmark.py                   # centre; cost
+interval_metrics.py                           # coverage, width, interval score with cell bootstrap
+exchangeability_check.py                      # ICC, effective size, hierarchical conformal
+charging_metadata.py, charging_sensitivity.py, operating_condition_test.py          # operating conditions
+error_sources.py                              # what sets the error scale
+lodo_transfer_summary.py                      # unseen datasets: coverage, decomposition, widths
+transfer_law.py                               # the error-scale law over all transfers
+online_calibration.py                         # online updating
+field_target_free.py                          # field standardization free of field data
+label_free_transfer.py                        # half-width from the history noise, each group left out
+freeze_label_free_law.py                      # fixes the rule (written once, never refitted)
+external_validation.py                        # HUST, with the fixed rule
+simulation_scale_law.py                       # controlled simulation
+noise_start_online.py                         # online update started from the noise half-width
+transfer_law_robustness.py                    # the law without source and target; cluster bootstrap
+window_length_check.py                        # input windows of 10, 30, 50 cycles (uses the window models)
+efficiency_tradeoff.py                        # start multiple and update step of the noise start
+noise_mechanism.py                            # when the history noise stands for the error
+external_validation.py --dataset tongji       # second external test, same fixed rule
+decision_consequences.py                      # derating (85%) and replacement (80%) decisions on the lower bound
+law_new_population.py                         # error bound of the law for a population not yet seen
+make_results_registry.py                      # every result -> results_registry.json (+ number macros)
 ```
 
 Timings from `deployability_benchmark.py` depend on the hardware; rerun it on your own machine.

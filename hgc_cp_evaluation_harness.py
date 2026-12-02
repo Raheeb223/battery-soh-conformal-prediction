@@ -2,8 +2,8 @@
 HGC-CP evaluation harness: pooled, nearest-source, and HGC-CP calibration over shrinking
 calibration budgets, under a calibration-level leave-one-dataset-out protocol.
 
-The paper's HGC-CP results come from nested_hyperparameter_search.py and
-hgc_cp_validation_only.py, which use this file's three loaders; run_calibration_level_lodo() below
+The paper's HGC-CP results come from hgc_cp_validation_only.py, which uses this file's three
+loaders; run_calibration_level_lodo() below
 is an exploratory comparison. "nearest_source" uses the quantile of the other dataset closest to the
 target by MMD, since the target contributes no calibration data in this protocol. The pooled and
 nearest-source quantiles do not depend on the test window and are computed once per target and
@@ -106,10 +106,8 @@ def load_calibration_residuals(dataset_name: str, npz_path: str = PROCESSED_NPZ_
 def load_test_predictions_and_truth(dataset_name: str, npz_path: str = PROCESSED_NPZ_PATH,
                                      pred_path: str = PREDICTIONS_NPZ_PATH) -> tuple:
     """Return (yhat_test, y_true_test) for this dataset, de-normalized to
-    real SOH units. conformal_groupwise_predictions.npz's y_test/mean_pred
-    are still per-dataset z-scored (confirmed: raw range -8.6 to 1.7, not a
-    plausible SOH range) -- de-normalizes using processed.npz's soh_mean/
-    soh_std, same as load_representations() already does."""
+    real SOH units. conformal_groupwise_predictions.npz stores standardised values; they are
+    converted with processed.npz's soh_mean/soh_std, as in load_representations()."""
     pred = np.load(pred_path, allow_pickle=True)
     data = np.load(npz_path, allow_pickle=True)
     soh_mean = data["soh_mean"].item()
@@ -140,13 +138,8 @@ def run_calibration_level_lodo(alpha: float = 0.1, lam: float = 3.0, beta: float
     checked on this project's representations (stable, interpretable
     distances; e.g. MIT and XJTU are closest to each other).
 
-    lam=3.0, beta=0.0 are the defaults as of the nested, held-out
-    hyperparameter search (see nested_hyperparameter_search.py): selected
-    using only 6 of the 7 datasets as pseudo-targets (never the one being
-    evaluated), giving a genuine, non-tuned-on-test improvement over the
-    earlier lam=5.0/beta=0.5 defaults (mean |coverage-90%| across the 6
-    held-out pseudo-target rotations: 0.1453 vs 0.1714). These values were
-    computed before the CALCE loader correction.
+    lam=3.0, beta=0.0 are fixed defaults for this exploratory comparison; the paper's HGC-CP
+    settings are chosen on training and validation data in hgc_cp_validation_only.py.
 
     The 'nearest_source' comparison arm (see the module docstring) uses whichever of the 6 sources is closest to the target by
     MMD distance, NOT the target's own data -- the target contributes no

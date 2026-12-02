@@ -1,0 +1,7 @@
+MIT     mean gain over splits    6.0 points  95% CI [1.8, 7.9]  main split   7.3 [3.741416052767028, 9.466639035380812]
+RWTH    mean gain over splits    0.3 points  95% CI [-0.7, 1.3]  main split  -0.3 [-4.329486203058175, 2.9796892277250797]
+XJTU    mean gain over splits   -2.8 points  95% CI [-3.2, -1.0]  main split  -3.6 [-4.139715394566624, 2.387876610936957]
+BIT     mean gain over splits   58.9 points  95% CI [54.8, 61.9]  main split  62.9 [58.135788262370546, 66.51323360184121]
+CALCE   mean gain over splits   36.1 points  95% CI [32.6, 38.2]  main split  37.8 [30.863213811420998, 38.22042467138523]
+Oxford  mean gain over splits   33.9 points  95% CI n/a (a split has one test cell)  main split  23.1 
+saved C:\Users\User\PycharmProjects\outputs\pooled_vs_groupwise_bootstrap.json

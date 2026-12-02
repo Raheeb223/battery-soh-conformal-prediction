@@ -7,6 +7,10 @@ different effective resolutions (raw sequence, and a downsampled/pooled
 version), concatenated before attention. This is a common way to capture
 both short-term noise and longer-term degradation trend in one model.
 
+INPUT AND OUTPUT. Every network sees two channels, the window and ten times its difference from the window's
+last value, and predicts the CHANGE from the last value (a tenth of the head's output is added to it). The
+next SOH value is very close to the last one; a network that has to reproduce the level loses to persistence.
+
 ABLATION SUPPORT: use_multiscale=False drops the coarse branch entirely
 (plain single-branch BiLSTM). use_attention=False replaces the attention
 pooling with simple mean-pooling over the sequence. Use these two flags to
@@ -20,6 +24,19 @@ import torch
 import torch.nn as nn
 import torch.nn.functional as F
 import config
+
+
+CHANGE_SCALE = 10.0   # the cycle-to-cycle change is small on the common SOH scale
+
+
+def two_channels(x):
+    """(batch, window, 1) -> (batch, window, 2): the window and its scaled difference from the last value."""
+    return torch.cat([x, CHANGE_SCALE * (x - x[:, -1:, :])], dim=-1)
+
+
+def add_last(x, head):
+    last = x[:, -1, 0]
+    return head / CHANGE_SCALE + (last if head.dim() == 1 else last.unsqueeze(-1))
 
 
 class SelfAttention(nn.Module):
@@ -39,7 +56,7 @@ class SelfAttention(nn.Module):
 
 class MultiScaleBiLSTMAttention(nn.Module):
     def __init__(self,
-                 input_size=1,
+                 input_size=2,
                  hidden_size=config.HIDDEN_SIZE,
                  num_layers=config.NUM_LSTM_LAYERS,
                  dropout=config.DROPOUT,
@@ -81,6 +98,7 @@ class MultiScaleBiLSTMAttention(nn.Module):
 
     def forward(self, x):
         # x: (batch, seq_len, 1)
+        window, x = x, two_channels(x)
         fine_out, _ = self.lstm_fine(x)                      # (batch, seq_len, 2*hidden)
 
         if self.use_multiscale:
@@ -100,8 +118,8 @@ class MultiScaleBiLSTMAttention(nn.Module):
             context = fused.mean(dim=1)   # simple mean-pool over time
             attn_weights = None
 
-        pred = self.head(context).squeeze(-1)                # (batch,)
-        return pred, attn_weights
+        pred = self.head(context).squeeze(-1)                # (batch,), scaled change from the last value
+        return add_last(window, pred), attn_weights
 
 
 def build_model(variant: str = "full") -> nn.Module:
@@ -135,7 +153,7 @@ class GRUBaseline(nn.Module):
     it gets the same conformal treatment through the shared training engine.
     Returns (pred, None) to match the (pred, attn_weights) interface the
     training loop expects."""
-    def __init__(self, input_size=1, hidden_size=config.HIDDEN_SIZE,
+    def __init__(self, input_size=2, hidden_size=config.HIDDEN_SIZE,
                  num_layers=config.NUM_LSTM_LAYERS, dropout=config.DROPOUT):
         super().__init__()
         self.gru = nn.GRU(input_size, hidden_size, num_layers=num_layers,
@@ -150,11 +168,10 @@ class GRUBaseline(nn.Module):
         )
 
     def forward(self, x):
-        out, _ = self.gru(x)             # (batch, seq_len, hidden)
+        out, _ = self.gru(two_channels(x))             # (batch, seq_len, hidden)
         last = out[:, -1, :]             # take the final time step
         last = self.dropout(last)
-        pred = self.head(last).squeeze(-1)
-        return pred, None
+        return add_last(x, self.head(last).squeeze(-1)), None
 
 
 class TransformerBlock(nn.Module):
@@ -185,7 +202,7 @@ class TransformerBaseline(nn.Module):
     sinusoidal position encoding is added, two encoder layers follow, and the sequence is mean-pooled
     into the same regression head as the GRU baseline. Trained with the same settings as every other
     variant (config.py), without separate tuning. Returns (pred, None) like GRUBaseline."""
-    def __init__(self, input_size=1, d_model=64, n_heads=4, d_ff=128, num_layers=2,
+    def __init__(self, input_size=2, d_model=64, n_heads=4, d_ff=128, num_layers=2,
                  hidden_size=config.HIDDEN_SIZE, dropout=config.DROPOUT, max_len=128):
         super().__init__()
         self.input_proj = nn.Linear(input_size, d_model)
@@ -207,12 +224,11 @@ class TransformerBaseline(nn.Module):
         )
 
     def forward(self, x):
-        h = self.input_proj(x) + self.pe[: x.size(1)]   # (batch, seq_len, d_model)
+        h = self.input_proj(two_channels(x)) + self.pe[: x.size(1)]   # (batch, seq_len, d_model)
         for block in self.blocks:
             h = block(h)
         pooled = self.dropout(self.norm(h).mean(dim=1))
-        pred = self.head(pooled).squeeze(-1)
-        return pred, None
+        return add_last(x, self.head(pooled).squeeze(-1)), None
 
 
 def enable_mc_dropout(model: nn.Module):
@@ -256,13 +272,8 @@ def predict_in_batches(model, x, batch_size=8192):
 def mc_dropout_predict(model, x, n_samples=config.MC_DROPOUT_SAMPLES, batch_size=4096):
     """Returns (mean_pred, std_pred) over n_samples stochastic forward passes.
 
-    IMPORTANT: processes x in batches rather than one giant tensor. Without
-    this, a large test set (e.g. an entire held-out dataset in
-    leave_one_out.py — RWTH's full 114,716 rows all become the test set for
-    that one LODO run) tries to allocate the whole thing on the GPU at once
-    for EVERY one of the n_samples stochastic passes simultaneously (since
-    they're stacked together), which can exceed available VRAM even on a
-    12GB GPU. Batching keeps memory bounded regardless of how large x is.
+    x is processed in batches, so GPU memory stays bounded however large x is (a whole held-out
+    dataset in lodo_transfer.py is tens of thousands of windows, each passed n_samples times).
     """
     enable_mc_dropout(model)
     n = x.shape[0]

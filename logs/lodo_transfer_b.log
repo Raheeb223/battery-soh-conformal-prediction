@@ -1,0 +1,20 @@
+  [RWTH 42 source] epochs 53 best val 0.02182
+  [RWTH 42 ft_few] epochs 9 best val 0.00066
+  [RWTH 42 ft_all] epochs 19 best val 0.00227
+[transfer] RWTH seed 42 done in 22.5 min
+  [MIT 42 source] epochs 66 best val 0.01493
+  [MIT 42 ft_few] epochs 9 best val 0.00004
+  [MIT 42 ft_all] epochs 30 best val 0.00006
+[transfer] MIT seed 42 done in 24.8 min
+  [NASA 42 source] epochs 83 best val 0.00976
+  [NASA 42 ft_few] epochs 19 best val 0.00758
+  [NASA 42 ft_all] epochs 42 best val 0.00712
+[transfer] NASA seed 42 done in 37.0 min
+  [RWTH 43 source] epochs 100 best val 0.01896
+  [RWTH 43 ft_few] epochs 27 best val 0.00069
+  [RWTH 43 ft_all] epochs 21 best val 0.00173
+[transfer] RWTH seed 43 done in 33.3 min
+  [MIT 43 source] epochs 92 best val 0.01407
+  [MIT 43 ft_few] epochs 32 best val 0.00005
+  [MIT 43 ft_all] epochs 10 best val 0.00021
+[transfer] MIT seed 43 done in 44.3 min

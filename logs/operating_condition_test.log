@@ -1,0 +1,30 @@
+  [XJTU] first characterization cycle at 0.4 A: 47 rows
+  [XJTU] discharge current other than the batch's reference: 16185 rows
+  [XJTU] discharge stopped above 2.5 V: 974 rows
+  [XJTU] kept 10436 of 27642 rows, 55 cells
+  [XJTU] first characterization cycle at 0.4 A: 16 rows
+  [XJTU] kept 12261 of 12277 rows, 24 cells
+{
+ "model": {
+  "q_reference": 0.18132057774537352,
+  "q_mixed": 3.3150536719599377,
+  "mae_reference": 0.13737616315484047,
+  "mae_mixed": 1.1888260394334793,
+  "cov_reference_on_reference": 89.91963255098115,
+  "cov_reference_on_mixed": 14.90139464032189,
+  "cov_mixed_on_mixed": 90.78494168812666,
+  "cov_mixed_on_reference": 99.75,
+  "scale_ratio": 18.28283206010534
+ },
+ "persistence": {
+  "q_reference": 0.5421093682672048,
+  "q_mixed": 3.651035424675656,
+  "mae_reference": 0.27860597521066666,
+  "mae_mixed": 1.5374311953783035,
+  "cov_reference_on_reference": 91.67007142170065,
+  "cov_reference_on_mixed": 28.50598533067231,
+  "cov_mixed_on_mixed": 87.14916728436924,
+  "cov_mixed_on_reference": 99.75,
+  "scale_ratio": 6.734868715414021
+ }
+}

@@ -14,7 +14,6 @@ registry says so, and never fabricates or quietly omits a value.
 Run:  python make_results_registry.py
 Out:  results_registry.json, paper/numbers.tex
 """
-import glob
 import json
 import os
 import re
@@ -22,6 +21,7 @@ import re
 import numpy as np
 
 import config
+import registry_revision
 
 OUT_DIR = config.OUTPUT_DIR
 UNVERIFIED = "UNVERIFIED"
@@ -35,15 +35,11 @@ def load(name):
         return json.load(fh)
 
 
-def data_counts(calce_cells):
-    """Window and cell counts per split, and the number of raw CALCE workbooks.
-
-    These need cache/processed.npz and the raw CALCE folders. When both are present the counts are
-    computed and saved to outputs/data_counts.json; otherwise (e.g. a clone without the data) the
-    saved file is read, so the registry can still be rebuilt."""
+def data_counts():
+    """Window and cell counts per split. These need cache/processed.npz; they are saved to
+    outputs/data_counts.json, which is read when the cache is absent (a clone without the data)."""
     cache_path = os.path.join(config.CACHE_DIR, "processed.npz")
-    cell_dirs = [os.path.join(config.ROOT_DIR, c) for c in calce_cells]
-    if not (os.path.exists(cache_path) and cell_dirs and all(os.path.isdir(d) for d in cell_dirs)):
+    if not os.path.exists(cache_path):
         return load("data_counts.json")
     cache = np.load(cache_path, allow_pickle=True)
     datasets = ("MIT", "RWTH", "XJTU", "BIT", "CALCE", "Oxford", "NASA")
@@ -52,8 +48,6 @@ def data_counts(calce_cells):
         "val_windows": int(cache["X_val"].shape[0]),
         "test_cells": {d: len(set(cache["cell_test"][cache["lab_test"] == d])) for d in datasets},
         "test_windows": {d: int((cache["lab_test"] == d).sum()) for d in datasets},
-        "calce_raw_files": sum(f.lower().endswith(".xlsx")
-                               for d in cell_dirs for _, _, files in os.walk(d) for f in files),
     }
     with open(os.path.join(OUT_DIR, "data_counts.json"), "w") as fh:
         json.dump(counts, fh, indent=2)
@@ -141,12 +135,6 @@ def main():
     # ---- Hierarchical calibration (v2, canonical) ----
     registry["sections"]["hierarchical_calibration"] = load("hierarchical_calibration_v2.json") or UNVERIFIED
 
-    # ---- HGC-CP nested hyperparameter search ----
-    registry["sections"]["hgc_cp_nested_search"] = load("nested_hp_search_results.json") or UNVERIFIED
-
-    # ---- MWHC: MMD-weighted hierarchical calibration (new method) ----
-    registry["sections"]["mwhc"] = load("mwhc_results.json") or UNVERIFIED
-
     # ---- Calibration-cell-budget sensitivity (new experiment) ----
     registry["sections"]["calibration_size_sensitivity"] = load("calibration_size_sensitivity.json") or UNVERIFIED
 
@@ -154,28 +142,8 @@ def main():
     registry["sections"]["cqr_pooled"] = load("cqr_pooled_results.json") or UNVERIFIED
     registry["sections"]["cqr_groupwise"] = load("cqr_groupwise_results.json") or UNVERIFIED
 
-    # ---- LODO ----
-    # Only result files that record "calibration_predictor" were written by the current
-    # leave_one_out.py (same predictor for calibration and test); any other file is treated
-    # as missing.
-    lodo = {}
-    for d in ("NASA", "CALCE", "Oxford", "MIT", "BIT", "XJTU", "RWTH"):
-        v = load(f"lodo_{d}_results.json")
-        if v and "calibration_predictor" in v:
-            lodo[d] = v
-        else:
-            lodo[d] = UNVERIFIED  # missing, or written by older code
-    registry["sections"]["lodo"] = lodo
-    registry["sections"]["lodo_complete"] = all(v != UNVERIFIED for v in lodo.values())
-
     # ---- Predictor-consistent recalibration (per-dataset coverage, window- and cell-level CIs) ----
     registry["sections"]["predictor_consistent_coverage"] = load("predictor_consistent_recalibration.json") or UNVERIFIED
-
-    # ---- Cell-clustered bootstrap / XJTU bridging / RWTH verification ----
-    xjtu_bridge = load("xjtu_bridging_isolation.json")
-    registry["sections"]["xjtu_bridging_isolation"] = xjtu_bridge or UNVERIFIED
-    registry["sections"]["xjtu_bridging_sensitivity"] = load("xjtu_bridging_sensitivity.json") or UNVERIFIED
-    registry["sections"]["rwth_verification"] = load("rwth_verification_v2.json") or UNVERIFIED
 
     # ---- Repeated cell-level splits (between-split variability) ----
     registry["sections"]["repeated_splits"] = load("repeated_split_summary.json") or UNVERIFIED
@@ -188,56 +156,8 @@ def main():
             data_layer = json.load(fh)
     registry["sections"]["data_layer"] = data_layer or UNVERIFIED
 
-    # ---- Dataset-level Wilcoxon, pooled vs groupwise (dataset_level_wilcoxon.py) ----
-    registry["sections"]["wilcoxon"] = load("dataset_level_wilcoxon.json") or UNVERIFIED
-
-    # ---- Data-quality corrections (verify_rwth_v2.py -> JSON; verify_calce_v2.py -> log) ----
-    rwth_v = load("rwth_verification_v2.json")
-    registry["sections"]["rwth_corrections"] = rwth_v["summary"] | {
-        "rows_raw": rwth_v["neither correction (F, F)"]["n_rows"]} if rwth_v else UNVERIFIED
-    calce_log = os.path.join("logs", "verify_calce_v2.log")
-    if os.path.exists(calce_log):
-        with open(calce_log, encoding="utf-8", errors="ignore") as fh:
-            txt = fh.read()
-        table = txt[txt.rindex("  cell  rows"):].splitlines()[1:]
-        rows = [ln.split() for ln in table if re.match(r"^C[SX]2_\d+\s", ln)]
-        # The log loads every cell twice (flag and drop policies), so each cumulative-counter
-        # message appears twice per file.
-        registry["sections"]["calce_corrections"] = {
-            "n_cells": len(rows),
-            "total_rows": int(re.search(r"total rows (\d+)", txt).group(1)),
-            "rows_after_drop": sum(int(r[7]) for r in rows),
-            "soh_keep_pct_min": min(float(r[2].rstrip("%")) for r in rows),
-            "soh_keep_pct_max": max(float(r[2].rstrip("%")) for r in rows),
-            "median_step_min": min(float(r[3]) for r in rows),
-            "median_step_max": max(float(r[3]) for r in rows),
-            "cumulative_files": txt.count("behaves as a cumulative counter") // 2,
-            "cells": [r[0] for r in rows],
-        }
-    else:
-        registry["sections"]["calce_corrections"] = UNVERIFIED
-
-    # ---- Splits whose NASA validation cell yields no window (repeated_split_experiment.py logs) ----
-    # conformal.py prints a warning and falls back to a pooled quantile when a dataset has no
-    # validation residuals; count the splits whose groupwise run printed it for NASA.
-    split_logs = sorted(glob.glob(os.path.join("logs", "repeated_split_run*.log")))
-    if split_logs:
-        fallback_splits = set()
-        for path in split_logs:
-            with open(path, encoding="utf-8", errors="ignore") as fh:
-                txt = fh.read()
-            runs = re.split(r"run_name=split(\d+)_", txt)
-            for seed, chunk in zip(runs[1::2], runs[2::2]):
-                if chunk.startswith("groupwise") and "no calibration data for ['NASA']" in chunk:
-                    fallback_splits.add(int(seed))
-        registry["sections"]["nasa_fallback_splits"] = sorted(fallback_splits)
-    else:
-        registry["sections"]["nasa_fallback_splits"] = UNVERIFIED
-
     # ---- Dataset counts that need the cache or the raw files ----
-    calce_cells = (registry["sections"]["calce_corrections"]["cells"]
-                   if registry["sections"]["calce_corrections"] != UNVERIFIED else [])
-    registry["sections"]["data_counts"] = data_counts(calce_cells) or UNVERIFIED
+    registry["sections"]["data_counts"] = data_counts() or UNVERIFIED
 
     # ---- Deterministic pass vs MC-Dropout mean as interval centre (deterministic_predictor_comparison.py) ----
     registry["sections"]["deterministic_predictor"] = load("deterministic_predictor_results.json") or UNVERIFIED
@@ -460,40 +380,9 @@ def main():
               float(np.mean([abs(hier["per_target"][d]["cov_prior_only"] - 0.90) for d in fit])) * 100, "{:.2f}")
         macro("HierMeanDevCrossPooled",
               float(np.mean([abs(hier["per_target"][d]["cov_cross_source_pooled"] - 0.90) for d in fit])) * 100, "{:.2f}")
-        hgc_sec = registry["sections"]["hgc_cp_nested_search"]
-        if hgc_sec != UNVERIFIED:
-            macro("HgcCpMeanDevFit",
-                  float(np.mean([abs(hgc_sec[d]["real_target_test_coverage"] - 0.90) for d in fit])) * 100, "{:.2f}")
         macro("HierBITWeight", hier["per_target"]["BIT"]["w_eb"], "{:.3f}")
         others_q = [hier["q_g"][d] for d in fit if d != "BIT"]
         macro("HierBITQuantileRatio", hier["q_g"]["BIT"] / float(np.mean(others_q)), "{:.0f}")
-
-    hgc = registry["sections"]["hgc_cp_nested_search"]
-    if hgc != UNVERIFIED:
-        for d, v in hgc.items():
-            macro(f"HgcCp{d}Lam", v["selected_lam"], "{:.1f}")
-            macro(f"HgcCp{d}Beta", v["selected_beta"], "{:.2f}")
-            macro(f"HgcCp{d}Coverage", v["real_target_test_coverage"] * 100, "{:.1f}")
-
-    mwhc = registry["sections"]["mwhc"]
-    if mwhc != UNVERIFIED:
-        lam_words = {1.0: "One", 3.0: "Three", 5.0: "Five", 10.0: "Ten", 20.0: "Twenty"}
-        s = mwhc["summary"]
-        macro("MwhcFlatDev", s["mean_abs_dev_flat"] * 100, "{:.2f}")
-        for lam in mwhc["lam_grid"]:
-            word = lam_words.get(lam)
-            if word is None:
-                raise ValueError(f"mwhc lam {lam!r} has no word mapping -- add one")
-            macro(f"MwhcDevLam{word}", s["mean_abs_dev_by_lam"][str(lam)] * 100, "{:.2f}")
-            macro(f"MwhcDevFlooredLam{word}", s["mean_abs_dev_by_lam_floored"][str(lam)] * 100, "{:.2f}")
-            macro(f"MwhcEssLam{word}", s["mean_ess_by_lam"][str(lam)], "{:.2f}")
-        # XJTU is the clearest single-dataset illustration of the weight-concentration
-        # failure mode and the floor.
-        xjtu_lam20 = mwhc["per_target"]["XJTU"]["per_lam"]["20.0"]
-        macro("MwhcXjtuUnflooredLamTwenty", xjtu_lam20["cov_eb_shrunk_sim"] * 100, "{:.1f}")
-        macro("MwhcXjtuFlooredLamTwenty", xjtu_lam20["floored"]["cov_eb_shrunk"] * 100, "{:.1f}")
-        macro("MwhcXjtuEssLamTwenty", xjtu_lam20["ess"], "{:.2f}")
-        macro("MwhcXjtuEssFlooredLamTwenty", xjtu_lam20["floored"]["ess"], "{:.2f}")
 
     calsize = registry["sections"]["calibration_size_sensitivity"]
     if calsize != UNVERIFIED:
@@ -553,14 +442,6 @@ def main():
         for n in ("MultiseedMAEMean", "MultiseedMAEStd", "MultiseedCoverageMean", "MultiseedCoverageStd"):
             macro(n, None)
 
-    for d, v in lodo.items():
-        if v != UNVERIFIED:
-            macro(f"Lodo{d}MAE", v["test_mae"], "{:.5f}")
-            macro(f"Lodo{d}Coverage", v["coverage"] * 100, "{:.1f}")
-        else:
-            macro(f"Lodo{d}MAE", None)
-            macro(f"Lodo{d}Coverage", None)
-
     repeated = registry["sections"]["repeated_splits"]
     if repeated != UNVERIFIED:
         var = repeated["groupwise_coverage_variability_across_splits"]
@@ -600,7 +481,7 @@ def main():
         macro("RepeatedSplitNSplits", None)
 
     # Pooled vs groupwise over all splits (main + four repeats): does the main comparison hold
-    # beyond one split? NASA is left out, as in the Wilcoxon test (3 test windows on the main split).
+    # beyond one split? NASA is left out (too few test windows on the main split).
     if repeated != UNVERIFIED:
         pm = repeated["per_mode"]
         six = ["MIT", "RWTH", "XJTU", "BIT", "CALCE", "Oxford"]
@@ -789,64 +670,11 @@ def main():
     else:
         macro("HzOneNDatasets", None)
 
-    # Leave-one-dataset-out with calibration cells from the left-out dataset (lodo_target_calibration.py).
-    lt = load("lodo_target_calibration.json")
-    registry["sections"]["lodo_target_calibration"] = lt or UNVERIFIED
-    if lt:
-        pd_ = lt["per_dataset"]
-        for d, v in pd_.items():
-            macro(f"LodoT{d}Others", v["others"]["coverage"] * 100, "{:.1f}")
-            if v["own_val"] is not None:
-                macro(f"LodoT{d}OwnVal", v["own_val"]["coverage"] * 100, "{:.1f}")
-            macro(f"LodoT{d}OwnAll", v["own_all"]["coverage"] * 100, "{:.1f}")
-            macro(f"LodoT{d}AllWinOthers", v["all_windows_others_coverage"] * 100, "{:.1f}")
-            macro(f"LodoT{d}InTraining", v["in_training"]["coverage"] * 100, "{:.1f}")
-            macro(f"LodoT{d}WidthRatio", v["own_all"]["half_width_soh"] / v["in_training"]["half_width_soh"], "{:.1f}")
-            macro(f"LodoT{d}MaeRatio", v["lodo_test_mae_soh"] / v["in_training"]["test_mae_soh"], "{:.1f}")
-            macro(f"LodoT{d}PoolCells", v["n_pool_cells"], "{:d}")
-            macro(f"LodoT{d}TestCells", v["n_test_cells"], "{:d}")
-            if v.get("budget") is not None:
-                pb = v["budget"]["per_budget"]
-                if v["cells_needed"] is not None:
-                    macro(f"LodoT{d}CellsNeeded", v["cells_needed"], "{:d}")
-                macro(f"LodoT{d}OneCellPLow", pb["1"]["coverage_p05"] * 100, "{:.1f}")
-                macro(f"LodoT{d}OneCellMean", pb["1"]["coverage_mean"] * 100, "{:.1f}")
-                # The largest random subset below the full set of non-test cells.
-                sub = max(int(b) for b in pb if int(b) < v["budget"]["n_cells_available"])
-                macro(f"LodoT{d}MaxSubCells", sub, "{:d}")
-                macro(f"LodoT{d}MaxSubPLow", pb[str(sub)]["coverage_p05"] * 100, "{:.1f}")
-                macro(f"LodoT{d}MaxSubMean", pb[str(sub)]["coverage_mean"] * 100, "{:.1f}")
-            macro(f"LodoT{d}OwnValWidthRatio",
-                  v["own_val"]["half_width_soh"] / v["in_training"]["half_width_soh"] if v["own_val"] else None,
-                  "{:.1f}")
-        five = [d for d in ("MIT", "RWTH", "XJTU", "BIT", "CALCE") if d in pd_]
-        dev = lambda k: float(np.mean([abs(pd_[d][k]["coverage"] - 0.9) for d in five])) * 100  # noqa: E731
-        macro("LodoTDevOthers", dev("others"), "{:.2f}")
-        macro("LodoTDevOwnAll", dev("own_all"), "{:.2f}")
-        macro("LodoTDevOwnVal", dev("own_val"), "{:.2f}")
-        macro("LodoTDevInTraining", dev("in_training"), "{:.2f}")
-        ratios = [pd_[d]["own_val"]["half_width_soh"] / pd_[d]["in_training"]["half_width_soh"] for d in five]
-        macro("LodoTWidthRatioMin", min(ratios), "{:.1f}")
-        macro("LodoTWidthRatioMax", max(ratios), "{:.1f}")
-        macro("LodoTOwnValBeatsOthers", sum(abs(pd_[d]["own_val"]["coverage"] - 0.9)
-                                            < abs(pd_[d]["others"]["coverage"] - 0.9) for d in five), "{:d}")
-        macro("LodoTNFive", len(five), "{:d}")
-        # How far the retrained LODO models move from leave_one_out.py, both calibrated on the
-        # other datasets and scored on all of the left-out dataset's windows.
-        shift = {d: abs(pd_[d]["all_windows_others_coverage"] - lodo[d]["coverage"]) * 100
-                 for d in pd_ if lodo.get(d, UNVERIFIED) != UNVERIFIED}
-        for name, ds in (("Five", five), ("All", list(shift))):
-            worst = max(ds, key=shift.get)
-            macro(f"LodoTRetrainShift{name}Max", shift[worst], "{:.1f}")
-            macro(f"LodoTRetrainShift{name}Dataset", worst, "{}")
-    else:
-        macro("LodoTDevOwnAll", None)
-
     # Strategy comparison replicated on splits 43-46 with every design frozen (split_replication.py).
     rep = load("split_replication.json")
     registry["sections"]["split_replication"] = rep or UNVERIFIED
     methods = {"Own": "own", "Hier": "hierarchical", "Prior": "prior_only",
-               "OthersPooled": "others_pooled", "HgcCp": "hgc_cp"}
+               "OthersPooled": "others_pooled"}
     if rep:
         per = rep["per_split"]
         splits = [str(s) for s in rep["splits"]]
@@ -858,21 +686,17 @@ def main():
             macro(f"ReplicationMinDev{k}", min(v), "{:.2f}")
         macro("ReplicationOwnBestSplits",
               sum(all(devs["Own"][i] <= devs[k][i] for k in methods) for i in range(len(splits))), "{:d}")
-        macro("ReplicationHgcCpBeatsOwnSplits",
-              sum(devs["HgcCp"][i] < devs["Own"][i] for i in range(len(splits))), "{:d}")
-        for k, m in (("Own", "own"), ("Hier", "hierarchical"), ("HgcCp", "hgc_cp")):
+        for k, m in (("Own", "own"), ("Hier", "hierarchical")):
             bit = [per[s]["per_dataset"]["BIT"][m] * 100 for s in splits]
             macro(f"ReplicationBIT{k}Min", min(bit), "{:.1f}")
             macro(f"ReplicationBIT{k}Max", max(bit), "{:.1f}")
         # BIT coverage over all five splits (main split + the four above), for the borrowing table.
         hier_main = registry["sections"]["hierarchical_calibration"]
-        hgc_main = registry["sections"]["hgc_cp_nested_search"]
-        if hier_main != UNVERIFIED and hgc_main != UNVERIFIED:
+        if hier_main != UNVERIFIED:
             main_bit = {"own": hier_main["per_target"]["BIT"]["cov_own_quantile"],
                         "hierarchical": hier_main["per_target"]["BIT"]["cov_eb_shrunk"],
                         "prior_only": hier_main["per_target"]["BIT"]["cov_prior_only"],
-                        "others_pooled": hier_main["per_target"]["BIT"]["cov_cross_source_pooled"],
-                        "hgc_cp": hgc_main["BIT"]["real_target_test_coverage"]}
+                        "others_pooled": hier_main["per_target"]["BIT"]["cov_cross_source_pooled"]}
             for k, m in methods.items():
                 bit = [main_bit[m] * 100] + [per[s]["per_dataset"]["BIT"][m] * 100 for s in splits]
                 macro(f"RepAllBIT{k}Min", min(bit), "{:.1f}")
@@ -892,15 +716,12 @@ def main():
     val_only = load("hgc_cp_validation_only.json")
     registry["sections"]["hgc_cp_validation_only"] = val_only or UNVERIFIED
     hier = registry["sections"]["hierarchical_calibration"]
-    hgc = registry["sections"]["hgc_cp_nested_search"]
-    if val_only and rep and hier != UNVERIFIED and hgc != UNVERIFIED:
+    if val_only and rep and hier != UNVERIFIED:
         vs = val_only["per_split"]
         order = ["main"] + [str(s) for s in rep["splits"]]
         dev_val = [vs[s]["mean_abs_dev_five_validation_only_hgc_cp"] * 100 for s in order]
         dev_own = [vs[s]["mean_abs_dev_five_own"] * 100 for s in order]
         five = ["MIT", "RWTH", "XJTU", "BIT", "CALCE"]
-        dev_orig = ([float(np.mean([abs(hgc[d]["real_target_test_coverage"] - 0.9) for d in five])) * 100]
-                    + [rep["per_split"][s]["mean_abs_dev_five"]["hgc_cp"] * 100 for s in order[1:]])
         macro("HgcCpValNSplits", len(order), "{:d}")
         macro("HgcCpValMeanDevMain", dev_val[0], "{:.2f}")
         macro("HgcCpValMinDev", min(dev_val), "{:.2f}")
@@ -909,8 +730,6 @@ def main():
         macro("HgcCpValOwnMaxDev", max(dev_own), "{:.2f}")
         macro("HgcCpValBeatsOwnSplits", sum(v < o for v, o in zip(dev_val, dev_own)), "{:d}")
         macro("HgcCpValMeanDevAll", np.mean(dev_val), "{:.2f}")
-        macro("HgcCpOrigMeanDevAll", np.mean(dev_orig), "{:.2f}")
-        macro("HgcCpValWorseThanOrigSplits", sum(v > o for v, o in zip(dev_val, dev_orig)), "{:d}")
         targets = [t for s in order for t in vs[s]["per_target"].values()]
         macro("HgcCpValTargets", len(targets), "{:d}")
         macro("HgcCpValUnbounded", sum(not np.isfinite(t["half_width"]) for t in targets), "{:d}")
@@ -942,14 +761,13 @@ def main():
                 cov = {d: {"own": hier["per_target"][d]["cov_own_quantile"],
                            "hierarchical": hier["per_target"][d]["cov_eb_shrunk"],
                            "prior_only": hier["per_target"][d]["cov_prior_only"],
-                           "others_pooled": hier["per_target"][d]["cov_cross_source_pooled"],
-                           "hgc_cp": hgc[d]["real_target_test_coverage"]} for d in four}
+                           "others_pooled": hier["per_target"][d]["cov_cross_source_pooled"]} for d in four}
             else:
                 cov = {d: rep["per_split"][s]["per_dataset"][d] for d in four}
             for d in four:
                 cov[d] = dict(cov[d], hgc_cp_val=vs[s]["per_target"][d]["coverage"])
             per_split.append({m: float(np.mean([abs(cov[d][m] - 0.9) for d in four])) * 100
-                              for m in ("own", "hierarchical", "prior_only", "others_pooled", "hgc_cp", "hgc_cp_val")})
+                              for m in ("own", "hierarchical", "prior_only", "others_pooled", "hgc_cp_val")})
         for k, m in (("Own", "own"), ("Hier", "hierarchical"), ("HgcCpVal", "hgc_cp_val")):
             macro(f"FourDs{k}MinDev", min(p[m] for p in per_split), "{:.2f}")
             macro(f"FourDs{k}MaxDev", max(p[m] for p in per_split), "{:.2f}")
@@ -1036,18 +854,14 @@ def main():
     else:
         macro("FieldVehiclesTotal", None)
 
-    fallback = registry["sections"]["nasa_fallback_splits"]
-    macro("NasaFallbackSplits", len(fallback) if fallback != UNVERIFIED else None, "{:d}")
-
     if data_layer:
-        recon_detail = data_layer["checks"]["cell_reconciliation_339_vs_337"]["detail"]
+        recon_detail = data_layer["checks"]["cell_reconciliation"]["detail"]
         # Match each count by its label: a bare r"=(\d+)" also matches the "1" in ">=1 window".
         cells_loaded = int(re.search(r"cells loaded[^=]*=(\d+)", recon_detail).group(1))
         cells_with_windows = int(re.search(r"cells contributing >=1 window=(\d+)", recon_detail).group(1))
         macro("TotalCellsLoaded", cells_loaded, "{:d}")
         macro("CellsWithWindows", cells_with_windows, "{:d}")
-        ascending_detail = data_layer["checks"]["windows_cycle_ascending_within_window"]["detail"]
-        total_test_windows = int(re.search(r"of (\d+) test windows", ascending_detail).group(1))
+        total_test_windows = int(re.match(r"(\d+) windows", data_layer["checks"]["windows_consecutive_test"]["detail"]).group(1))
         macro("TotalTestWindows", total_test_windows, "{:,d}")
     else:
         macro("TotalCellsLoaded", None)
@@ -1062,16 +876,6 @@ def main():
         macro(f"TestCells{d}", dc["test_cells"][d] if have else None, "{:d}")
         macro(f"TestWindows{d}", dc["test_windows"][d] if have else None, "{:,}")
 
-    if xjtu_bridge:
-        n_sat, n_other = xjtu_bridge["n_sim_satellite"], xjtu_bridge["n_other_47_cells"]
-        n_bridging_total = (n_sat * xjtu_bridge["frac_bridging_sim_satellite"]
-                             + n_other * xjtu_bridge["frac_bridging_other_47_cells"])
-        macro("XjtuBridgingFraction", 100 * n_bridging_total / (n_sat + n_other), "{:.1f}")
-        macro("XjtuBridgingWindowCount", int(round(n_bridging_total)), "{:d}")
-    else:
-        macro("XjtuBridgingFraction", None)
-        macro("XjtuBridgingWindowCount", None)
-
     pred_ci = registry["sections"]["predictor_consistent_coverage"]
     if pred_ci != UNVERIFIED:
         for d in ("XJTU", "CALCE"):
@@ -1083,50 +887,9 @@ def main():
             macro(f"PredCI{d}CellLow", clo * 100, "{:.1f}")
             macro(f"PredCI{d}CellHigh", chi * 100, "{:.1f}")
             macro(f"PredCI{d}WidthRatio", (chi - clo) / (whi - wlo), "{:.1f}")
-        # Pooling in real SOH units instead of per-dataset z-units: the alternative meaning of
-        # "pooled" (see predictor_consistent_recalibration.py).
+        # Pooled calibration in physical SOH units (see predictor_consistent_recalibration.py).
         for d, v in pred_ci["per_dataset"].items():
             macro(f"PooledRealCoverage{d}", v["cov_pooled_real"] * 100, "{:.1f}")
-
-    xjtu_sens = registry["sections"]["xjtu_bridging_sensitivity"]
-    if xjtu_sens != UNVERIFIED:
-        bridge, clean, allx = (xjtu_sens["bridging_windows_only"], xjtu_sens["clean_windows_only"],
-                                xjtu_sens["all_xjtu"])
-        macro("XjtuBridgingRMSERatio", bridge["rmse_z"] / clean["rmse_z"], "{:.1f}")
-        macro("XjtuBridgingMAEShiftPercent", 100 * (allx["mae_z"] - clean["mae_z"]) / clean["mae_z"], "{:.1f}")
-        macro("XjtuBridgingCoverage", bridge["coverage"] * 100, "{:.1f}")
-        macro("XjtuCleanCoverage", clean["coverage"] * 100, "{:.1f}")
-
-    wx = registry["sections"]["wilcoxon"]
-    if wx != UNVERIFIED:
-        dl = wx["dataset_level"]
-        macro("WilcoxonN", dl["n"], "{:d}")
-        macro("WilcoxonGroupwiseCloser", dl["groupwise_closer"], "{:d}")
-        macro("WilcoxonP", dl["p_one_sided_exact"], "{:.4f}")
-        macro("WilcoxonPMin", dl["p_min_attainable"], "{:.4f}")
-        macro("WilcoxonNArch", len(wx["architectures"]), "{:d}")
-        macro("WilcoxonPairN", wx["pair_level_not_independent"]["n"], "{:d}")
-
-    rw = registry["sections"]["rwth_corrections"]
-    if rw != UNVERIFIED:
-        macro("RwthRowsRaw", rw["rows_raw"], "{:,}")
-        macro("RwthDropFirstRows", rw["rows_removed_by_drop_first_alone"], "{:,}")
-        macro("RwthDropFirstPct", 100 * rw["rows_removed_by_drop_first_alone"] / rw["rows_raw"], "{:.2f}")
-        macro("RwthOutlierRows", rw["rows_removed_by_outlier_fix_alone"], "{:,}")
-        macro("RwthOutlierPct", 100 * rw["rows_removed_by_outlier_fix_alone"] / rw["rows_raw"], "{:.2f}")
-        macro("RwthBothRows", rw["rows_removed_by_both_combined"], "{:,}")
-        macro("RwthBothPct", rw["pct_removed_by_both_combined"], "{:.2f}")
-    cc = registry["sections"]["calce_corrections"]
-    if cc != UNVERIFIED:
-        macro("CalceCells", cc["n_cells"], "{:d}")
-        macro("CalceRows", cc["total_rows"], "{:,}")
-        macro("CalceCumulativeFiles", cc["cumulative_files"], "{:d}")
-        macro("CalceRawFiles", dc["calce_raw_files"] if dc != UNVERIFIED else None, "{:d}")
-        macro("CalceDropPct", 100 * (cc["total_rows"] - cc["rows_after_drop"]) / cc["total_rows"], "{:.2f}")
-        macro("CalceSohKeepMin", cc["soh_keep_pct_min"], "{:.1f}")
-        macro("CalceSohKeepMax", cc["soh_keep_pct_max"], "{:.1f}")
-        macro("CalceMedianStepMin", cc["median_step_min"], "{:.4f}")
-        macro("CalceMedianStepMax", cc["median_step_max"], "{:.4f}")
 
     det = registry["sections"]["deterministic_predictor"]
     if det != UNVERIFIED:
@@ -1187,6 +950,8 @@ def main():
         cpu = re.sub(r"\(R\)|\(TM\)|CPU|@.*$", "", deploy["hardware"]["cpu"])
         macro("DeployCpuName", " ".join(cpu.split()))
         macro("DeployGpuName", deploy["hardware"]["gpu"])
+
+    registry_revision.add(macro, load, registry, UNVERIFIED)
 
     with open(os.path.join("paper", "numbers.tex"), "w") as fh:
         fh.write("\n".join(lines) + "\n")

@@ -1,0 +1,22 @@
+{
+ "written_utc": "2026-12-02T14:43:59+00:00",
+ "status": "written before the dataset was downloaded or opened",
+ "dataset": "Zhu et al. 2022, Nat. Commun. 13:2261, Zenodo 10.5281/zenodo.6405084 (CC-BY-4.0): NCA, NCM, NCM+NCA 18650 cells at 25/35/45 C",
+ "frozen_rule_file_sha256": "58e90aec0370c8f624a93881b5b9d28c7b3c3eb58716dcba2f8c4a28d84bcf6a",
+ "frozen_rule_digest_in_file": "f44e1816e2e771ee9da7425b287abdc870e148085d1fc8f9d427ae498b7093df",
+ "model": "main laboratory network (outputs/conformal_groupwise_model.pt), not retrained, common SOH standardization of the training cells",
+ "capacity": "discharge capacity of each full cycle as recorded by the cycler; SOH = capacity / median of the cell's first three cycles; a cycle is kept only by physical rules fixed in the loader before any model is applied",
+ "protocol": "identical to external_validation.py: 20 random halves of the cells (calibration / test) for own and pooled; frozen rule without and with margin; guarded start + online tracking (online_calibration.run_cell, eta 0.1) on every test cell; noise from each cell's own input windows",
+ "reported_whatever_the_outcome": [
+  "coverage and width of free, guarded, pooled, own",
+  "protocol coverage",
+  "law prediction error",
+  "per chemistry and temperature group"
+ ],
+ "amendments": [
+  {
+   "written_utc": "2026-12-02T15:09:05+00:00",
+   "what": "The first run kept the reference cycles that the Tongji protocol inserts every 50 cycles (a discharge at a different current, or a partial discharge from a low state of charge). They are not the cell's repeated condition, which the paper's cycle-selection rule (Section 3.1) excludes for every training dataset; the loader had implemented only the cut-off rule. The loader now also requires the discharge current to be within 5% of the cell's median and the discharge to start within 0.05 V of the cell's median starting voltage. The frozen rule, margin, model, and protocol are unchanged. The first run's results are kept (outputs/external_validation_tongji_firstrun.json) and reported. Rules for a continuous discharge (duration at most 1.1 x capacity / current) and for the charge balance of the cycle (discharge / charge capacity 0.95-1.02) were added at the same time, because the protocol also inserts discharges interrupted by long rests every 100 cycles in some cells, which the two rules above do not catch."
+  }
+ ]
+}
