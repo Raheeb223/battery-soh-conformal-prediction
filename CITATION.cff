@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "If you use this code, please cite it as below."
-title: "Cross-Population Transfer of Lithium-Ion Battery State-of-Health Prediction Intervals: Error-Scale Diagnosis and Label-Free Initialization"
+title: "Cross-Population Transfer of One-Step-Ahead Battery Capacity Forecast Intervals: Error-Scale Diagnosis and a Label-Free Start"
 type: software
 authors:
   - given-names: "Raheeb"

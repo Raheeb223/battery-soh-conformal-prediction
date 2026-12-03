@@ -45,6 +45,8 @@ def add_external(macro, xv, P):
     macro(P + "FreeWOwn", s["label_free"]["width_over_own"], "{:.2f}")
     macro(P + "PoolWOwn", s["pooled"]["width_over_own"], "{:.1f}")
     macro(P + "GuardWOwn", s["guarded"]["width"] / s["own"]["width"], "{:.2f}")
+    for k, tag in (("label_free", "Free"), ("guarded", "Guard"), ("pooled", "Pool")):
+        macro(f"{P}{tag}ISOwn", s[k]["interval_score"] / s["own"]["interval_score"], "{:.2f}")
     macro(P + "MitCov", s["per_source"]["MIT"], "{:.1f}")
     L = s["law"]
     macro(P + "LawN", L["n"], "{:d}")
@@ -937,6 +939,97 @@ def add(macro, load, registry, missing):
             macro(P + "First", v["first"], "{:.1f}")
             macro(P + "ISRel", v["is_over_own"], "{:.2f}")
             macro(P + "WOwn", v["width_over_own"], "{:.2f}")
+
+    fv = section("review_round5", load("review_round5.json"))
+    if fv:
+        D = fv["diagnostic"]
+        macro("FvN", D["n"], "{:d}")
+        macro("FvNGroups", D["n_groups"], "{:d}")
+        macro("FvNUnder", D["n_under80"], "{:d}")
+        macro("FvRatioErrMed", D["ratio_error"]["median_factor"], "{:.2f}")
+        macro("FvRatioErrPninety", D["ratio_error"]["p90_factor"], "{:.2f}")
+        KN = {"dataset": "Dataset", "condition": "Condition", "field": "Field", "unseen": "Unseen"}
+        for k, K in KN.items():
+            v = D["median_by_kind"][k]
+            macro(f"FvKind{K}N", v["n"], "{:d}")
+            for a, A in (("median", "Median"), ("q25", "QLo"), ("q75", "QHi"), ("below80", "Below"),
+                         ("above95", "Above")):
+                macro(f"FvKind{K}{A}", v[a], "{:.1f}" if A in ("Median", "QLo", "QHi") else "{:.0f}")
+        PN = {"G": "G", "nominal": "Nom", "half_normal": "Hn", "laplace": "Lap", "logistic_cv": "Log",
+              "isotonic_cv": "Iso"}
+        for nm, NM in (("oracle", "Or"), ("realistic", "Re")):
+            for p, P in PN.items():
+                v = D[nm][p]
+                macro(f"Fv{NM}{P}MaeUnsat", v["mae_unsat"], "{:.1f}")
+                macro(f"Fv{NM}{P}WithinTen", v["within10_unsat"], "{:.0f}")
+                macro(f"Fv{NM}{P}Rsq", 100 * v["r2_all"], "{:.0f}")
+                for f, Fl in (("fixed80", "Fix"), ("cv_youden", "Cv")):
+                    macro(f"Fv{NM}{P}Sens{Fl}", v["flag"][f]["sensitivity"], "{:.0f}")
+                    macro(f"Fv{NM}{P}Spec{Fl}", v["flag"][f]["specificity"], "{:.0f}")
+        macro("FvReGMaeLo", D["realistic"]["G"]["mae_unsat_ci"][0], "{:.1f}")
+        macro("FvReGMaeHi", D["realistic"]["G"]["mae_unsat_ci"][1], "{:.1f}")
+        M = fv["margin"]
+        macro("FvMarginK", M["K"], "{:d}")
+        macro("FvMarginProb", 100 * M["exceed_prob_max_of_K"], "{:.0f}")
+        for d in ("HUST", "Tongji"):
+            macro(f"Fv{d}F", M[d]["F"], "{:.2f}")
+            macro(f"Fv{d}PiNinety", M[d]["pi90"], "{:.2f}")
+            macro(f"Fv{d}PiNinetyFive", M[d]["pi95"], "{:.2f}")
+        SN = {"pooled": "Pool", "balanced": "Bal", "balanced_margin": "BalMargin", "p75": "PSf",
+              "normalized": "Norm", "protocol": "Rough"}
+        MN = {"fixed": "Fix", "update": "Up"}
+        L = fv["laboratory"]
+        for s, S in SN.items():
+            for md, MD in MN.items():
+                v = L["summary"][f"{s}|{md}"]
+                t = f"FvLab{S}{MD}"
+                macro(t + "Cov", v["coverage"], "{:.1f}")
+                macro(t + "Min", v["min"], "{:.1f}")
+                macro(t + "NinetyN", v["n_at_least_90"], "{:d}")
+                macro(t + "First", v["first"], "{:.1f}")
+                macro(t + "ISRel", v["is_over_own"], "{:.2f}")
+                macro(t + "WOwn", v["width_over_own"], "{:.2f}")
+                pr = [L["per_dataset"][d][f"{s}|{md}"]["is_over_own"] for d in L["per_dataset"]]
+                macro(t + "ISRelMin", min(pr), "{:.2f}")
+                macro(t + "ISRelMax", max(pr), "{:.2f}")
+                for d in L["per_dataset"]:
+                    macro(f"FvLab{d}{S}{MD}Cov", L["per_dataset"][d][f"{s}|{md}"]["coverage"], "{:.1f}")
+        macro("FvBalMarginFactorMin", min(L["balanced_margin_factor"].values()), "{:.1f}")
+        macro("FvBalMarginFactorMax", max(L["balanced_margin_factor"].values()), "{:.1f}")
+        CN = {"protocol|update": "Rough", "pooled|update": "Pool", "balanced|update": "Bal",
+              "balanced_margin|update": "BalMargin", "p75|update": "PSf", "normalized|update": "Norm",
+              "protocol|fixed": "RoughFix", "pooled|fixed": "PoolFix"}
+        for k, K in CN.items():
+            if k not in L["cells"]:
+                continue
+            v = L["cells"][k]
+            t = f"FvCell{K}"
+            macro(t + "MeanLo", v["mean"]["lo"], "{:.1f}")
+            macro(t + "MeanHi", v["mean"]["hi"], "{:.1f}")
+            macro(t + "MinLo", v["min"]["lo"], "{:.1f}")
+            macro(t + "MinHi", v["min"]["hi"], "{:.1f}")
+            macro(t + "Weighted", v["cell_weighted_mean"], "{:.1f}")
+            macro(t + "Worst", v["cell_min"], "{:.1f}")
+            macro(t + "Below", v["cells_below80"], "{:d}")
+            for d, x in v["per_dataset"].items():
+                macro(f"{t}{d}Lo", x["lo"], "{:.1f}")
+                macro(f"{t}{d}Hi", x["hi"], "{:.1f}")
+                macro(f"{t}{d}Weighted", x["cell_weighted"], "{:.1f}")
+                macro(f"{t}{d}Worst", x["cell_min"], "{:.1f}")
+                macro(f"{t}{d}Cells", x["n_cells"], "{:d}")
+        worst = min(L["cells"]["protocol|update"]["per_dataset"].items(), key=lambda kv: kv[1]["cell_min"])
+        macro("FvCellRoughWorstName", worst[0], "{}")
+        for d, e in fv["external"].items():
+            for s, S in SN.items():
+                for md, MD in MN.items():
+                    v = e[f"{s}|{md}"]
+                    t = f"Fv{d}{S}{MD}"
+                    macro(t + "Cov", v["coverage"], "{:.1f}")
+                    macro(t + "Lo", v["lo"], "{:.1f}")
+                    macro(t + "Hi", v["hi"], "{:.1f}")
+                    macro(t + "ISRel", v["is_over_own"], "{:.2f}")
+        for t, T in (("derate_85", "Derate"), ("replace_80", "Replace")):
+            macro(f"FvDec{T}BreakEven", fv["decisions"][t]["break_even_protocol_vs_pooled_update"], "{:.1f}")
 
     hl = section("horizon_lodo_calibration", load("horizon_lodo_calibration.json"))
     if hl:

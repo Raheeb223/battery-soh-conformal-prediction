@@ -102,3 +102,11 @@ these changes; no number from an earlier version is reused.
   gives both starts, the fleet table the protocol rows with vehicle-bootstrap intervals, and the protocol
   flowchart is back in the main text. New registry values: absolute interval scores of the first-window
   external rows and of the fleet protocol, and the per-dataset range of the laboratory interval-score ratio.
+- Fifth review round. The main text is shortened to a summary of the results (the full methods and results
+  moved to the supplement) and the title narrowed to one-step-ahead capacity forecasts. New analyses
+  (`review_round5.py`): the scale ratio with the target's scale estimated from its roughness, against
+  half-normal, Laplace, logistic and isotonic baselines held out by population, with a cross-validated flag
+  threshold; the margin as a prediction bound; balanced, percentile and normalized label-free starts;
+  whole-cell bootstrap intervals and cell-weighted coverage; a cost sweep for the threshold decisions; and
+  coverage by kind of transfer. The external rows of `review_round3.json` gain bootstrap intervals
+  (`review_round3_external.py`).

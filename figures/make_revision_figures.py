@@ -410,6 +410,92 @@ def relation_accuracy(out):
     save(fig, out, "relation_accuracy")
 
 
+def diagnostic(out):
+    """(a) measured coverage against the realistic ratio q_source / q_hat_target, with the curve G; (b) coverage
+    predicted from that ratio against measured; (c) cumulative error on unsaturated transfers: G with the
+    true target quantile, G with the roughness estimate, and assuming the nominal 90%."""
+    D = output("review_round5")["diagnostic"]
+    pts = D["points"]
+    rh = np.array([q["rho_hat"] for q in pts])
+    y = np.array([q["coverage"] for q in pts])
+    pr = np.array([q["pred_realistic"] for q in pts])
+    po = np.array([q["pred_oracle"] for q in pts])
+    uns = (y > 1) & (y < 99)
+    fig, (a, b, c) = plt.subplots(1, 3, figsize=(TEXT_WIDTH, 2.35), gridspec_kw={"width_ratios": [1.1, 1, 1]})
+    a.plot(rh[~uns], y[~uns], "o", markersize=2.0, markerfacecolor="white", markeredgecolor=MID,
+           markeredgewidth=0.5, linestyle="none", label="saturated", zorder=2)
+    a.plot(rh[uns], y[uns], "o", markersize=2.0, color=INK, linestyle="none", label="unsaturated", zorder=3)
+    a.plot(D["curve"]["x"], D["curve"]["G"], color=INK, linewidth=1.2, zorder=4, label="$G$")
+    a.axhline(90, color=INK, linestyle=(0, (4, 2)), linewidth=0.6)
+    a.set_xscale("log")
+    a.set_xlim(0.003, 300)
+    a.xaxis.set_major_locator(FixedLocator([0.01, 0.1, 1, 10, 100]))
+    a.xaxis.set_major_formatter(FuncFormatter(plain))
+    a.xaxis.set_minor_locator(NullLocator())
+    coverage_axis(a, 0, 20)
+    a.set_xlabel(r"$q_\mathrm{source}/\hat q_\mathrm{target}$ (roughness)")
+    a.set_ylabel("Measured coverage (%)")
+    a.set_title("(a) Realistic ratio", loc="left", pad=4)
+    a.legend(loc="lower right", fontsize=5.6, handletextpad=0.3, borderaxespad=0.2, labelspacing=0.25)
+    g = np.linspace(0, 100, 2)
+    b.fill_between(g, g - 10, g + 10, color=LIGHT, linewidth=0, zorder=0)
+    b.plot(g, g, color=INK, linewidth=0.8, zorder=1)
+    b.plot(pr[~uns], y[~uns], "o", markersize=2.0, markerfacecolor="white", markeredgecolor=MID,
+           markeredgewidth=0.5, linestyle="none", zorder=2)
+    b.plot(pr[uns], y[uns], "o", markersize=2.0, color=INK, linestyle="none", zorder=3)
+    for ax_line in (b.axhline, b.axvline):
+        ax_line(80, color=INK, linestyle=":", linewidth=0.6)
+    b.set_xlim(-2, 102)
+    b.set_ylim(-2, 102)
+    b.set_aspect("equal")
+    b.set_xlabel("Predicted from realistic ratio (%)")
+    b.set_ylabel("Measured coverage (%)")
+    b.set_title("(b) Predicted against measured", loc="left", pad=4)
+    k = np.arange(1, uns.sum() + 1) / uns.sum() * 100
+    for v, lab, ls, col in ((po, "$G$, true target quantile", "-", INK),
+                            (pr, "$G$, roughness estimate", (0, (5, 1.5)), INK),
+                            (np.full(len(y), 90.0), "assume nominal 90%", (0, (2, 1.5)), MID)):
+        c.step(np.sort(np.abs(y - v)[uns]), k, where="post", color=col, linestyle=ls, linewidth=1.0, label=lab)
+    c.axvline(10, color=INK, linestyle=":", linewidth=0.6)
+    c.set_xscale("log")
+    c.set_xlim(0.1, 100)
+    c.xaxis.set_major_locator(FixedLocator([0.1, 1, 10, 100]))
+    c.xaxis.set_major_formatter(FuncFormatter(plain))
+    c.xaxis.set_minor_locator(NullLocator())
+    coverage_axis(c, 0, 20)
+    c.set_xlabel("Absolute error (points)")
+    c.set_ylabel("Unsaturated transfers (%)")
+    c.set_title(f"(c) Error, {int(uns.sum())} unsaturated", loc="left", pad=4)
+    c.legend(loc="upper left", fontsize=5.4, handlelength=1.8, borderaxespad=0.2, labelspacing=0.25)
+    fig.subplots_adjust(wspace=0.42, left=0.07, right=0.99, bottom=0.2)
+    save(fig, out, "diagnostic")
+
+
+def decision_cost(out):
+    """Expected cost per cell, r x (share of cells acted on late) + (share of service given up), against r."""
+    D = output("review_round5")["decisions"]
+    r = np.array(D["ratios"])
+    names = {"pooled_fixed": ("pooled, fixed", MID, (0, (2, 1.5))), "pooled_track": ("pooled start, online", MID, "-"),
+             "noise_fixed": ("roughness start, fixed", INK, (0, (2, 1.5))),
+             "noise_track": ("roughness start, online", INK, "-"), "own_cells": ("own cells", DARK, (0, (5, 1.5)))}
+    fig, axes = plt.subplots(1, 2, figsize=(TEXT_WIDTH, 2.4))
+    for ax, (t, title) in zip(axes, (("derate_85", "(a) Derating, 85%"), ("replace_80", "(b) Replacement, 80%"))):
+        for m, (lab, col, ls) in names.items():
+            ax.plot(r, D[t]["cost"][m], color=col, linestyle=ls, linewidth=1.0, label=lab)
+        be = D[t]["break_even_protocol_vs_pooled_update"]
+        if be:
+            ax.axvline(be, color=INK, linestyle=":", linewidth=0.6)
+        ax.set_xscale("log")
+        ax.set_yscale("log")
+        ax.xaxis.set_major_formatter(FuncFormatter(plain))
+        ax.set_xlabel("Cost ratio $r$ (late action : lost service)")
+        ax.set_ylabel("Expected cost per cell")
+        ax.set_title(title, loc="left", pad=4)
+    axes[0].legend(loc="upper left", fontsize=5.6, handlelength=1.8, borderaxespad=0.2, labelspacing=0.25)
+    fig.subplots_adjust(wspace=0.3, left=0.08, right=0.99, bottom=0.2)
+    save(fig, out, "decision_cost")
+
+
 def frontier(out):
     """Mean and worst-dataset coverage against the interval score over own cells, seven datasets left out."""
     fr = output("review_round3")["laboratory"]["frontier"]
@@ -459,5 +545,5 @@ if __name__ == "__main__":
     setup()
     o = output_dir()
     for f in (study_design, coverage_ci, transfer_matrix, scale_law, gap_decomposition, recovery, protocol, label_free,
-              relation_accuracy, frontier):
+              relation_accuracy, frontier, diagnostic, decision_cost):
         f(o)

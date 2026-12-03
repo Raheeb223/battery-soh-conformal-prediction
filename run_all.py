@@ -95,6 +95,8 @@ STEPS = [
      os.path.join(config.OUTPUT_DIR, "lodo_horizon50_CALCE.npz")),
     ("horizon_lodo_calibration", [sys.executable, "horizon_lodo_calibration.py"],
      os.path.join(config.OUTPUT_DIR, "horizon_lodo_calibration.json")),
+    ("review_round5", [sys.executable, "review_round5.py"],
+     os.path.join(config.OUTPUT_DIR, "review_round5.json")),
     ("results_registry", [sys.executable, "make_results_registry.py"],
      None),  # always safe/cheap to rerun -- just aggregates existing JSON
 ]

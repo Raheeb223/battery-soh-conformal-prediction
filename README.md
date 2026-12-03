@@ -1,4 +1,4 @@
-# Cross-Population Transfer of Lithium-Ion Battery State-of-Health Prediction Intervals: Error-Scale Diagnosis and Label-Free Initialization
+# Cross-Population Transfer of One-Step-Ahead Battery Capacity Forecast Intervals: Error-Scale Diagnosis and a Label-Free Start
 
 [![checks](https://github.com/Raheeb223/battery-soh-conformal-prediction/actions/workflows/checks.yml/badge.svg)](https://github.com/Raheeb223/battery-soh-conformal-prediction/actions/workflows/checks.yml)
 [![Python 3.10](https://img.shields.io/badge/python-3.10-blue.svg)](requirements.txt)
@@ -134,6 +134,7 @@ the files can run. The archive's SHA-256 is checked against the value published 
 | How: external tests | HUST and Tongji, rule fixed beforehand | `hust_loader.py`, `tongji_loader.py`, `external_validation.py` | `external_validation.json`, `external_validation_tongji.json`, `external2_plan.json` |
 | Consequences: derating and replacement | missed, late, and early actions at 85% and 80% SOH | `decision_consequences.py` | `decision_consequences.json` |
 | Scope: per-population error | error of the relation on each of 11 populations | `law_new_population.py` | `law_new_population.json` |
+| Realistic diagnostic, other label-free starts, cell-level intervals, decision costs | scale ratio with the target scale estimated from roughness; balanced, percentile and normalized starts | `review_round5.py` | `review_round5.json` |
 | Ablation, frontier, circularity checks, relation as a diagnostic, fleet intervals | protocol built one part at a time; start and step settings; roughness without the last step | `review_round3.py` | `review_round3.json` |
 | Longer horizons, predictor left out | horizons 10 and 50, models trained without the target | `lodo_horizon.py`, `horizon_lodo_calibration.py` | `horizon_lodo_calibration.json` |
 | Review checks: baselines, fleet protocol, one-sided decisions, per-cell coverage, logistic comparison | normalized and weighted conformal, ACI and own history from the roughness start, calibrated persistence | `review_baselines.py` | `review_baselines.json` |

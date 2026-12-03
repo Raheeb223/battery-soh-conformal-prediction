@@ -1,0 +1,87 @@
+{
+"ratio_error": {
+"median_factor": 1.4099637864408625,
+"p90_factor": 2.3661809109661984,
+"mean_factor": 1.551141791799843
+},
+"median_by_kind": {
+"condition": {
+"n": 64,
+"median": 90.79763335366073,
+"q25": 81.06997472804493,
+"q75": 95.45852540692916,
+"below80": 20.3125,
+"above95": 31.25
+},
+"dataset": {
+"n": 210,
+"median": 90.0888844857325,
+"q25": 42.2442828677976,
+"q75": 99.56398469389725,
+"below80": 42.857142857142854,
+"above95": 46.19047619047619
+},
+"field": {
+"n": 38,
+"median": 90.53566468807894,
+"q25": 75.38930509917999,
+"q75": 97.7788880770201,
+"below80": 26.31578947368421,
+"above95": 28.947368421052634
+},
+"unseen": {
+"n": 21,
+"median": 48.275862068965516,
+"q25": 11.842105263157894,
+"q75": 82.61050380228137,
+"below80": 66.66666666666666,
+"above95": 14.285714285714285
+}
+}
+}
+oracle {'G': (9.2, 68, 0.85, {'sensitivity': 96.8503937007874, 'specificity': 91.74757281553399}, {'sensitivity': 96.06299212598425, 'specificity': 91.74757281553399}), 'nominal': (28.6, 49, -0.28, {'sensitivity': 0.0, 'specificity': 100.0}, {'sensitivity': 0.0, 'specificity': 100.0}), 'half_normal': (13.8, 56, 0.69, {'sensitivity': 97.63779527559055, 'specificity': 84.9514563106796}, {'sensitivity': 95.2755905511811, 'specificity': 92.23300970873787}), 'laplace': (10.9, 64, 0.79, {'sensitivity': 97.63779527559055, 'specificity': 89.80582524271846}, {'sensitivity': 95.2755905511811, 'specificity': 92.23300970873787}), 'logistic_cv': (10.8, 65, 0.82, {'sensitivity': 96.8503937007874, 'specificity': 90.77669902912622}, {'sensitivity': 96.8503937007874, 'specificity': 92.23300970873787}), 'isotonic_cv': (9.7, 67, 0.83, {'sensitivity': 91.33858267716536, 'specificity': 93.68932038834951}, {'sensitivity': 93.7007874015748, 'specificity': 92.23300970873787})}
+realistic {'G': (11.6, 56, 0.8, {'sensitivity': 88.18897637795276, 'specificity': 92.23300970873787}, {'sensitivity': 81.88976377952756, 'specificity': 92.71844660194175}), 'nominal': (28.6, 49, -0.28, {'sensitivity': 0.0, 'specificity': 100.0}, {'sensitivity': 0.0, 'specificity': 100.0}), 'half_normal': (16.1, 49, 0.61, {'sensitivity': 90.5511811023622, 'specificity': 88.3495145631068}, {'sensitivity': 84.25196850393701, 'specificity': 93.68932038834951}), 'laplace': (13.4, 55, 0.72, {'sensitivity': 89.76377952755905, 'specificity': 91.74757281553399}, {'sensitivity': 82.67716535433071, 'specificity': 93.68932038834951}), 'logistic_cv': (12.4, 58, 0.77, {'sensitivity': 88.18897637795276, 'specificity': 92.23300970873787}, {'sensitivity': 79.52755905511812, 'specificity': 92.71844660194175}), 'isotonic_cv': (12.2, 54, 0.78, {'sensitivity': 87.4015748031496, 'specificity': 94.66019417475728}, {'sensitivity': 88.9763779527559, 'specificity': 91.74757281553399})}
+margin {'K': 9, 'exceed_prob_max_of_K': 0.1, 'frozen_margin': 2.3661809109661984, 'loo_exceed': {'pi90': 0, 'pi95': 0, 'max_loo_margin': 0}, 'HUST': {'F': 2.5948695746523396, 'pi90': 2.3224244265445644, 'pi95': 3.090257130539112, 'below_fitted_range': True}, 'Tongji': {'F': 0.6916999771249611, 'pi90': 2.1232111490656522, 'pi95': 2.7405821721119086, 'below_fitted_range': False}}
+HUST {'pooled|fixed': (100.0, 3.45), 'pooled|update': (91.2, 1.08), 'balanced|fixed': (100.0, 5.87), 'balanced|update': (92.3, 1.46), 'balanced_margin|fixed': (100.0, 155.26), 'balanced_margin|update': (100.0, 144.53), 'p75|fixed': (100.0, 34.43), 'p75|update': (100.0, 23.7), 'normalized|fixed': (98.7, 2.07), 'normalized|update': (90.5, 1.0), 'protocol|fixed': (100.0, 3.21), 'protocol|update': (91.1, 1.12)}
+Tongji {'pooled|fixed': (99.3, 2.1), 'pooled|update': (93.9, 1.18), 'balanced|fixed': (99.6, 3.34), 'balanced|update': (95.5, 1.78), 'balanced_margin|fixed': (100.0, 83.63), 'balanced_margin|update': (100.0, 78.93), 'p75|fixed': (100.0, 18.57), 'p75|update': (99.3, 14.87), 'normalized|fixed': (99.4, 2.39), 'normalized|update': (94.4, 1.28), 'protocol|fixed': (99.6, 3.83), 'protocol|update': (96.6, 2.11)}
+[round5] transfer_BIT_seed42.npz
+[round5] transfer_BIT_seed43.npz
+[round5] transfer_BIT_seed44.npz
+[round5] transfer_CALCE_seed42.npz
+[round5] transfer_CALCE_seed43.npz
+[round5] transfer_CALCE_seed44.npz
+[round5] transfer_MIT_seed42.npz
+[round5] transfer_MIT_seed43.npz
+[round5] transfer_MIT_seed44.npz
+[round5] transfer_NASA_seed42.npz
+[round5] transfer_NASA_seed43.npz
+[round5] transfer_NASA_seed44.npz
+[round5] transfer_Oxford_seed42.npz
+[round5] transfer_Oxford_seed43.npz
+[round5] transfer_Oxford_seed44.npz
+[round5] transfer_RWTH_seed42.npz
+[round5] transfer_RWTH_seed43.npz
+[round5] transfer_RWTH_seed44.npz
+[round5] transfer_XJTU_seed42.npz
+[round5] transfer_XJTU_seed43.npz
+[round5] transfer_XJTU_seed44.npz
+lab pooled|fixed {'coverage': 50.57, 'min': 11.67, 'max': 99.18, 'n_at_least_90': 1, 'first': 48.79, 'is_over_own': 1.45, 'width_over_own': 0.18}
+lab pooled|update {'coverage': 85.27, 'min': 76.79, 'max': 92.79, 'n_at_least_90': 2, 'first': 72.49, 'is_over_own': 0.93, 'width_over_own': 1.07}
+lab balanced|fixed {'coverage': 73.1, 'min': 26.28, 'max': 99.79, 'n_at_least_90': 4, 'first': 74.28, 'is_over_own': 1.91, 'width_over_own': 0.74}
+lab balanced|update {'coverage': 90.62, 'min': 79.99, 'max': 99.0, 'n_at_least_90': 4, 'first': 86.52, 'is_over_own': 1.18, 'width_over_own': 1.62}
+lab balanced_margin|fixed {'coverage': 93.94, 'min': 63.52, 'max': 99.99, 'n_at_least_90': 6, 'first': 94.53, 'is_over_own': 6.49, 'width_over_own': 10.97}
+lab balanced_margin|update {'coverage': 95.0, 'min': 84.87, 'max': 99.97, 'n_at_least_90': 6, 'first': 96.09, 'is_over_own': 4.46, 'width_over_own': 9.18}
+lab p75|fixed {'coverage': 86.1, 'min': 42.66, 'max': 99.97, 'n_at_least_90': 5, 'first': 86.15, 'is_over_own': 2.68, 'width_over_own': 2.31}
+lab p75|update {'coverage': 92.69, 'min': 81.5, 'max': 99.84, 'n_at_least_90': 5, 'first': 92.38, 'is_over_own': 1.82, 'width_over_own': 2.93}
+lab normalized|fixed {'coverage': 82.87, 'min': 63.27, 'max': 95.35, 'n_at_least_90': 2, 'first': 85.01, 'is_over_own': 1.1, 'width_over_own': 0.89}
+lab normalized|update {'coverage': 90.46, 'min': 84.46, 'max': 97.4, 'n_at_least_90': 5, 'first': 89.73, 'is_over_own': 0.89, 'width_over_own': 1.2}
+lab protocol|fixed {'coverage': 92.93, 'min': 78.14, 'max': 99.91, 'n_at_least_90': 5, 'first': 94.89, 'is_over_own': 1.51, 'width_over_own': 2.58}
+lab protocol|update {'coverage': 93.72, 'min': 90.09, 'max': 98.51, 'n_at_least_90': 7, 'first': 96.4, 'is_over_own': 1.23, 'width_over_own': 2.19}
+cells pooled|fixed {'value': 50.57476831106427, 'lo': 48.64770565379562, 'hi': 52.24622610419439} {'value': 11.673699015471167, 'lo': 8.520862634786685, 'hi': 15.060947022972337} 49.38409512349528 0.8438818565400843 152
+cells pooled|update {'value': 85.27343173804094, 'lo': 84.40114126102172, 'hi': 85.8654589630403} {'value': 76.78737233054781, 'lo': 72.0537674885501, 'hi': 78.98894154818326} 84.1984031142498 61.66666666666667 64
+cells balanced|update {'value': 90.6199079559979, 'lo': 89.95483412961406, 'hi': 91.1255159964061} {'value': 79.9929676511955, 'lo': 78.80904242850444, 'hi': 81.27051101734645} 90.07895040168701 63.8095238095238 50
+cells balanced_margin|update {'value': 95.0039890318676, 'lo': 94.6289934334731, 'hi': 95.39921922957768} {'value': 84.86872948898265, 'lo': 83.01101734646038, 'hi': 86.88481598687295} 95.13349164612335 74.26160337552741 23
+cells p75|update {'value': 92.68858726953309, 'lo': 92.21394881275037, 'hi': 93.08240821718388} {'value': 81.50492264416314, 'lo': 80.03984997655883, 'hi': 83.09892170651663} 92.43729789034876 70.47619047619048 44
+cells normalized|update {'value': 90.45549968343336, 'lo': 89.87410793674381, 'hi': 90.93965292302714} {'value': 84.45850914205344, 'lo': 82.92311298640412, 'hi': 86.12283169245195} 90.64335994328188 75.52742616033754 18
+cells protocol|fixed {'value': 92.92894695195402, 'lo': 91.24737874096623, 'hi': 94.4111470945895} {'value': 78.13661167377964, 'lo': 67.37267190903013, 'hi': 84.51714021528971} 93.00092492130851 46.144578313253014 40
+cells protocol|update {'value': 93.71716814601895, 'lo': 93.26588106524278, 'hi': 94.18549346079854} {'value': 90.0864173938892, 'lo': 89.68588842006564, 'hi': 90.35620102632102} 94.0949751339527 81.43459915611814 0

@@ -110,6 +110,9 @@ lodo_balanced.py                              # dataset-balanced source models (
 lodo_balanced_summary.py                      # balanced against standard training
 review_baselines.py                           # normalized and weighted conformal, ACI/own history from the start, persistence,
                                               # fleet protocol, one-sided decisions, per-cell coverage, logistic comparison
+review_round5.py                              # realistic scale-ratio diagnostic with stronger baselines, margin as a
+                                              # prediction bound, other label-free starts, cell-level intervals, decision costs
+review_round3_external.py                     # refreshes the external rows of review_round3.json with bootstrap intervals
 review_round3.py                              # ablation of the protocol, coverage-width frontier, roughness without the last
                                               # step, accuracy of the relation as a diagnostic, fleet vehicle-bootstrap intervals
 lodo_horizon.py                               # predictors at horizons 10 and 50 trained without the target (GPU, about an hour)
