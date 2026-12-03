@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "If you use this code, please cite it as below."
-title: "Why Battery State-of-Health Intervals Fail to Transfer Between Cell Populations, and How to Restore Them Without Labelled Target Cells"
+title: "Cross-Population Transfer of Lithium-Ion Battery State-of-Health Prediction Intervals: Error-Scale Diagnosis and Label-Free Initialization"
 type: software
 authors:
   - given-names: "Raheeb"

@@ -4,10 +4,10 @@ Figures of the what / why / how analyses, built from outputs/*.json and results_
   study_design     the three research questions and how each is answered
   coverage_ci      WHAT: coverage per dataset with cell-bootstrap intervals, and interval score
   transfer_matrix  WHAT: coverage when calibrated on one dataset (row) and tested on another (column)
-  scale_law        WHY: coverage against the error-scale ratio; history noise against the own quantile
+  scale_law        WHY: coverage against the error-scale ratio; history roughness against the own quantile
   gap_decomposition WHY: interval-score gap of an unseen dataset split into predictor and calibration
   recovery         HOW: coverage against the number of a cell's own measurements already seen
-  label_free       HOW: half-width from history noise without target labels; online start from it
+  label_free       HOW: half-width from history roughness without target labels; online start from it
   protocol         HOW: the calibration protocol as a decision chart
 
 Run from the repository root:  python figures/make_revision_figures.py [--out DIR]
@@ -159,7 +159,7 @@ def scale_law(out):
         axis.set_major_locator(FixedLocator(ticks))
         axis.set_major_formatter(FuncFormatter(plain))
         axis.set_minor_locator(NullLocator())
-    b.set_xlabel("History noise, mean $|\\Delta$SOH$|$ (points)")
+    b.set_xlabel("History roughness, mean $|\\Delta$SOH$|$ (points)")
     b.set_ylabel("Own 90% quantile (points)")
     b.set_title("(b) What sets the scale", loc="left", pad=4)
     fig.subplots_adjust(wspace=0.33, left=0.08, right=0.98, bottom=0.17)
@@ -262,17 +262,17 @@ def study_design(out):
         face=LIGHT, size=6.9)
     cols = [("WHAT happens?", ["one quantile pooled over datasets", "a dataset unseen in training",
                                "another charging condition", "laboratory to vehicle fleet"],
-             f"A quantile calibrated elsewhere covers\n{v['SlAllMin']}–{v['SlAllMax']}% instead of 90%"),
-            ("WHY does it happen?", ["ratio of error scales (+ simulation)", "history noise sets the scale",
-                                     "when the noise stands for the error", "predictor or calibration?",
-                                     "dependent windows, few cells"],
-             f"One ratio explains {v['SlAllRsqPercent']}% of the variance;\n"
-             f"external error {v['XvLawMae']} and {v['XtLawMae']} points"),
-            ("HOW to restore it?", ["half-width from history noise", "online update from own errors",
-                                    "width against safety", "own cells: how many",
-                                    "borrowing, adapting the predictor"],
-             f"Noise start + online update:\n{v['NsNoiseTrackMin']}–{v['NsNoiseTrackMax']}% on 7 unseen datasets;\n"
-             f"{v['XvGuardTrackCov']}% and {v['XtGuardTrackCov']}% on the external ones")]
+             f"Calibrated elsewhere, a 90% interval\ncovers a median of {v['RbCovMedian']}%,\n"
+             f"interquartile range {v['RbCovQLo']}–{v['RbCovQHi']}%"),
+            ("WHY does it happen?", ["ratio of error scales (diagnostic)", "history roughness sets the scale",
+                                     "when roughness stands for the error", "predictor or calibration?"],
+             f"Scale ratio: {v['RbGRsq']}% of the variance;\n"
+             f"{v['RvRelWithinTenUnsat']}% of unsaturated transfers\nwithin 10 points (mean error {v['RbGMaeUnsat']})"),
+            ("HOW to recalibrate?", ["roughness start, with a margin", "online update from own errors",
+                                     "what each part adds, and its cost", "external tests (HUST, Tongji)"],
+             f"Start + update: {v['NsNoiseTrackMin']}–{v['NsNoiseTrackMax']}% on 7 unseen\n"
+             f"datasets at {v['RbLabProtISRel']}× the own-cell score;\n"
+             f"HUST {v['RvHUSTProtCellCov']}%, Tongji {v['RvTongjiProtCellCov']}% (first window)")]
     w = 31.6
     for i, (head, items, ans) in enumerate(cols):
         x = 0.5 + i * (w + 2.1)
@@ -299,7 +299,7 @@ def protocol(out):
     w = 31.0
     xs = [0.5, 34.5, 68.5]
     heads = ["none", "one to about nine", "about ten or more"]
-    body = ["Start each cell from its noise\nhalf-width (first 20 cycles,\nwith the margin); its first\nforecasts are then conservative",
+    body = ["Start each cell from its\nroughness half-width (first\ninput window, with the margin);\nits first forecasts are conservative",
             "Own-cell quantile, checked with\nthe budget sweep; a curve below\nthe target means cells from the\nmissing conditions are needed",
             "Own-cell quantile; with at least\nnine cells the hierarchical version\nkeeps a finite-sample guarantee\nfor a new cell"]
     for x, h, b in zip(xs, heads, body):
@@ -308,7 +308,7 @@ def protocol(out):
         box(ax, x, 22.4, w, 15.8, b, size=6.9)
         arrow(ax, (x + w / 2, 22.4), (x + w / 2, 18.2))
     box(ax, 0.5, 10.8, 99, 7.4, "In operation: update every cell's half-width online from its own errors, "
-        "and recalibrate when the\nerror-scale ratio leaves the range in which the old quantile is still valid",
+        "and flag cells whose\nroughness lies outside the range of the source datasets (the rule is then extrapolated)",
         size=7.2, face=LIGHT)
     arrow(ax, (50, 10.8), (50, 7.2))
     box(ax, 0.5, 0.6, 99, 6.6, "Coverage correct but intervals too wide: the predictor is the limit. "
@@ -323,8 +323,8 @@ def label_free(out):
     xt = output("external_validation_tongji")
     groups = NINE + ["HUST", "Tongji"]
     meth = (("pooled", "pooled (no target labels)", "white", INK),
-            ("label_free", "history noise", MID, INK),
-            ("guarded", "history noise, with margin", INK, INK),
+            ("label_free", "history roughness", MID, INK),
+            ("guarded", "history roughness, with margin", INK, INK),
             ("own", "own labelled cells", LIGHT, INK))
     xs = np.arange(len(groups))
     wd = 0.2
@@ -345,7 +345,7 @@ def label_free(out):
                columnspacing=0.9, frameon=False)
     centers = np.array([2.5, 7.5, 15, 25, 40, 62.5, 87.5, 125, 175])
     for m, lab, ls in (("pooled_track", "online, pooled start", (0, (3, 1.5))),
-                       ("noise_track", "online, noise start", "-"),
+                       ("noise_track", "online, roughness start", "-"),
                        ("pooled_fixed", "pooled, fixed", ":")):
         curves = np.array([[np.nan if c is None else c for c in ns["per_dataset"][d][m]["recovery"][:9]]
                            for d in DATASETS], float)
@@ -365,8 +365,99 @@ def label_free(out):
     save(fig, out, "label_free")
 
 
+def relation_accuracy(out):
+    """(a) coverage predicted by G (target left out) against measured, all transfers; (b) cumulative share of
+    the unsaturated transfers within a given error, for G and for assuming the nominal 90%."""
+    pts = output("review_round3")["relation_accuracy"]["points"]
+    p = np.array([q["predicted"] for q in pts])
+    y = np.array([q["observed"] for q in pts])
+    uns = (y > 1) & (y < 99)
+    fig, (a, b) = plt.subplots(1, 2, figsize=(TEXT_WIDTH, 2.55), gridspec_kw={"width_ratios": [1.15, 1]})
+    g = np.linspace(0, 100, 2)
+    a.fill_between(g, g - 10, g + 10, color=LIGHT, linewidth=0, zorder=0, label="within 10 points")
+    a.plot(g, g, color=INK, linewidth=0.8, zorder=1)
+    a.plot(p[~uns], y[~uns], "o", markersize=2.2, markerfacecolor="white", markeredgecolor=MID, markeredgewidth=0.5,
+           linestyle="none", label="saturated (≤1% or ≥99%)", zorder=2)
+    a.plot(p[uns], y[uns], "o", markersize=2.2, markerfacecolor=INK, markeredgecolor=INK, markeredgewidth=0.3,
+           linestyle="none", label="unsaturated", zorder=3)
+    for ax_line in (a.axhline, a.axvline):
+        ax_line(80, color=INK, linestyle=":", linewidth=0.6)
+    a.set_xlim(-2, 102)
+    a.set_ylim(-2, 102)
+    a.set_aspect("equal")
+    a.set_xlabel("Coverage predicted by $G$ (%)")
+    a.set_ylabel("Measured coverage (%)")
+    a.set_title("(a) Predicted against measured", loc="left", pad=4)
+    a.legend(loc="upper left", fontsize=5.8, handletextpad=0.3, borderaxespad=0.2, labelspacing=0.3)
+    e = np.sort(np.abs(y - p)[uns])
+    n = np.sort(np.abs(y - 90)[uns])
+    k = np.arange(1, len(e) + 1) / len(e) * 100
+    b.step(e, k, where="post", color=INK, linewidth=1.0, label="scale-ratio relation $G$")
+    b.step(n, k, where="post", color=MID, linewidth=1.0, linestyle=(0, (3, 1.5)), label="assume nominal 90%")
+    for x in (5, 10):
+        b.axvline(x, color=INK, linestyle=":", linewidth=0.6)
+    b.set_xscale("log")
+    b.set_xlim(0.1, 100)
+    b.xaxis.set_major_locator(FixedLocator([0.1, 1, 5, 10, 100]))
+    b.xaxis.set_major_formatter(FuncFormatter(plain))
+    b.xaxis.set_minor_locator(NullLocator())
+    coverage_axis(b, 0, 20)
+    b.set_xlabel("Absolute error of predicted coverage (points)")
+    b.set_ylabel("Unsaturated transfers (%)")
+    b.set_title(f"(b) Cumulative error, {int(uns.sum())} unsaturated", loc="left", pad=4)
+    b.legend(loc="upper left", fontsize=5.8, handlelength=2.0, borderaxespad=0.2)
+    fig.subplots_adjust(wspace=0.32, left=0.08, right=0.98, bottom=0.17)
+    save(fig, out, "relation_accuracy")
+
+
+def frontier(out):
+    """Mean and worst-dataset coverage against the interval score over own cells, seven datasets left out."""
+    fr = output("review_round3")["laboratory"]["frontier"]
+    rb = output("review_baselines")["laboratory_summary"]
+    fig, axes = plt.subplots(1, 2, figsize=(TEXT_WIDTH, 2.75), sharex=True)
+    starts = (("1.0", "1×", (0, (1, 1.2))), ("1.5", "1.5×", (0, (3, 1.5))), ("2.0", "2×", (0, (5, 1.5))),
+              ("3.0", "3×", (0, (6, 1.5, 1, 1.5))), ("margin", "margin", "-"))
+    named = [("margin|0.1", "protocol", "*", 7.5, INK), ("margin|aci", "ACI", "D", 3.6, INK),
+             ("margin|own_history", "own history", "s", 3.4, INK), ("pooled|0.1", "pooled start, online", "^", 3.8, INK),
+             ("own|fixed", "own cells (labels)", "o", 3.8, "white")]
+    other = [(rb["normalized"], "normalized", "v"), (rb["weighted"], "weighted", "<")]
+    pers = (rb["persistence_protocol"]["coverage"], rb["persistence_protocol"]["min"],
+            rb["persistence_protocol_is_over_network_own"])
+    for ax, key, lab in ((axes[0], "coverage", "Mean coverage (%)"), (axes[1], "min", "Worst dataset (%)")):
+        for s, name, ls in starts:
+            ks = [f"{s}|{e}" for e in ("0.05", "0.1", "0.2", "0.4")]
+            ax.plot([fr[k]["is_over_own"] for k in ks], [fr[k][key] for k in ks], color=MID, linestyle=ls,
+                    linewidth=0.8, marker="o", markersize=1.8, label=f"start {name}, step 0.05–0.4" if ax is axes[0] else None)
+        for k, name, mk, ms, face in named:
+            ax.plot(fr[k]["is_over_own"], fr[k][key], mk, markersize=ms, markerfacecolor=face if face != INK else INK,
+                    markeredgecolor=INK, markeredgewidth=0.6, linestyle="none", label=name if ax is axes[0] else None,
+                    zorder=5)
+        for v, name, mk in other:
+            ax.plot(v["is_over_own"], v[key], mk, markersize=3.6, markerfacecolor="white", markeredgecolor=INK,
+                    markeredgewidth=0.6, linestyle="none", label=name if ax is axes[0] else None, zorder=4)
+        ax.plot(pers[2], pers[0 if key == "coverage" else 1], "P", markersize=4, markerfacecolor=LIGHT, markeredgecolor=INK,
+                markeredgewidth=0.6, linestyle="none", label="persistence, protocol" if ax is axes[0] else None, zorder=4)
+        ax.axhline(90, color=INK, linestyle=(0, (4, 2)), linewidth=0.6)
+        ax.set_ylabel(lab)
+        ax.set_xlabel("Interval score over own cells")
+    for ax, key in ((axes[0], "coverage"), (axes[1], "min")):
+        ax.set_xlim(0.85, 1.62)
+        ax.annotate(f"weighted: {rb['weighted'][key]:.1f}% at {rb['weighted']['is_over_own']:.2f} " + r"$\rightarrow$",
+                    (1.61, 0.04), xycoords=("data", "axes fraction"), ha="right", va="bottom", fontsize=5.6)
+    axes[0].set_ylim(78, 96)
+    axes[1].set_ylim(60, 92)
+    axes[0].set_title("(a) Mean over seven datasets", loc="left", pad=4)
+    axes[1].set_title("(b) Worst dataset", loc="left", pad=4)
+    h, lab = axes[0].get_legend_handles_labels()
+    fig.legend(h, lab, loc="upper center", ncol=4, bbox_to_anchor=(0.5, 1.0), fontsize=5.6, handlelength=2.2,
+               columnspacing=0.9, frameon=False)
+    fig.subplots_adjust(wspace=0.28, left=0.08, right=0.98, bottom=0.15, top=0.72)
+    save(fig, out, "frontier")
+
+
 if __name__ == "__main__":
     setup()
     o = output_dir()
-    for f in (study_design, coverage_ci, transfer_matrix, scale_law, gap_decomposition, recovery, protocol, label_free):
+    for f in (study_design, coverage_ci, transfer_matrix, scale_law, gap_decomposition, recovery, protocol, label_free,
+              relation_accuracy, frontier):
         f(o)

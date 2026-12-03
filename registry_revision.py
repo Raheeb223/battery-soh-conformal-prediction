@@ -2,9 +2,11 @@
 Registry section for the analyses added in the revision: interval_metrics, exchangeability_check,
 lodo_transfer_summary, charging_sensitivity, transfer_law, online_calibration, data_selection,
 operating_condition_test, label_free_transfer, external_validation, simulation_scale_law, noise_start_online,
-transfer_law_robustness, window_length_check, efficiency_tradeoff, noise_mechanism, external_validation_tongji, decision_consequences, law_new_population.
+transfer_law_robustness, window_length_check, efficiency_tradeoff, noise_mechanism, external_validation_tongji, decision_consequences, law_new_population,
+deployment_checks, horizon_calibration, review_baselines, lodo_balanced_summary, review_round3,
+horizon_lodo_calibration.
 Called by make_results_registry.py with its own macro(), load() and registry. Macro prefixes: Im, Ex,
-Tr, Cs, Fi, Nz, Sl, On, Es, Fn, Sel, Oc, Lf, Xv, Sim, Ns, Lr, Wl, Et, Nm, Xt, Dc, Np.
+Tr, Cs, Fi, Nz, Sl, On, Es, Fn, Sel, Oc, Lf, Xv, Sim, Ns, Lr, Wl, Et, Nm, Xt, Dc, Np, Dk, Hc, Rb, Bal, Rv, Hl.
 """
 import json
 import os
@@ -668,6 +670,296 @@ def add(macro, load, registry, missing):
         macro("NpBest", npop["best"], "{}")
         for p, v in npop["per_population_mae"].items():
             macro(f"NpPop{EV.get(p, p)}Mae", v, "{:.1f}")
+
+    dk = section("deployment_checks", load("deployment_checks.json"))
+    if dk:
+        word = {1: "One", 5: "Five", 10: "Ten", 25: "TwentyFive", 50: "Fifty", 0: "Never"}
+        for k, K in word.items():
+            v = dk["laboratory"]["sparse"][str(k)]
+            macro(f"DkSparse{K}Cov", v["coverage"], "{:.1f}")
+            macro(f"DkSparse{K}Min", v["min"], "{:.1f}")
+            macro(f"DkSparse{K}Max", v["max"], "{:.1f}")
+            macro(f"DkSparse{K}NinetyN", v["n_at_least_90"], "{:d}")
+            macro(f"DkSparse{K}WOwn", v["width_over_own"], "{:.1f}")
+            for d, pv in dk["per_population"].items():
+                macro(f"DkSparse{K}{d}Cov", pv["sparse"][str(k)]["coverage"], "{:.1f}")
+        for d, pv in dk["per_population"].items():
+            macro(f"DkRange{d}Flagged", pv["range"]["flagged_share"], "{:.0f}")
+            for part, P in (("flagged", "Flag"), ("in_range", "In")):
+                if part in pv["range"]:
+                    macro(f"DkRange{d}{P}FreeFixed", pv["range"][part]["free_fixed"], "{:.1f}")
+                    macro(f"DkRange{d}{P}FreeUpd", pv["range"][part]["free_updated"], "{:.1f}")
+            if pv["late"]["coverage"] is not None:
+                macro(f"DkLate{d}Cov", pv["late"]["coverage"], "{:.1f}")
+                macro(f"DkLate{d}Share", pv["late"]["share"], "{:.0f}")
+                macro(f"DkLate{d}WOwn", pv["late"]["width_over_own"], "{:.1f}")
+        for part, P in (("flagged", "Flag"), ("in_range", "In")):
+            v = dk["range_pooled"][part]
+            macro(f"DkRange{P}Cells", v["cells"], "{:.0f}")
+            macro(f"DkRange{P}FreeFixed", v["free_fixed"], "{:.1f}")
+            macro(f"DkRange{P}FreeUpd", v["free_updated"], "{:.1f}")
+        names = {"0-20": "A", "20-50": "B", "50-100": "C", "100-200": "D", "200-500": "E", "500-1000000000": "F"}
+        for b, B in names.items():
+            v = dk["laboratory"]["startup"][b]
+            macro(f"DkStart{B}Cov", v["coverage"], "{:.1f}")
+            macro(f"DkStart{B}WOwn", v["width_over_own"], "{:.1f}")
+            macro(f"DkStart{B}NPop", v["n_populations"], "{:d}")
+        macro("DkLateAfter", dk["late_after"], "{:d}")
+        macro("DkLateMin", dk["laboratory"]["late"]["min"], "{:.1f}")
+        macro("DkLateMax", dk["laboratory"]["late"]["max"], "{:.1f}")
+        macro("DkLateNPop", len(dk["laboratory"]["late"]["populations"]), "{:d}")
+        law = load("label_free_law_frozen.json")
+        for d, v in dk["fleet"].items():
+            m, E = v["mean"], EV[d]
+            macro(f"DkFleet{E}Repeat", m["repeat_share_test"], "{:.0f}")
+            macro(f"DkFleet{E}NoiseRatio", m["noise_ratio"], "{:.2f}")
+            macro(f"DkFleet{E}QRatio", m["q_ratio"], "{:.2f}")
+            if law:
+                macro(f"DkFleet{E}RuleRatio", m["noise_ratio"] ** law["slope"], "{:.2f}")
+            macro(f"DkFleet{E}OwnCovAll", m["own_cov_all"], "{:.1f}")
+            macro(f"DkFleet{E}OwnCovNew", m["own_cov_nonrepeat"], "{:.1f}")
+            macro(f"DkFleet{E}OwnCovRep", m["own_cov_repeat"], "{:.1f}")
+            macro(f"DkFleet{E}OwnNewCovNew", m["own_nonrepeat_cov_nonrepeat"], "{:.1f}")
+            macro(f"DkFleet{E}LabCovAll", v["lab_pooled"]["all"], "{:.1f}")
+            macro(f"DkFleet{E}LabCovNew", v["lab_pooled"]["nonrepeat"], "{:.1f}")
+
+    hc = section("horizon_calibration", load("horizon_calibration.json"))
+    if hc:
+        HW = {"1": "One", "10": "Ten", "50": "Fifty"}
+        HM = {"pooled": "Pool", "pooled_online": "PoolOn", "rough": "Rough", "rough_online": "RoughOn", "own": "Own"}
+        for h, H in HW.items():
+            r = hc["results"][h]
+            for m, M in HM.items():
+                v = r["summary"][m]
+                macro(f"Hc{H}{M}Cov", v["coverage"], "{:.1f}")
+                macro(f"Hc{H}{M}Min", v["min"], "{:.1f}")
+                macro(f"Hc{H}{M}NinetyN", v["n_at_least_90"], "{:d}")
+                macro(f"Hc{H}{M}First", v["first"], "{:.1f}")
+                macro(f"Hc{H}{M}ISRel", v["is_over_own"], "{:.2f}")
+    rb = section("review_baselines", load("review_baselines.json"))
+    if rb:
+        R = rb["relation"]
+        macro("RbN", R["n"], "{:d}")
+        macro("RbNUnsat", R["n_unsaturated"], "{:d}")
+        macro("RbCovMedian", R["coverage_median"], "{:.1f}")
+        macro("RbCovQLo", R["coverage_q25"], "{:.1f}")
+        macro("RbCovQHi", R["coverage_q75"], "{:.1f}")
+        macro("RbSatHigh", R["share_saturated_high"], "{:.0f}")
+        macro("RbGRsq", 100 * R["G"]["r2"], "{:.0f}")
+        macro("RbGMae", R["G"]["mae"], "{:.1f}")
+        macro("RbGMaeUnsat", R["G"]["mae_unsaturated"], "{:.1f}")
+        macro("RbGRsqUnsat", 100 * R["G"]["r2_unsaturated"], "{:.0f}")
+        macro("RbLogRsq", 100 * R["logistic_in_sample"]["r2"], "{:.0f}")
+        macro("RbLogMae", R["logistic_in_sample"]["mae"], "{:.1f}")
+        macro("RbLogMaeUnsat", R["logistic_in_sample"]["mae_unsaturated"], "{:.1f}")
+        macro("RbLogOutRsq", 100 * R["logistic_target_out"]["r2"], "{:.0f}")
+        macro("RbLogOutMae", R["logistic_target_out"]["mae"], "{:.1f}")
+        macro("RbLogOutMaeUnsat", R["logistic_target_out"]["mae_unsaturated"], "{:.1f}")
+        macro("RbNomMaeUnsat", R["nominal"]["mae_unsaturated"], "{:.1f}")
+        KD = {"dataset": "Dataset", "condition": "Condition", "field": "Field", "unseen": "Unseen"}
+        for k, K in KD.items():
+            c = R["composition"][k]
+            macro(f"RbComp{K}N", c["transfers"], "{:d}")
+            macro(f"RbComp{K}Pairs", c["ordered_pairs"], "{:d}")
+            macro(f"RbComp{K}Splits", c["splits"], "{:d}")
+            macro(f"RbComp{K}Pops", c["populations"], "{:d}")
+        # how each count arises: ordered pairs grouped by the number of splits (or seeds) they are repeated over
+        tl = load("transfer_law.json")
+        if tl:
+            for k, K in KD.items():
+                reps = {}
+                for p in tl["pairs"]:
+                    if p["kind"] == k:
+                        reps.setdefault((p["source"], p["target"]), set()).add(p["split"])
+                by = {}
+                for s in reps.values():
+                    by[len(s)] = by.get(len(s), 0) + 1
+                assert sum(n * r for r, n in by.items()) == R["composition"][k]["transfers"], k
+                macro(f"RbComp{K}Breakdown", " + ".join(f"{n}$\\times${r}" for r, n in sorted(by.items(), reverse=True)), "{}")
+        tp = R["transfers_per_target"]
+        macro("RbPerTargetMin", min(tp.values()), "{:d}")
+        macro("RbPerTargetMax", max(tp.values()), "{:d}")
+        for d, P in (("HUST", "Xv"), ("Tongji", "Xt")):
+            macro(f"Rb{d}MaeUnsat", R[d]["mae_unsaturated_lt99"], "{:.1f}")
+            macro(f"Rb{d}NUnsat", R[d]["n_unsaturated_lt99"], "{:d}")
+        LM = {"pooled": "Pool", "normalized": "Norm", "weighted": "Wcp", "pooled_online": "PoolOn", "protocol": "Prot", "rough_aci": "Aci",
+              "rough_history": "Hist", "own": "Own", "persistence_pooled": "PersPool",
+              "persistence_protocol": "PersProt", "persistence_own": "PersOwn"}
+        for m, M in LM.items():
+            v = rb["laboratory_summary"][m]
+            macro(f"RbLab{M}Cov", v["coverage"], "{:.1f}")
+            macro(f"RbLab{M}Min", v["min"], "{:.1f}")
+            macro(f"RbLab{M}Max", v["max"], "{:.1f}")
+            macro(f"RbLab{M}NinetyN", v["n_at_least_90"], "{:d}")
+            macro(f"RbLab{M}First", v["first"], "{:.1f}")
+            macro(f"RbLab{M}ISRel", v["is_over_own"], "{:.2f}")
+            macro(f"RbLab{M}WOwn", v["width_over_own"], "{:.2f}")
+        macro("RbLabPersProtISNet", rb["laboratory_summary"]["persistence_protocol_is_over_network_own"], "{:.2f}")
+        pr = [v["protocol"]["is_over_own"] for v in rb["laboratory"].values()]
+        macro("RbLabProtISRelMin", min(pr), "{:.2f}")
+        macro("RbLabProtISRelMax", max(pr), "{:.2f}")
+        for d, v in rb["laboratory"].items():
+            macro(f"RbLab{d}MaeNet", v["mae_network"], "{:.2f}")
+            macro(f"RbLab{d}MaePers", v["mae_persistence"], "{:.2f}")
+            for m, M in LM.items():
+                macro(f"RbLab{d}{M}Cov", v[m]["coverage"], "{:.1f}")
+        EM = {"pooled": "Pool", "normalized": "Norm", "weighted": "Wcp", "protocol": "Prot", "rough_aci": "Aci",
+              "rough_history": "Hist", "pooled_online": "PoolOn", "own": "Own", "persistence_protocol": "PersProt"}
+        for d, v in rb["external"].items():
+            for m, M in EM.items():
+                macro(f"Rb{d}{M}Cov", v[m]["coverage"], "{:.1f}")
+                macro(f"Rb{d}{M}ISRel", v[m]["is_over_own"], "{:.2f}")
+                macro(f"Rb{d}{M}First", v[m]["first"], "{:.1f}")
+            macro(f"Rb{d}MaeNet", v["mae_network"], "{:.3f}")
+            macro(f"Rb{d}MaePers", v["mae_persistence"], "{:.3f}")
+        F = rb["fleet"]
+        macro("RbFleetMargin", F["margin_lab_only"], "{:.2f}")
+        FM = {"pooled": "Pool", "pooled_online": "PoolOn", "rough_fixed": "RoughFix", "protocol": "Prot", "own": "Own"}
+        fo = load("field_target_free.json")
+        for d in ("EV1", "EV2"):
+            # absolute width and IS of the protocol on the fleet, from its ratios to the field vehicles' own
+            # interval (the same own reference as the rows of Table 5)
+            own = fo["per_manufacturer"][d]["own"]
+            macro(f"RbFleet{EV[d]}ProtWidth", F[d]["protocol"]["width_over_own"] * own["width"], "{:.2f}")
+            macro(f"RbFleet{EV[d]}ProtIS", F[d]["protocol"]["is_over_own"] * own["interval_score"], "{:.2f}")
+            macro(f"RbFleet{EV[d]}Vehicles", F[d]["vehicles"], "{:d}")
+            for m, M in FM.items():
+                macro(f"RbFleet{EV[d]}{M}Cov", F[d][m]["coverage"], "{:.1f}")
+                macro(f"RbFleet{EV[d]}{M}First", F[d][m]["first"], "{:.1f}")
+                macro(f"RbFleet{EV[d]}{M}ISRel", F[d][m]["is_over_own"], "{:.2f}")
+        T = {"derate_85": "Derate", "replace_80": "Replace"}
+        DM = {"pooled_one": "PoolOne", "protocol_one": "ProtOne", "own_one": "OwnOne", "pooled": "Pool",
+              "protocol": "Prot", "own": "Own"}
+        DK = {"missed": "Missed", "late_cells": "Late", "early_life_lost": "Lost"}
+        for t, Tn in T.items():
+            for m, M in DM.items():
+                for k, K in DK.items():
+                    macro(f"RbDec{Tn}{M}{K}", rb["decisions_one_sided_summary"][t][m][k], "{:.1f}" if k == "missed" else "{:.0f}")
+            for m, M in (("pooled", "Pool"), ("protocol", "Prot"), ("own", "Own")):
+                macro(f"RbRaw{Tn}{M}Missed", rb["decisions_raw_summary"][t][m], "{:.1f}")
+        for m, M in (("pooled_one", "PoolOne"), ("protocol_one", "ProtOne"), ("own_one", "OwnOne")):
+            macro(f"RbOneSided{M}Cov", rb["decisions_one_sided_summary"]["coverage_one_sided"][m], "{:.1f}")
+        pc = rb["per_cell"]
+        for d, v in pc.items():
+            macro(f"RbCell{d}N", v["cells"], "{:d}")
+            for k, K in (("p5", "PFive"), ("p25", "PQuart"), ("median", "Median"), ("min", "Min"), ("below_85", "BelowEightyFive")):
+                macro(f"RbCell{d}{K}", v[k], "{:.0f}" if k == "below_85" else "{:.1f}")
+        macro("RbCellMin", min(v["min"] for v in pc.values()), "{:.1f}")
+        macro("RbCellWorst", min(pc, key=lambda d: pc[d]["min"]), "{}")
+    for name, P in (("external_validation.json", "Xv"), ("external_validation_tongji.json", "Xt")):
+        xv = load(name)
+        if xv:
+            macro(f"{P}FRatio", float(np.mean([r["q_own"] / r["q_label_free"] for r in xv["runs"]])), "{:.2f}")
+    bal = section("lodo_balanced_summary", load("lodo_balanced_summary.json"))
+    if bal:
+        for k, v in bal["summary"].items():
+            macro(f"Bal{k}", v, "{:.0f}" if k.endswith("N") else "{:.2f}" if "Rel" in k or "Mae" in k else "{:.1f}")
+        for d, v in bal["per_dataset"].items():
+            for k, x in v.items():
+                macro(f"Bal{d}{k}", x, "{:.2f}" if "Mae" in k or "Rel" in k else "{:.1f}")
+
+    rv = section("review_round3", load("review_round3.json"))
+    if rv:
+        A = rv["relation_accuracy"]
+        for k, tag in (("within5_unsat", "WithinFiveUnsat"), ("within10_unsat", "WithinTenUnsat"),
+                       ("within5_all", "WithinFiveAll"), ("within10_all", "WithinTenAll"),
+                       ("abs_err_unsat_p50", "MedErrUnsat"), ("abs_err_unsat_p90", "PNinetyErrUnsat"),
+                       ("nominal_within10_unsat", "NomWithinTenUnsat")):
+            macro(f"RvRel{tag}", A[k], "{:.0f}" if "within" in k else "{:.1f}")
+        u = A["under80"]
+        macro("RvUnderN", u["n"], "{:d}")
+        macro("RvUnderFlagged", u["flagged"], "{:d}")
+        macro("RvUnderSens", u["sensitivity"], "{:.0f}")
+        macro("RvUnderSpec", u["specificity"], "{:.0f}")
+        macro("RvUnderFalse", u["false_alarm"], "{:d}")
+        for k, tag in (("0-50", "A"), ("50-80", "B"), ("80-95", "C"), ("95-100", "D")):
+            b = A["bands"][k]
+            macro(f"RvBand{tag}N", b["n"], "{:d}")
+            macro(f"RvBand{tag}Med", b["observed_median"], "{:.0f}")
+            macro(f"RvBand{tag}PTen", b["observed_p10"], "{:.0f}")
+            macro(f"RvBand{tag}PNinety", b["observed_p90"], "{:.0f}")
+        for k, tag in (("nu", "Nu"), ("nu_excl_last", "Excl"), ("nu_first_half", "Half")):
+            macro(f"RvSp{tag}", rv["spearman"][k], "{:.2f}")
+            v = rv["laboratory"]["variants"][k]
+            for m, M in (("start", "Start"), ("protocol", "Prot")):
+                macro(f"RvVar{tag}{M}Cov", v[m]["coverage"], "{:.1f}")
+                macro(f"RvVar{tag}{M}Min", v[m]["min"], "{:.1f}")
+                macro(f"RvVar{tag}{M}NinetyN", v[m]["n_at_least_90"], "{:d}")
+                macro(f"RvVar{tag}{M}ISRel", v[m]["is_over_own"], "{:.2f}")
+            macro(f"RvVar{tag}Slope", v["slope_mean"], "{:.2f}")
+        macro("RvSpN", len(rv["spearman"]["populations"]), "{:d}")
+        F = rv["fleet"]
+        macro("RvFleetMargin", F["margin_lab_only"], "{:.2f}")
+        for d, t in EV.items():
+            macro(f"RvFleet{t}Vehicles", F[d]["vehicles"], "{:d}")
+            for m, M in (("protocol", "Prot"), ("pooled_online", "PoolOn"), ("rough_fixed", "RoughFix"), ("pooled", "Pool")):
+                v = F[d][m]
+                for k, tag in (("coverage", "Cov"), ("lo", "Lo"), ("hi", "Hi"), ("first", "First"),
+                               ("first_lo", "FirstLo"), ("first_hi", "FirstHi")):
+                    macro(f"RvFleet{t}{M}{tag}", v[k], "{:.1f}")
+                macro(f"RvFleet{t}{M}Below", v["vehicles_below_80"], "{:d}")
+        LD = {"normalized": "Norm", "normalized_fitted": "NormFit", "population_rule": "Pop",
+              "population_rule_margin": "PopMargin", "cell_rule": "Cell", "cell_rule_margin": "CellMargin",
+              "cell_rule_update": "CellUpdate", "protocol": "Prot"}
+        for m, M in LD.items():
+            v = rv["laboratory"]["ladder"][m]
+            macro(f"RvLab{M}Cov", v["coverage"], "{:.1f}")
+            macro(f"RvLab{M}Min", v["min"], "{:.1f}")
+            macro(f"RvLab{M}NinetyN", v["n_at_least_90"], "{:d}")
+            macro(f"RvLab{M}First", v["first"], "{:.1f}")
+            macro(f"RvLab{M}ISRel", v["is_over_own"], "{:.2f}")
+            macro(f"RvLab{M}WOwn", v["width_over_own"], "{:.2f}")
+        LE = dict(LD, population_rule_all_windows="PopAll", protocol_cell_start="ProtCell")
+        for d, e in rv["external"].items():
+            for m, M in LE.items():
+                macro(f"Rv{d}{M}Cov", e[m]["coverage"], "{:.1f}")
+                macro(f"Rv{d}{M}ISRel", e[m]["is_over_own"], "{:.2f}")
+                macro(f"Rv{d}{M}First", e[m]["first"], "{:.1f}")
+            # absolute interval score on the protocol half: the protocol row of review_round3 and the
+            # guarded_track row of the external test score the same errors, so their ratio fixes the own-cell IS
+            xv = load({"HUST": "external_validation.json", "Tongji": "external_validation_tongji.json"}[d])
+            is_own0 = xv["protocol"]["guarded_track"]["interval_score"] / e["protocol"]["is_over_own"]
+            for m, M in (("cell_rule", "Cell"), ("cell_rule_margin", "CellMargin"), ("protocol_cell_start", "ProtCell")):
+                macro(f"Rv{d}{M}IS", e[m]["is_over_own"] * is_own0, "{:.3f}")
+        ST = {"1.0": "One", "1.5": "OneHalf", "2.0": "Two", "3.0": "Three", "margin": "Margin", "pooled": "Pooled",
+              "own": "Own"}
+        ET = {"fixed": "Fixed", "0.05": "Slow", "0.1": "Base", "0.2": "Fast", "0.4": "Faster", "aci": "Aci",
+              "own_history": "Hist"}
+        for k, v in rv["laboratory"]["frontier"].items():
+            s, e = k.split("|")
+            P = f"RvFr{ST[s]}{ET[e]}"
+            macro(P + "Cov", v["coverage"], "{:.1f}")
+            macro(P + "Min", v["min"], "{:.1f}")
+            macro(P + "NinetyN", v["n_at_least_90"], "{:d}")
+            macro(P + "First", v["first"], "{:.1f}")
+            macro(P + "ISRel", v["is_over_own"], "{:.2f}")
+            macro(P + "WOwn", v["width_over_own"], "{:.2f}")
+
+    hl = section("horizon_lodo_calibration", load("horizon_lodo_calibration.json"))
+    if hl:
+        HN = {"10": "Ten", "50": "Fifty"}
+        HM = {"pooled": "Pool", "pooled_online": "PoolOn", "rough": "Rough", "rough_online": "RoughOn", "own": "Own"}
+        for h, H in HN.items():
+            s = hl["summary"][h]
+            macro(f"Hl{H}MaeNet", s["mae_network"], "{:.2f}")
+            macro(f"Hl{H}MaePers", s["mae_persistence"], "{:.2f}")
+            macro(f"Hl{H}N", len(s["datasets"]), "{:d}")
+            macro(f"Hl{H}Datasets", ", ".join(s["datasets"]), "{}")
+            for m, M in HM.items():
+                v = s[m]
+                for k, tag, f in (("coverage", "Cov", "{:.1f}"), ("min", "Min", "{:.1f}"), ("n_at_least_90", "NinetyN", "{:d}"),
+                                  ("first", "First", "{:.1f}"), ("is_over_own", "ISRel", "{:.2f}"),
+                                  ("shared_coverage", "SharedCov", "{:.1f}"), ("shared_min", "SharedMin", "{:.1f}")):
+                    macro(f"Hl{H}{M}{tag}", v[k], f)
+            for d, x in hl["per_dataset"][h].items():
+                macro(f"Hl{H}{d}Cells", x["cells"], "{:d}")
+                macro(f"Hl{H}{d}MaeNet", x["mae_network"], "{:.2f}")
+                macro(f"Hl{H}{d}MaePers", x["mae_persistence"], "{:.2f}")
+                for m, M in HM.items():
+                    macro(f"Hl{H}{d}{M}Cov", x[m]["coverage"], "{:.1f}")
+                    macro(f"Hl{H}{d}{M}First", x[m]["first"], "{:.1f}")
+                    if x["shared_predictor"]:
+                        macro(f"Hl{H}{d}{M}SharedCov", x["shared_predictor"][m], "{:.1f}")
 
     # SOH points per standardized unit, from the tracked figure inputs (no cache needed)
     _fi = os.path.join("outputs", "figure_inputs.npz")

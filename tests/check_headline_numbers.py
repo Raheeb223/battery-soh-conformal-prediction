@@ -14,7 +14,13 @@ definition, and cells are compared as sets. The results must agree with the stor
   5. the decision analysis: missed and late shares at 85% and 80% SOH for the point forecast on every
      left-out dataset and seed, and for the point forecast and the pooled interval on both external
      datasets (decision_consequences.json);
-  6. the law's largest error over the eleven populations and the order bound (law_new_population.json).
+  6. the law's largest error over the eleven populations and the order bound (law_new_population.json);
+  7. the update with SOH measured only after every k-th forecast on both external datasets, and the fleet's
+     repeated labels (deployment_checks.json).
+  8. the median, quartiles, and composition of the 333 transfers, the error of G on the unsaturated ones,
+     and the pooled coverage at a 10-cycle horizon (review_baselines.json, horizon_calibration.json).
+  9. the relation as a diagnostic, the guarded first-window start on HUST, and the pooled coverage with
+     the horizon predictor left out (review_round3.json, horizon_lodo_calibration.json).
 
 Run: python tests/check_headline_numbers.py
 """
@@ -141,6 +147,120 @@ def new_population():
     check(abs(100 * n / (n + 1) - lp["law"]["order_bound_level"]) < 1e-9, "new population: order bound")
 
 
+def deployment():
+    """7. Deployment checks (deployment_checks.json): the update with the measured SOH only after every k-th
+    forecast on both external datasets, written out from Eq. (track); and the fleet's repeated labels on
+    the main vehicle split (share, own-quantile coverage on all and on non-repeated test events)."""
+    dk = js("deployment_checks.json")
+    margin = js("label_free_law_frozen.json")["guard_margin"]
+    for name, pf, rf in (("HUST", "external_hust_predictions.npz", "external_validation.json"),
+                         ("Tongji", "external_tongji_predictions.npz", "external_validation_tongji.json")):
+        f, x0 = npz(os.path.join(OUT, pf)), js(rf)["runs"][0]
+        z = {key: f[key] for key in ("y", "pred", "cell", "cycle")}
+        cells = np.unique(z["cell"])
+        test = set(np.random.default_rng(0).permutation(cells)[len(cells) // 2:])
+        rows = {}
+        for i in range(len(z["cell"])):
+            if z["cell"][i] in test:
+                rows.setdefault(str(z["cell"][i]), []).append((float(z["cycle"][i]), abs(float(z["y"][i]) - float(z["pred"][i]))))
+        for k in (1, 10, 50):
+            # each cell in time order; the outcome arrives after every k-th forecast of the cell
+            hit = n = 0
+            for r in rows.values():
+                q, seen = x0["q_label_free"] * margin, []
+                for t, (_, e) in enumerate(sorted(r)):
+                    hit, n = hit + (e <= q), n + 1
+                    if (t + 1) % k == 0:
+                        seen.append(e)
+                        q = max(0.0, q + 0.1 * max(seen[-100:]) * ((e > q) - ALPHA))
+            check(abs(100 * hit / n - dk["per_population"][name]["sparse"][str(k)]["coverage"]) < 1e-6,
+                  f"deployment {name} sparse k={k}")
+    c, t, v = (npz(os.path.join(p, f)) for p, f in ((CACHE, "field_processed.npz"), (OUT, "field_test.npz"), (OUT, "field_val.npz")))
+    std = c["soh_std"].item()
+    for d in ("EV1", "EV2"):
+        mt, mv = c["lab_test"] == d, c["lab_val"] == d
+        rep = np.isclose(c["y_test"][mt], c["X_test"][mt][:, -1, 0])
+        q = quantile(np.abs(v["y_val"][mv] - v["mean_pred"][mv]) * std[d])
+        rt = np.abs(t["y_test"][mt] - t["mean_pred"][mt]) * std[d]
+        s0 = dk["fleet"][d]["split"][0]
+        check(abs(100 * rep.mean() - s0["repeat_share_test"]) < 1e-9, f"deployment {d} repeat share")
+        check(abs(100 * np.mean(rt <= q) - s0["own_cov_all"]) < 1e-6 and abs(100 * np.mean(rt[~rep] <= q) - s0["own_cov_nonrepeat"]) < 1e-6,
+              f"deployment {d} own coverage without repeats")
+
+
+def review():
+    """8. Second review round (review_baselines.json, horizon_calibration.json): the median, quartiles, and
+    composition of the 333 transfers and the error of G on the unsaturated ones, recomputed from the pairs;
+    and the coverage of the pooled quantile at a 10-cycle horizon, recomputed from the saved predictions."""
+    rb = js("review_baselines.json")["relation"]
+    pairs = [p for p in js("transfer_law.json")["pairs"] if p["kind"] != "predictor"]
+    cov = sorted(p["coverage"] for p in pairs)
+    check(len(cov) == rb["n"] == 333, "review: 333 transfers")
+    check(abs(float(np.median(cov)) - rb["coverage_median"]) < 1e-9, "review: median coverage")
+    check(abs(float(np.percentile(cov, 25)) - rb["coverage_q25"]) < 1e-9 and abs(float(np.percentile(cov, 75)) - rb["coverage_q75"]) < 1e-9,
+          "review: quartiles of coverage")
+    uns = [p for p in pairs if 1 < p["coverage"] < 99]
+    check(len(uns) == rb["n_unsaturated"] and abs(sum(abs(p["coverage"] - p["predicted"]) for p in uns) / len(uns) - rb["G"]["mae_unsaturated"]) < 1e-9,
+          "review: error of G on unsaturated transfers")
+    for kind, c in rb["composition"].items():
+        sel = [p for p in pairs if p["kind"] == kind]
+        check(len(sel) == c["transfers"] and len({(p["source"], p["target"]) for p in sel}) == c["ordered_pairs"],
+              f"review: composition {kind}")
+    hc = js("horizon_calibration.json")["results"]["10"]["per_dataset"]
+    c, mc = npz(os.path.join(CACHE, "processed_h10.npz")), npz(os.path.join(OUT, "horizon10_mc_valtest.npz"))
+    std = c["soh_std"].item()
+    for d in hc:
+        others_v = [np.abs(c["y_val"][c["lab_val"] == g] - mc["val"][c["lab_val"] == g]) * std[g]
+                    for g in NAMES if g != d and (c["lab_val"] == g).any()]
+        q = quantile(np.concatenate(others_v))
+        mt = c["lab_test"] == d
+        e = np.abs(c["y_test"][mt] - mc["test"][mt]) * std[d]
+        check(abs(100 * float(np.mean(e <= q)) - hc[d]["pooled"]["coverage"]) < 1e-6, f"review: h=10 pooled coverage {d}")
+
+
+def round3():
+    """9. Third review round (review_round3.json, horizon_lodo_calibration.json): the relation as a diagnostic
+    (shares within 5 and 10 points, sensitivity and specificity at 80%) recomputed from the pairs; the fixed
+    guarded start from each cell's first window on HUST, recomputed from the saved predictions and the frozen
+    rule; and the pooled coverage at horizons 10 and 50 with the predictor left out, from its saved arrays."""
+    rv = js("review_round3.json")
+    a = rv["relation_accuracy"]
+    pairs = [p for p in js("transfer_law.json")["pairs"] if p["kind"] != "predictor"]
+    err = [abs(p["coverage"] - p["predicted"]) for p in pairs if 1 < p["coverage"] < 99]
+    check(abs(100 * sum(e <= 5 for e in err) / len(err) - a["within5_unsat"]) < 1e-9, "round3: within 5 points")
+    check(abs(100 * sum(e <= 10 for e in err) / len(err) - a["within10_unsat"]) < 1e-9, "round3: within 10 points")
+    under = [p for p in pairs if p["coverage"] < 80]
+    rest = [p for p in pairs if p["coverage"] >= 80]
+    check(abs(100 * sum(p["predicted"] < 80 for p in under) / len(under) - a["under80"]["sensitivity"]) < 1e-9
+          and abs(100 * sum(p["predicted"] >= 80 for p in rest) / len(rest) - a["under80"]["specificity"]) < 1e-9,
+          "round3: sensitivity and specificity at 80%")
+    law = js("label_free_law_frozen.json")
+    P = npz(os.path.join(OUT, "external_hust_predictions.npz"))
+    cells = np.unique(P["cell"])
+    test = np.random.default_rng(0).permutation(cells)[len(cells) // 2:]
+    q_own = quantile(np.abs(P["y"] - P["pred"])[~np.isin(P["cell"], test)])
+    hits = []
+    for c in test:
+        m = np.flatnonzero(P["cell"] == c)
+        m = m[np.argsort(P["cycle"][m], kind="stable")]
+        x0 = P["x"][m[0]].astype(float)
+        nu = float(np.mean(np.abs(np.diff(x0))))
+        q = law["guard_margin"] * math.exp(law["intercept"] + law["slope"] * math.log(max(nu, 1e-9)))
+        hits += list(np.abs(P["y"][m] - P["pred"][m]) <= q)
+    check(abs(100 * float(np.mean(hits)) - rv["external"]["HUST"]["cell_rule_margin"]["coverage"]) < 1e-6,
+          "round3: HUST guarded start from first windows")
+    check(q_own > 0, "round3: HUST own quantile")
+    if os.path.exists(os.path.join(OUT, "horizon_lodo_calibration.json")):
+        hl = js("horizon_lodo_calibration.json")["per_dataset"]
+        for h, per in hl.items():
+            for d, r in per.items():
+                z = npz(os.path.join(OUT, f"lodo_horizon{h}_{d}.npz"))
+                q = quantile(np.abs(z["y_v"] - z["pred_v"]))
+                cov = 100 * float(np.mean(np.abs(z["y"] - z["pred"]) <= q))
+                check(abs(cov - r["pooled"]["coverage"]) < 1e-6, f"round3: horizon {h} {d} pooled coverage")
+                check(not (set(z["lab_v"]) & {d}), f"round3: horizon {h} {d} source holds the target")
+
+
 def main():
     rep, im = js("repeated_split_summary.json")["per_mode"], js("interval_metrics.json")["main"]
     for s in SPLITS:
@@ -208,6 +328,9 @@ def main():
                 check(abs(np.mean(x) - m[name]["mean"]) < 0.02 * max(1, abs(m[name]["mean"]) / 10), f"transfer {d} {name}")
     decisions()
     new_population()
+    deployment()
+    review()
+    round3()
     print(f"{passed} passed, {failed} failed")
     sys.exit(1 if failed else 0)
 

@@ -1,0 +1,21 @@
+h=1
+  pooled         {'coverage': 60.28, 'min': 10.53, 'max': 99.85, 'n_at_least_90': 3, 'first': 67.08, 'is_over_own': 1.51}
+  pooled_online  {'coverage': 87.37, 'min': 76.97, 'max': 96.44, 'n_at_least_90': 3, 'first': 85.47, 'is_over_own': 1.08}
+  rough          {'coverage': 97.31, 'min': 88.61, 'max': 100.0, 'n_at_least_90': 6, 'first': 98.66, 'is_over_own': 1.58}
+  rough_online   {'coverage': 93.34, 'min': 89.41, 'max': 100.0, 'n_at_least_90': 6, 'first': 98.66, 'is_over_own': 1.23}
+  own            {'coverage': 88.71, 'min': 81.11, 'max': 94.14, 'n_at_least_90': 3, 'first': 92.2, 'is_over_own': 1.0}
+  per dataset rough_online: {'MIT': 91.8, 'RWTH': 90.6, 'XJTU': 91.7, 'BIT': 89.4, 'CALCE': 90.5, 'Oxford': 100.0, 'NASA': 99.3}
+h=10
+  pooled         {'coverage': 60.5, 'min': 13.64, 'max': 99.99, 'n_at_least_90': 3, 'first': 64.85, 'is_over_own': 1.86}
+  pooled_online  {'coverage': 81.21, 'min': 61.6, 'max': 98.46, 'n_at_least_90': 1, 'first': 71.62, 'is_over_own': 1.32}
+  rough          {'coverage': 94.74, 'min': 69.22, 'max': 100.0, 'n_at_least_90': 6, 'first': 95.71, 'is_over_own': 2.26}
+  rough_online   {'coverage': 91.26, 'min': 83.64, 'max': 100.0, 'n_at_least_90': 3, 'first': 96.49, 'is_over_own': 1.68}
+  own            {'coverage': 88.33, 'min': 77.6, 'max': 96.33, 'n_at_least_90': 3, 'first': 90.36, 'is_over_own': 1.0}
+  per dataset rough_online: {'MIT': 88.5, 'RWTH': 86.7, 'XJTU': 92.9, 'BIT': 83.6, 'CALCE': 87.1, 'Oxford': 100.0, 'NASA': 100.0}
+h=50
+  pooled         {'coverage': 59.08, 'min': 14.55, 'max': 98.41, 'n_at_least_90': 2, 'first': 58.43, 'is_over_own': 1.38}
+  pooled_online  {'coverage': 62.08, 'min': 14.55, 'max': 91.27, 'n_at_least_90': 1, 'first': 58.43, 'is_over_own': 1.25}
+  rough          {'coverage': 95.31, 'min': 79.09, 'max': 100.0, 'n_at_least_90': 6, 'first': 96.71, 'is_over_own': 1.61}
+  rough_online   {'coverage': 87.0, 'min': 77.46, 'max': 100.0, 'n_at_least_90': 2, 'first': 96.71, 'is_over_own': 1.43}
+  own            {'coverage': 87.22, 'min': 67.65, 'max': 100.0, 'n_at_least_90': 2, 'first': 89.11, 'is_over_own': 1.0}
+  per dataset rough_online: {'MIT': 85.5, 'RWTH': 77.5, 'XJTU': 85.3, 'BIT': 79.1, 'CALCE': 81.5, 'Oxford': 100.0, 'NASA': 100.0}

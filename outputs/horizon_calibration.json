@@ -1,0 +1,862 @@
+{
+ "horizons": [
+  1,
+  10,
+  50
+ ],
+ "first": 20,
+ "results": {
+  "1": {
+   "per_dataset": {
+    "MIT": {
+     "margin": 5.009710713751089,
+     "cells": 20,
+     "pooled": {
+      "coverage": 99.85096870342772,
+      "first": 100.0,
+      "is_over_own": 3.7168709743174784,
+      "width_over_own": 7.041986680639116
+     },
+     "pooled_online": {
+      "coverage": 96.44453906748988,
+      "first": 100.0,
+      "is_over_own": 1.9174103381198206,
+      "width_over_own": 3.240007743115363
+     },
+     "rough": {
+      "coverage": 99.14839259101555,
+      "first": 99.5,
+      "is_over_own": 1.4693521826367424,
+      "width_over_own": 2.449123915900981
+     },
+     "rough_online": {
+      "coverage": 91.8245688737492,
+      "first": 99.5,
+      "is_over_own": 0.935883604795803,
+      "width_over_own": 1.1860422836829578
+     },
+     "own": {
+      "coverage": 92.43488751685473,
+      "first": 91.0,
+      "is_over_own": 1.0,
+      "width_over_own": 1.0
+     }
+    },
+    "RWTH": {
+     "margin": 5.638407705695761,
+     "cells": 7,
+     "pooled": {
+      "coverage": 96.1977186311787,
+      "first": 92.85714285714286,
+      "is_over_own": 1.057582806344219,
+      "width_over_own": 1.674074810603821
+     },
+     "pooled_online": {
+      "coverage": 90.35171102661596,
+      "first": 92.14285714285714,
+      "is_over_own": 0.9730780398631437,
+      "width_over_own": 1.6402719039366187
+     },
+     "rough": {
+      "coverage": 98.41967680608364,
+      "first": 99.28571428571429,
+      "is_over_own": 1.3710769106629543,
+      "width_over_own": 3.1215373491805676
+     },
+     "rough_online": {
+      "coverage": 90.58341254752852,
+      "first": 99.28571428571429,
+      "is_over_own": 0.9803863602623889,
+      "width_over_own": 1.6777984516591624
+     },
+     "own": {
+      "coverage": 87.95746197718631,
+      "first": 76.42857142857142,
+      "is_over_own": 1.0,
+      "width_over_own": 1.0
+     }
+    },
+    "XJTU": {
+     "margin": 1.8395187482149826,
+     "cells": 8,
+     "pooled": {
+      "coverage": 91.20781527531084,
+      "first": 96.25,
+      "is_over_own": 0.9686562998688643,
+      "width_over_own": 0.8475837946182161
+     },
+     "pooled_online": {
+      "coverage": 89.47602131438721,
+      "first": 96.25,
+      "is_over_own": 0.887126441993456,
+      "width_over_own": 0.7671742510164019
+     },
+     "rough": {
+      "coverage": 97.86856127886323,
+      "first": 100.0,
+      "is_over_own": 1.4515612454909177,
+      "width_over_own": 1.8317158867718542
+     },
+     "rough_online": {
+      "coverage": 91.74067495559503,
+      "first": 100.0,
+      "is_over_own": 1.024158914177878,
+      "width_over_own": 1.0774246948010857
+     },
+     "own": {
+      "coverage": 94.13854351687388,
+      "first": 97.5,
+      "is_over_own": 1.0,
+      "width_over_own": 1.0
+     }
+    },
+    "BIT": {
+     "margin": 2.1086881539911535,
+     "cells": 11,
+     "pooled": {
+      "coverage": 23.24510932105869,
+      "first": 25.454545454545453,
+      "is_over_own": 1.17515878867464,
+      "width_over_own": 0.023724468440753304
+     },
+     "pooled_online": {
+      "coverage": 83.77445339470655,
+      "first": 79.0909090909091,
+      "is_over_own": 1.002850560900306,
+      "width_over_own": 1.000868606875266
+     },
+     "rough": {
+      "coverage": 88.60759493670885,
+      "first": 91.81818181818183,
+      "is_over_own": 0.9577999501136196,
+      "width_over_own": 1.2403424772242309
+     },
+     "rough_online": {
+      "coverage": 89.41311852704258,
+      "first": 91.81818181818183,
+      "is_over_own": 0.9613442882758809,
+      "width_over_own": 1.618806399441791
+     },
+     "own": {
+      "coverage": 87.80207134637514,
+      "first": 90.45454545454545,
+      "is_over_own": 1.0,
+      "width_over_own": 1.0
+     }
+    },
+    "CALCE": {
+     "margin": 2.2385528548770575,
+     "cells": 2,
+     "pooled": {
+      "coverage": 35.40827535701208,
+      "first": 70.0,
+      "is_over_own": 1.259452866296927,
+      "width_over_own": 0.12666011818156128
+     },
+     "pooled_online": {
+      "coverage": 90.07689491028927,
+      "first": 82.5,
+      "is_over_own": 0.8765542948489504,
+      "width_over_own": 2.2537719569769314
+     },
+     "rough": {
+      "coverage": 97.14390333211279,
+      "first": 100.0,
+      "is_over_own": 1.1297573476669982,
+      "width_over_own": 4.892964452657125
+     },
+     "rough_online": {
+      "coverage": 90.47967777370927,
+      "first": 100.0,
+      "is_over_own": 0.8935482485022849,
+      "width_over_own": 2.375679000600712
+     },
+     "own": {
+      "coverage": 81.10582204320762,
+      "first": 100.0,
+      "is_over_own": 1.0,
+      "width_over_own": 1.0
+     }
+    },
+    "Oxford": {
+     "margin": 2.3482778978782455,
+     "cells": 1,
+     "pooled": {
+      "coverage": 65.51724137931035,
+      "first": 70.0,
+      "is_over_own": 1.2107253259955821,
+      "width_over_own": 0.5852338335535324
+     },
+     "pooled_online": {
+      "coverage": 84.48275862068965,
+      "first": 85.0,
+      "is_over_own": 1.0455904816800312,
+      "width_over_own": 0.8402354647448991
+     },
+     "rough": {
+      "coverage": 100.0,
+      "first": 100.0,
+      "is_over_own": 3.1861708420669523,
+      "width_over_own": 4.841985124492758
+     },
+     "rough_online": {
+      "coverage": 100.0,
+      "first": 100.0,
+      "is_over_own": 2.9453611472747987,
+      "width_over_own": 4.476029556566954
+     },
+     "own": {
+      "coverage": 91.37931034482759,
+      "first": 95.0,
+      "is_over_own": 1.0,
+      "width_over_own": 1.0
+     }
+    },
+    "NASA": {
+     "margin": 3.1148117720429753,
+     "cells": 3,
+     "pooled": {
+      "coverage": 10.526315789473683,
+      "first": 15.0,
+      "is_over_own": 2.6785339014700806,
+      "width_over_own": 0.06867646748038184
+     },
+     "pooled_online": {
+      "coverage": 76.97368421052632,
+      "first": 63.33333333333333,
+      "is_over_own": 1.1252276786650905,
+      "width_over_own": 0.94688016664317
+     },
+     "rough": {
+      "coverage": 100.0,
+      "first": 100.0,
+      "is_over_own": 2.388269354214306,
+      "width_over_own": 4.671850695535435
+     },
+     "rough_online": {
+      "coverage": 99.3421052631579,
+      "first": 100.0,
+      "is_over_own": 1.8390739275903554,
+      "width_over_own": 3.505595450893928
+     },
+     "own": {
+      "coverage": 86.18421052631578,
+      "first": 95.0,
+      "is_over_own": 1.0,
+      "width_over_own": 1.0
+     }
+    }
+   },
+   "summary": {
+    "pooled": {
+     "coverage": 60.27906349382459,
+     "min": 10.526315789473683,
+     "max": 99.85096870342772,
+     "n_at_least_90": 3,
+     "first": 67.08024118738405,
+     "is_over_own": 1.514498942552417
+    },
+    "pooled_online": {
+     "coverage": 87.36858036352928,
+     "min": 76.97368421052632,
+     "max": 96.44453906748988,
+     "n_at_least_90": 3,
+     "first": 85.47387136672852,
+     "is_over_own": 1.0798220468205277
+    },
+    "rough": {
+     "coverage": 97.31258984925486,
+     "min": 88.60759493670885,
+     "max": 100.0,
+     "n_at_least_90": 6,
+     "first": 98.65769944341373,
+     "is_over_own": 1.5753479441969704
+    },
+    "rough_online": {
+     "coverage": 93.34050827725466,
+     "min": 89.41311852704258,
+     "max": 100.0,
+     "n_at_least_90": 6,
+     "first": 98.65769944341373,
+     "is_over_own": 1.2346151236301435
+    },
+    "own": {
+     "coverage": 88.71461532452015,
+     "min": 81.10582204320762,
+     "max": 94.13854351687388,
+     "n_at_least_90": 3,
+     "first": 92.19758812615954,
+     "is_over_own": 1.0
+    }
+   }
+  },
+  "10": {
+   "per_dataset": {
+    "MIT": {
+     "margin": 3.953730646705297,
+     "cells": 20,
+     "pooled": {
+      "coverage": 99.98562288836172,
+      "first": 100.0,
+      "is_over_own": 7.098085022931073,
+      "width_over_own": 12.280550001363622
+     },
+     "pooled_online": {
+      "coverage": 98.4616490547049,
+      "first": 100.0,
+      "is_over_own": 4.85105630658494,
+      "width_over_own": 8.287408314165024
+     },
+     "rough": {
+      "coverage": 99.12299619006542,
+      "first": 100.0,
+      "is_over_own": 1.4162269932649019,
+      "width_over_own": 2.302358482285021
+     },
+     "rough_online": {
+      "coverage": 88.54863058011645,
+      "first": 100.0,
+      "is_over_own": 0.939489244586502,
+      "width_over_own": 1.1598829388332155
+     },
+     "own": {
+      "coverage": 90.74832866077205,
+      "first": 90.75,
+      "is_over_own": 1.0,
+      "width_over_own": 1.0
+     }
+    },
+    "RWTH": {
+     "margin": 3.4449117222664745,
+     "cells": 7,
+     "pooled": {
+      "coverage": 96.21325064106387,
+      "first": 100.0,
+      "is_over_own": 1.213120481793722,
+      "width_over_own": 3.0836744467184287
+     },
+     "pooled_online": {
+      "coverage": 86.91633371101437,
+      "first": 100.0,
+      "is_over_own": 1.1746021968681275,
+      "width_over_own": 1.8523058136831627
+     },
+     "rough": {
+      "coverage": 95.51553461744886,
+      "first": 100.0,
+      "is_over_own": 1.1668061428918959,
+      "width_over_own": 2.6640498194553044
+     },
+     "rough_online": {
+      "coverage": 86.70165185759437,
+      "first": 100.0,
+      "is_over_own": 1.17324868347539,
+      "width_over_own": 1.8319708563999155
+     },
+     "own": {
+      "coverage": 89.25994394418272,
+      "first": 88.57142857142857,
+      "is_over_own": 1.0,
+      "width_over_own": 1.0
+     }
+    },
+    "XJTU": {
+     "margin": 3.5893034297181337,
+     "cells": 8,
+     "pooled": {
+      "coverage": 93.25688073394495,
+      "first": 92.5,
+      "is_over_own": 0.9076168787116199,
+      "width_over_own": 0.7473765858108028
+     },
+     "pooled_online": {
+      "coverage": 85.45871559633026,
+      "first": 92.5,
+      "is_over_own": 0.8283991797166098,
+      "width_over_own": 0.5874123702499582
+     },
+     "rough": {
+      "coverage": 99.58715596330275,
+      "first": 100.0,
+      "is_over_own": 1.6514943102839033,
+      "width_over_own": 2.2194155519913865
+     },
+     "rough_online": {
+      "coverage": 92.88990825688074,
+      "first": 100.0,
+      "is_over_own": 1.2301084057075142,
+      "width_over_own": 1.4425806730293362
+     },
+     "own": {
+      "coverage": 96.3302752293578,
+      "first": 95.0,
+      "is_over_own": 1.0,
+      "width_over_own": 1.0
+     }
+    },
+    "BIT": {
+     "margin": 1.4312737556790014,
+     "cells": 11,
+     "pooled": {
+      "coverage": 13.636363636363635,
+      "first": 7.727272727272727,
+      "is_over_own": 2.307008390618738,
+      "width_over_own": 0.01763573208759405
+     },
+     "pooled_online": {
+      "coverage": 67.4025974025974,
+      "first": 31.363636363636367,
+      "is_over_own": 1.1085441466073802,
+      "width_over_own": 0.5157033604300851
+     },
+     "rough": {
+      "coverage": 69.22077922077922,
+      "first": 70.0,
+      "is_over_own": 1.20172516103824,
+      "width_over_own": 0.485269800502476
+     },
+     "rough_online": {
+      "coverage": 83.63636363636363,
+      "first": 75.45454545454545,
+      "is_over_own": 0.8534475130907087,
+      "width_over_own": 0.7160768316937841
+     },
+     "own": {
+      "coverage": 87.14285714285714,
+      "first": 88.18181818181819,
+      "is_over_own": 1.0,
+      "width_over_own": 1.0
+     }
+    },
+    "CALCE": {
+     "margin": 3.6930543108025096,
+     "cells": 2,
+     "pooled": {
+      "coverage": 21.636564688536673,
+      "first": 55.00000000000001,
+      "is_over_own": 1.6674698660136267,
+      "width_over_own": 0.0962397837064337
+     },
+     "pooled_online": {
+      "coverage": 84.92443789163288,
+      "first": 65.0,
+      "is_over_own": 0.7956885655504505,
+      "width_over_own": 1.2193418424993498
+     },
+     "rough": {
+      "coverage": 99.74198304460006,
+      "first": 100.0,
+      "is_over_own": 2.604727733830867,
+      "width_over_own": 9.154311015108316
+     },
+     "rough_online": {
+      "coverage": 87.06229266494655,
+      "first": 100.0,
+      "is_over_own": 0.9522586969338375,
+      "width_over_own": 1.9693237183231818
+     },
+     "own": {
+      "coverage": 83.33947659417619,
+      "first": 97.5,
+      "is_over_own": 1.0,
+      "width_over_own": 1.0
+     }
+    },
+    "Oxford": {
+     "margin": 3.4514591350954746,
+     "cells": 1,
+     "pooled": {
+      "coverage": 79.59183673469387,
+      "first": 85.0,
+      "is_over_own": 0.9774681398957028,
+      "width_over_own": 0.6176625536846885
+     },
+     "pooled_online": {
+      "coverage": 83.6734693877551,
+      "first": 85.0,
+      "is_over_own": 1.0237792487429538,
+      "width_over_own": 0.7464349678548511
+     },
+     "rough": {
+      "coverage": 100.0,
+      "first": 100.0,
+      "is_over_own": 4.983292937159655,
+      "width_over_own": 5.971498341884456
+     },
+     "rough_online": {
+      "coverage": 100.0,
+      "first": 100.0,
+      "is_over_own": 4.876620700561953,
+      "width_over_own": 5.843672606572304
+     },
+     "own": {
+      "coverage": 93.87755102040816,
+      "first": 100.0,
+      "is_over_own": 1.0,
+      "width_over_own": 1.0
+     }
+    },
+    "NASA": {
+     "margin": 3.126330908723819,
+     "cells": 3,
+     "pooled": {
+      "coverage": 19.2,
+      "first": 13.725490196078432,
+      "is_over_own": 2.6378817616141266,
+      "width_over_own": 0.16272072420264855
+     },
+     "pooled_online": {
+      "coverage": 61.6,
+      "first": 27.450980392156865,
+      "is_over_own": 1.6234451663531388,
+      "width_over_own": 0.7928963386524968
+     },
+     "rough": {
+      "coverage": 100.0,
+      "first": 100.0,
+      "is_over_own": 7.139381347120391,
+      "width_over_own": 13.845093746651498
+     },
+     "rough_online": {
+      "coverage": 100.0,
+      "first": 100.0,
+      "is_over_own": 6.9025069825559004,
+      "width_over_own": 13.385733527030137
+     },
+     "own": {
+      "coverage": 77.60000000000001,
+      "first": 72.54901960784314,
+      "is_over_own": 1.0,
+      "width_over_own": 1.0
+     }
+    }
+   },
+   "summary": {
+    "pooled": {
+     "coverage": 60.502931331852096,
+     "min": 13.636363636363635,
+     "max": 99.98562288836172,
+     "n_at_least_90": 3,
+     "first": 64.85039470333588,
+     "is_over_own": 1.861727501981393
+    },
+    "pooled_online": {
+     "coverage": 81.20531472057642,
+     "min": 61.6,
+     "max": 98.4616490547049,
+     "n_at_least_90": 1,
+     "first": 71.61637382225618,
+     "is_over_own": 1.3183030689137387
+    },
+    "rough": {
+     "coverage": 94.74120700517089,
+     "min": 69.22077922077922,
+     "max": 100.0,
+     "n_at_least_90": 6,
+     "first": 95.71428571428571,
+     "is_over_own": 2.262971166077794
+    },
+    "rough_online": {
+     "coverage": 91.26269242798597,
+     "min": 83.63636363636363,
+     "max": 100.0,
+     "n_at_least_90": 3,
+     "first": 96.4935064935065,
+     "is_over_own": 1.675649832274051
+    },
+    "own": {
+     "coverage": 88.32834751310772,
+     "min": 77.60000000000001,
+     "max": 96.3302752293578,
+     "n_at_least_90": 3,
+     "first": 90.36460948015568,
+     "is_over_own": 1.0
+    }
+   }
+  },
+  "50": {
+   "per_dataset": {
+    "MIT": {
+     "margin": 2.731167976191103,
+     "cells": 20,
+     "pooled": {
+      "coverage": 98.40591869422623,
+      "first": 95.0,
+      "is_over_own": 1.5823324546597137,
+      "width_over_own": 3.778427300814984
+     },
+     "pooled_online": {
+      "coverage": 91.2745023262909,
+      "first": 95.0,
+      "is_over_own": 1.3473777629850192,
+      "width_over_own": 2.470471146470457
+     },
+     "rough": {
+      "coverage": 96.88810922126459,
+      "first": 99.25,
+      "is_over_own": 1.060188295046414,
+      "width_over_own": 2.265568187369193
+     },
+     "rough_online": {
+      "coverage": 85.546487682099,
+      "first": 99.25,
+      "is_over_own": 0.9773999459909741,
+      "width_over_own": 1.3553125192667432
+     },
+     "own": {
+      "coverage": 87.91854168255662,
+      "first": 87.75,
+      "is_over_own": 1.0,
+      "width_over_own": 1.0
+     }
+    },
+    "RWTH": {
+     "margin": 2.376298333616947,
+     "cells": 7,
+     "pooled": {
+      "coverage": 95.86390927284857,
+      "first": 98.57142857142858,
+      "is_over_own": 1.086278544543791,
+      "width_over_own": 1.463132232809719
+     },
+     "pooled_online": {
+      "coverage": 77.20298380738674,
+      "first": 98.57142857142858,
+      "is_over_own": 1.2876559374788263,
+      "width_over_own": 0.8772892024909511
+     },
+     "rough": {
+      "coverage": 98.65364788646977,
+      "first": 100.0,
+      "is_over_own": 1.4650728358179097,
+      "width_over_own": 2.2796575235456413
+     },
+     "rough_online": {
+      "coverage": 77.46376372126872,
+      "first": 100.0,
+      "is_over_own": 1.313209105754925,
+      "width_over_own": 0.9279488748884803
+     },
+     "own": {
+      "coverage": 89.6840317787616,
+      "first": 96.42857142857143,
+      "is_over_own": 1.0,
+      "width_over_own": 1.0
+     }
+    },
+    "XJTU": {
+     "margin": 2.5127582635911563,
+     "cells": 8,
+     "pooled": {
+      "coverage": 71.72043010752688,
+      "first": 83.125,
+      "is_over_own": 1.22868099298591,
+      "width_over_own": 0.40345855240169887
+     },
+     "pooled_online": {
+      "coverage": 75.75268817204301,
+      "first": 83.125,
+      "is_over_own": 1.0888015611336441,
+      "width_over_own": 0.4701914324026715
+     },
+     "rough": {
+      "coverage": 92.74193548387096,
+      "first": 100.0,
+      "is_over_own": 1.0385374666678333,
+      "width_over_own": 1.2723591647168515
+     },
+     "rough_online": {
+      "coverage": 85.3225806451613,
+      "first": 100.0,
+      "is_over_own": 1.1032250474671532,
+      "width_over_own": 0.9883554552421804
+     },
+     "own": {
+      "coverage": 91.39784946236558,
+      "first": 98.125,
+      "is_over_own": 1.0,
+      "width_over_own": 1.0
+     }
+    },
+    "BIT": {
+     "margin": 1.5929197232621932,
+     "cells": 11,
+     "pooled": {
+      "coverage": 14.545454545454545,
+      "first": 10.0,
+      "is_over_own": 2.5988808204837075,
+      "width_over_own": 0.03948072859480775
+     },
+     "pooled_online": {
+      "coverage": 14.545454545454545,
+      "first": 10.0,
+      "is_over_own": 2.5988808204837075,
+      "width_over_own": 0.03948072859480775
+     },
+     "rough": {
+      "coverage": 79.0909090909091,
+      "first": 77.72727272727272,
+      "is_over_own": 1.0448414999079152,
+      "width_over_own": 0.7499336479457626
+     },
+     "rough_online": {
+      "coverage": 79.0909090909091,
+      "first": 77.72727272727272,
+      "is_over_own": 1.0448414999079152,
+      "width_over_own": 0.7499336479457626
+     },
+     "own": {
+      "coverage": 88.18181818181819,
+      "first": 89.0909090909091,
+      "is_over_own": 1.0,
+      "width_over_own": 1.0
+     }
+    },
+    "CALCE": {
+     "margin": 2.143050312591091,
+     "cells": 2,
+     "pooled": {
+      "coverage": 34.67527535131029,
+      "first": 35.0,
+      "is_over_own": 1.7055819902377165,
+      "width_over_own": 0.21133990333582126
+     },
+     "pooled_online": {
+      "coverage": 77.44018230155716,
+      "first": 35.0,
+      "is_over_own": 0.9958950619181164,
+      "width_over_own": 0.8831691197838016
+     },
+     "rough": {
+      "coverage": 99.8101025446259,
+      "first": 100.0,
+      "is_over_own": 2.4590013511735296,
+      "width_over_own": 5.959066877621251
+     },
+     "rough_online": {
+      "coverage": 81.54196733763767,
+      "first": 100.0,
+      "is_over_own": 1.1887528435703247,
+      "width_over_own": 1.5141669789175296
+     },
+     "own": {
+      "coverage": 85.71971135586783,
+      "first": 100.0,
+      "is_over_own": 1.0,
+      "width_over_own": 1.0
+     }
+    },
+    "Oxford": {
+     "margin": 2.502901654703345,
+     "cells": 1,
+     "pooled": {
+      "coverage": 77.77777777777779,
+      "first": 77.77777777777779,
+      "is_over_own": 0.4217140757691435,
+      "width_over_own": 0.35986334608073645
+     },
+     "pooled_online": {
+      "coverage": 77.77777777777779,
+      "first": 77.77777777777779,
+      "is_over_own": 0.4217140757691435,
+      "width_over_own": 0.35986334608073645
+     },
+     "rough": {
+      "coverage": 100.0,
+      "first": 100.0,
+      "is_over_own": 2.8128275819728725,
+      "width_over_own": 2.8128275819728725
+     },
+     "rough_online": {
+      "coverage": 100.0,
+      "first": 100.0,
+      "is_over_own": 2.8128275819728725,
+      "width_over_own": 2.8128275819728725
+     },
+     "own": {
+      "coverage": 100.0,
+      "first": 100.0,
+      "is_over_own": 1.0,
+      "width_over_own": 1.0
+     }
+    },
+    "NASA": {
+     "margin": 2.2397143175360217,
+     "cells": 2,
+     "pooled": {
+      "coverage": 20.588235294117645,
+      "first": 9.523809523809524,
+      "is_over_own": 2.3559381089200992,
+      "width_over_own": 0.149329768871545
+     },
+     "pooled_online": {
+      "coverage": 20.588235294117645,
+      "first": 9.523809523809524,
+      "is_over_own": 2.3559381089200992,
+      "width_over_own": 0.149329768871545
+     },
+     "rough": {
+      "coverage": 100.0,
+      "first": 100.0,
+      "is_over_own": 2.4470367257645464,
+      "width_over_own": 6.313291981698756
+     },
+     "rough_online": {
+      "coverage": 100.0,
+      "first": 100.0,
+      "is_over_own": 2.4470367257645464,
+      "width_over_own": 6.313291981698756
+     },
+     "own": {
+      "coverage": 67.64705882352942,
+      "first": 52.38095238095239,
+      "is_over_own": 1.0,
+      "width_over_own": 1.0
+     }
+    }
+   },
+   "summary": {
+    "pooled": {
+     "coverage": 59.08242872046599,
+     "min": 14.545454545454545,
+     "max": 98.40591869422623,
+     "n_at_least_90": 2,
+     "first": 58.428287981859405,
+     "is_over_own": 1.375180988195163
+    },
+    "pooled_online": {
+     "coverage": 62.0831177463754,
+     "min": 14.545454545454545,
+     "max": 91.2745023262909,
+     "n_at_least_90": 1,
+     "first": 58.428287981859405,
+     "is_over_own": 1.2533142580063166
+    },
+    "rough": {
+     "coverage": 95.31210060387718,
+     "min": 79.0909090909091,
+     "max": 100.0,
+     "n_at_least_90": 6,
+     "first": 96.71103896103897,
+     "is_over_own": 1.613964141744482
+    },
+    "rough_online": {
+     "coverage": 86.99510121101083,
+     "min": 77.46376372126872,
+     "max": 100.0,
+     "n_at_least_90": 2,
+     "first": 96.71103896103897,
+     "is_over_own": 1.4279522951373982
+    },
+    "own": {
+     "coverage": 87.22128732641417,
+     "min": 67.64705882352942,
+     "max": 100.0,
+     "n_at_least_90": 2,
+     "first": 89.11077612863328,
+     "is_over_own": 1.0
+    }
+   }
+  }
+ }
+}

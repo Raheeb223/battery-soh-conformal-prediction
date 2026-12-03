@@ -104,6 +104,16 @@ noise_mechanism.py                            # when the history noise stands fo
 external_validation.py --dataset tongji       # second external test, same fixed rule
 decision_consequences.py                      # derating (85%) and replacement (80%) decisions on the lower bound
 law_new_population.py                         # error bound of the law for a population not yet seen
+deployment_checks.py                          # sparse SOH outcomes, roughness-range flag, start-up width, repeated fleet labels
+horizon_calibration.py                        # the protocol at horizons of 10 and 50 cycles (GPU once for predictions)
+lodo_balanced.py                              # dataset-balanced source models (GPU, about an hour)
+lodo_balanced_summary.py                      # balanced against standard training
+review_baselines.py                           # normalized and weighted conformal, ACI/own history from the start, persistence,
+                                              # fleet protocol, one-sided decisions, per-cell coverage, logistic comparison
+review_round3.py                              # ablation of the protocol, coverage-width frontier, roughness without the last
+                                              # step, accuracy of the relation as a diagnostic, fleet vehicle-bootstrap intervals
+lodo_horizon.py                               # predictors at horizons 10 and 50 trained without the target (GPU, about an hour)
+horizon_lodo_calibration.py                   # the protocol at those horizons with the predictor also left out
 make_results_registry.py                      # every result -> results_registry.json (+ number macros)
 ```
 

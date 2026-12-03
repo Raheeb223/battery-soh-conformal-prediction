@@ -1,0 +1,140 @@
+10 BIT 72 10.24 MAE 14.48 16.04 {'pooled': 4.9, 'pooled_online': 61.6, 'rough': 98.6, 'rough_online': 98.7, 'own': 89.9} shared {'pooled': 13.6, 'pooled_online': 67.4, 'rough': 69.2, 'rough_online': 83.6, 'own': 87.1}
+10 CALCE 11 3.3 MAE 1.66 1.82 {'pooled': 18.2, 'pooled_online': 83.8, 'rough': 83.8, 'rough_online': 85.3, 'own': 89.8} shared {'pooled': 21.6, 'pooled_online': 84.9, 'rough': 99.7, 'rough_online': 87.1, 'own': 83.3}
+10 RWTH 48 4.58 MAE 0.5 0.49 {'pooled': 70.9, 'pooled_online': 85.3, 'rough': 93.4, 'rough_online': 85.5, 'own': 90.0} shared {'pooled': 96.2, 'pooled_online': 86.9, 'rough': 95.5, 'rough_online': 86.7, 'own': 89.3}
+10 XJTU 48 3.95 MAE 0.5 0.95 {'pooled': 66.5, 'pooled_online': 76.9, 'rough': 99.2, 'rough_online': 90.4, 'own': 89.9} shared {'pooled': 93.3, 'pooled_online': 85.5, 'rough': 99.6, 'rough_online': 92.9, 'own': 96.3}
+50 BIT 72 6.62 MAE 25.5 25.88 {'pooled': 2.5, 'pooled_online': 2.5, 'rough': 100.0, 'rough_online': 100.0, 'own': 90.0} shared {'pooled': 14.5, 'pooled_online': 14.5, 'rough': 79.1, 'rough_online': 79.1, 'own': 88.2}
+50 CALCE 11 2.07 MAE 2.41 3.0 {'pooled': 32.1, 'pooled_online': 78.6, 'rough': 86.9, 'rough_online': 81.0, 'own': 90.0} shared {'pooled': 34.7, 'pooled_online': 77.4, 'rough': 99.8, 'rough_online': 81.5, 'own': 85.7}
+50 RWTH 48 6.35 MAE 1.96 1.7 {'pooled': 51.4, 'pooled_online': 68.3, 'rough': 89.5, 'rough_online': 70.3, 'own': 90.0} shared {'pooled': 95.9, 'pooled_online': 77.2, 'rough': 98.7, 'rough_online': 77.5, 'own': 89.7}
+50 XJTU 47 30.44 MAE 2.07 3.63 {'pooled': 42.1, 'pooled_online': 51.7, 'rough': 100.0, 'rough_online': 100.0, 'own': 89.9} shared {'pooled': 71.7, 'pooled_online': 75.8, 'rough': 92.7, 'rough_online': 85.3, 'own': 91.4}
+{
+"10": {
+"pooled": {
+"coverage": 40.095644905520274,
+"min": 4.900793650793651,
+"max": 70.86191179984601,
+"n_at_least_90": 0,
+"n": 4,
+"first": 39.575354702712566,
+"is_over_own": 1.7604451643325967,
+"shared_coverage": 56.18576492497728,
+"shared_min": 13.636363636363635
+},
+"pooled_online": {
+"coverage": 76.89747306929148,
+"min": 61.56746031746032,
+"max": 85.26191887993062,
+"n_at_least_90": 0,
+"n": 4,
+"first": 47.14161993876061,
+"is_over_own": 1.130936126331288,
+"shared_coverage": 81.17552115039372,
+"shared_min": 67.4025974025974
+},
+"rough": {
+"coverage": 93.75798310909317,
+"min": 83.76282051282051,
+"max": 99.2472755870127,
+"n_at_least_90": 3,
+"n": 4,
+"first": 94.02488957051924,
+"is_over_own": 1.5087042410198015,
+"shared_coverage": 91.01636321153272,
+"shared_min": 69.22077922077922
+},
+"rough_online": {
+"coverage": 89.9729151386566,
+"min": 85.27564102564102,
+"max": 98.67063492063492,
+"n_at_least_90": 2,
+"n": 4,
+"first": 94.93398047961014,
+"is_over_own": 1.1882224562964916,
+"shared_coverage": 87.57255410394632,
+"shared_min": 83.63636363636363
+},
+"own": {
+"coverage": 89.89396434626026,
+"min": 89.7948717948718,
+"max": 89.991415397414,
+"n_at_least_90": 1,
+"n": 4,
+"first": 86.42160848656597,
+"is_over_own": 1.0,
+"shared_coverage": 89.01813822764348,
+"shared_min": 83.33947659417619
+},
+"mae_network": 4.283312626648694,
+"mae_persistence": 4.824545094743371,
+"datasets": [
+"BIT",
+"CALCE",
+"RWTH",
+"XJTU"
+]
+},
+"50": {
+"pooled": {
+"coverage": 32.015312371210875,
+"min": 2.4537037037037037,
+"max": 51.44544578790525,
+"n_at_least_90": 0,
+"n": 4,
+"first": 32.025692429615304,
+"is_over_own": 2.1966710707168193,
+"shared_coverage": 54.20126731928507,
+"shared_min": 14.545454545454545
+},
+"pooled_online": {
+"coverage": 50.25990617476555,
+"min": 2.4537037037037037,
+"max": 78.58179419525067,
+"n_at_least_90": 0,
+"n": 4,
+"first": 32.025692429615304,
+"is_over_own": 1.5317619416041093,
+"shared_coverage": 61.235327206610364,
+"shared_min": 14.545454545454545
+},
+"rough": {
+"coverage": 94.09685462746967,
+"min": 86.91292875989446,
+"max": 100.0,
+"n_at_least_90": 2,
+"n": 4,
+"first": 94.72064393939394,
+"is_over_own": 2.792159533025727,
+"shared_coverage": 92.57414875146893,
+"shared_min": 79.0909090909091
+},
+"rough_online": {
+"coverage": 87.82723690749674,
+"min": 70.29971280149091,
+"max": 100.0,
+"n_at_least_90": 2,
+"n": 4,
+"first": 94.72064393939394,
+"is_over_own": 2.324958028484481,
+"shared_coverage": 80.85480519874419,
+"shared_min": 77.46376372126872
+},
+"own": {
+"coverage": 89.96788630070627,
+"min": 89.87179487179488,
+"max": 90.04629629629629,
+"n_at_least_90": 3,
+"n": 4,
+"first": 89.55687191059532,
+"is_over_own": 1.0,
+"shared_coverage": 88.7458526947033,
+"shared_min": 85.71971135586783
+},
+"mae_network": 7.98771339468658,
+"mae_persistence": 8.5507916752249,
+"datasets": [
+"BIT",
+"CALCE",
+"RWTH",
+"XJTU"
+]
+}
+}

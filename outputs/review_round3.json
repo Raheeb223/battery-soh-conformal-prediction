@@ -1,0 +1,2426 @@
+{
+ "relation_accuracy": {
+  "n": 333,
+  "n_unsaturated": 248,
+  "within5_unsat": 57.25806451612904,
+  "within10_unsat": 67.74193548387096,
+  "within5_all": 68.16816816816817,
+  "within10_all": 75.97597597597597,
+  "abs_err_unsat_p50": 4.00395451993016,
+  "abs_err_unsat_p90": 23.403882097676007,
+  "nominal_within10_unsat": 48.79032258064516,
+  "under80": {
+   "n": 127,
+   "flagged": 123,
+   "sensitivity": 96.8503937007874,
+   "specificity": 91.74757281553399,
+   "false_alarm": 17
+  },
+  "bands": {
+   "0-50": {
+    "n": 83,
+    "observed_median": 26.3768115942029,
+    "observed_p10": 7.285446066258858,
+    "observed_p90": 56.62600690448791
+   },
+   "50-80": {
+    "n": 57,
+    "observed_median": 74.46221731936018,
+    "observed_p10": 42.27387393974846,
+    "observed_p90": 88.25418060200668
+   },
+   "80-95": {
+    "n": 76,
+    "observed_median": 91.10484695935979,
+    "observed_p10": 81.79623294782918,
+    "observed_p90": 97.15548462671009
+   },
+   "95-100": {
+    "n": 117,
+    "observed_median": 99.78705784928428,
+    "observed_p10": 96.08630393996248,
+    "observed_p90": 100.0
+   }
+  },
+  "points": [
+   {
+    "kind": "dataset",
+    "predicted": 98.159503690245,
+    "observed": 99.53161592505855
+   },
+   {
+    "kind": "dataset",
+    "predicted": 98.74813100287396,
+    "observed": 99.75871123412107
+   },
+   {
+    "kind": "dataset",
+    "predicted": 99.99878302058,
+    "observed": 99.9929032715918
+   },
+   {
+    "kind": "dataset",
+    "predicted": 99.91293038082279,
+    "observed": 99.97870981477539
+   },
+   {
+    "kind": "dataset",
+    "predicted": 99.17409859776978,
+    "observed": 99.87225888865233
+   },
+   {
+    "kind": "dataset",
+    "predicted": 99.98858826335686,
+    "observed": 99.9858065431836
+   },
+   {
+    "kind": "dataset",
+    "predicted": 60.11522616828873,
+    "observed": 42.2231463878327
+   },
+   {
+    "kind": "dataset",
+    "predicted": 92.50512407304113,
+    "observed": 94.36192965779468
+   },
+   {
+    "kind": "dataset",
+    "predicted": 99.9882331064517,
+    "observed": 99.89900190114068
+   },
+   {
+    "kind": "dataset",
+    "predicted": 99.12747745185358,
+    "observed": 99.12666349809885
+   },
+   {
+    "kind": "dataset",
+    "predicted": 95.56662941923575,
+    "observed": 97.43346007604563
+   },
+   {
+    "kind": "dataset",
+    "predicted": 99.70404349773194,
+    "observed": 99.68512357414448
+   },
+   {
+    "kind": "dataset",
+    "predicted": 52.383301355323475,
+    "observed": 45.60390763765542
+   },
+   {
+    "kind": "dataset",
+    "predicted": 83.2845801566655,
+    "observed": 88.23268206039077
+   },
+   {
+    "kind": "dataset",
+    "predicted": 99.92984440745359,
+    "observed": 100.0
+   },
+   {
+    "kind": "dataset",
+    "predicted": 98.64129342750267,
+    "observed": 99.95559502664298
+   },
+   {
+    "kind": "dataset",
+    "predicted": 93.30112038489841,
+    "observed": 97.69094138543517
+   },
+   {
+    "kind": "dataset",
+    "predicted": 99.47004170031872,
+    "observed": 100.0
+   },
+   {
+    "kind": "dataset",
+    "predicted": 5.189496292342759,
+    "observed": 4.372842347525892
+   },
+   {
+    "kind": "dataset",
+    "predicted": 10.499201591941151,
+    "observed": 21.288837744533947
+   },
+   {
+    "kind": "dataset",
+    "predicted": 13.543520674481202,
+    "observed": 29.689298043728424
+   },
+   {
+    "kind": "dataset",
+    "predicted": 41.687151815567724,
+    "observed": 78.25086306098964
+   },
+   {
+    "kind": "dataset",
+    "predicted": 17.794287383931444,
+    "observed": 41.31185270425777
+   },
+   {
+    "kind": "dataset",
+    "predicted": 64.33873841956239,
+    "observed": 85.50057537399309
+   },
+   {
+    "kind": "dataset",
+    "predicted": 17.706139966295414,
+    "observed": 12.413035518125229
+   },
+   {
+    "kind": "dataset",
+    "predicted": 42.29153867595318,
+    "observed": 38.740388136213845
+   },
+   {
+    "kind": "dataset",
+    "predicted": 50.32781796861663,
+    "observed": 47.49176125961186
+   },
+   {
+    "kind": "dataset",
+    "predicted": 99.27709978825357,
+    "observed": 97.47345294763822
+   },
+   {
+    "kind": "dataset",
+    "predicted": 59.06016587600199,
+    "observed": 57.63456609300622
+   },
+   {
+    "kind": "dataset",
+    "predicted": 96.65819501653392,
+    "observed": 92.05419260344196
+   },
+   {
+    "kind": "dataset",
+    "predicted": 43.022483578537624,
+    "observed": 17.24137931034483
+   },
+   {
+    "kind": "dataset",
+    "predicted": 75.12126233206571,
+    "observed": 55.172413793103445
+   },
+   {
+    "kind": "dataset",
+    "predicted": 82.39408997403655,
+    "observed": 75.86206896551724
+   },
+   {
+    "kind": "dataset",
+    "predicted": 99.84526319508076,
+    "observed": 100.0
+   },
+   {
+    "kind": "dataset",
+    "predicted": 97.79730961747137,
+    "observed": 100.0
+   },
+   {
+    "kind": "dataset",
+    "predicted": 99.1925168695895,
+    "observed": 100.0
+   },
+   {
+    "kind": "dataset",
+    "predicted": 9.753004293576575,
+    "observed": 1.9736842105263157
+   },
+   {
+    "kind": "dataset",
+    "predicted": 24.287642484939383,
+    "observed": 9.868421052631579
+   },
+   {
+    "kind": "dataset",
+    "predicted": 30.99156167740321,
+    "observed": 10.526315789473683
+   },
+   {
+    "kind": "dataset",
+    "predicted": 97.06176220040317,
+    "observed": 98.68421052631578
+   },
+   {
+    "kind": "dataset",
+    "predicted": 70.04249009127454,
+    "observed": 46.71052631578947
+   },
+   {
+    "kind": "dataset",
+    "predicted": 39.1890085704074,
+    "observed": 15.789473684210526
+   },
+   {
+    "kind": "condition",
+    "predicted": 78.90588865341283,
+    "observed": 78.56265356265357
+   },
+   {
+    "kind": "condition",
+    "predicted": 94.20736136559786,
+    "observed": 95.49065233089947
+   },
+   {
+    "kind": "condition",
+    "predicted": 99.93263024928332,
+    "observed": 100.0
+   },
+   {
+    "kind": "condition",
+    "predicted": 12.818766729671138,
+    "observed": 59.49367088607595
+   },
+   {
+    "kind": "field",
+    "predicted": 85.10953347538444,
+    "observed": 85.14020755133583
+   },
+   {
+    "kind": "field",
+    "predicted": 91.30147945578261,
+    "observed": 94.01555954518253
+   },
+   {
+    "kind": "field",
+    "predicted": 6.717280764440786,
+    "observed": 8.0370942812983
+   },
+   {
+    "kind": "field",
+    "predicted": 99.99376629277509,
+    "observed": 99.9858065431836
+   },
+   {
+    "kind": "field",
+    "predicted": 19.422323454013668,
+    "observed": 22.057849414881872
+   },
+   {
+    "kind": "field",
+    "predicted": 99.86969362364877,
+    "observed": 99.77423954372624
+   },
+   {
+    "kind": "field",
+    "predicted": 25.35836291988548,
+    "observed": 28.01943033782292
+   },
+   {
+    "kind": "field",
+    "predicted": 99.62174679530469,
+    "observed": 100.0
+   },
+   {
+    "kind": "field",
+    "predicted": 95.65141853831604,
+    "observed": 97.81408699492161
+   },
+   {
+    "kind": "field",
+    "predicted": 72.19428613779961,
+    "observed": 86.07594936708861
+   },
+   {
+    "kind": "field",
+    "predicted": 62.15760038199028,
+    "observed": 62.99403841907706
+   },
+   {
+    "kind": "field",
+    "predicted": 97.73726256873817,
+    "observed": 94.1047235444892
+   },
+   {
+    "kind": "field",
+    "predicted": 32.97938920111987,
+    "observed": 34.93044822256569
+   },
+   {
+    "kind": "field",
+    "predicted": 99.40363803414975,
+    "observed": 100.0
+   },
+   {
+    "kind": "field",
+    "predicted": 84.1743119766487,
+    "observed": 84.23493044822257
+   },
+   {
+    "kind": "field",
+    "predicted": 92.45310509975747,
+    "observed": 92.76315789473685
+   },
+   {
+    "kind": "field",
+    "predicted": 8.398639673618549,
+    "observed": 8.976660682226212
+   },
+   {
+    "kind": "field",
+    "predicted": 99.98858826335686,
+    "observed": 99.9858065431836
+   },
+   {
+    "kind": "field",
+    "predicted": 23.673014651359402,
+    "observed": 26.98982645122681
+   },
+   {
+    "kind": "field",
+    "predicted": 99.69526617851203,
+    "observed": 99.68512357414448
+   },
+   {
+    "kind": "field",
+    "predicted": 30.443769531556352,
+    "observed": 33.81208856971873
+   },
+   {
+    "kind": "field",
+    "predicted": 99.4672995850355,
+    "observed": 100.0
+   },
+   {
+    "kind": "field",
+    "predicted": 96.74871138775994,
+    "observed": 99.40155595451824
+   },
+   {
+    "kind": "field",
+    "predicted": 64.16843691403392,
+    "observed": 85.50057537399309
+   },
+   {
+    "kind": "field",
+    "predicted": 69.11219702941013,
+    "observed": 73.24955116696589
+   },
+   {
+    "kind": "field",
+    "predicted": 96.61905582778765,
+    "observed": 91.98095935554743
+   },
+   {
+    "kind": "field",
+    "predicted": 38.544840114966384,
+    "observed": 41.4721723518851
+   },
+   {
+    "kind": "field",
+    "predicted": 99.17980789311679,
+    "observed": 100.0
+   },
+   {
+    "kind": "field",
+    "predicted": 88.74761804863958,
+    "observed": 91.2627169359665
+   },
+   {
+    "kind": "field",
+    "predicted": 89.31732951325935,
+    "observed": 86.18421052631578
+   },
+   {
+    "kind": "dataset",
+    "predicted": 97.14289629403483,
+    "observed": 99.16932907348243
+   },
+   {
+    "kind": "dataset",
+    "predicted": 96.84894192819604,
+    "observed": 98.8370607028754
+   },
+   {
+    "kind": "dataset",
+    "predicted": 99.98783704763687,
+    "observed": 99.98722044728434
+   },
+   {
+    "kind": "dataset",
+    "predicted": 99.8364461198439,
+    "observed": 99.94888178913737
+   },
+   {
+    "kind": "dataset",
+    "predicted": 99.98721461652468,
+    "observed": 99.98722044728434
+   },
+   {
+    "kind": "dataset",
+    "predicted": 99.98995717738752,
+    "observed": 99.98722044728434
+   },
+   {
+    "kind": "dataset",
+    "predicted": 66.16249803253658,
+    "observed": 51.842167815545515
+   },
+   {
+    "kind": "dataset",
+    "predicted": 87.37606906328234,
+    "observed": 86.44521036367958
+   },
+   {
+    "kind": "dataset",
+    "predicted": 99.82007015122154,
+    "observed": 99.60779652959354
+   },
+   {
+    "kind": "dataset",
+    "predicted": 99.12284381176221,
+    "observed": 99.03137627763252
+   },
+   {
+    "kind": "dataset",
+    "predicted": 99.7073580165833,
+    "observed": 99.55431423817447
+   },
+   {
+    "kind": "dataset",
+    "predicted": 99.89951926685026,
+    "observed": 99.7325885429047
+   },
+   {
+    "kind": "dataset",
+    "predicted": 68.37418263849277,
+    "observed": 39.49299533022015
+   },
+   {
+    "kind": "dataset",
+    "predicted": 90.2345992317813,
+    "observed": 74.11607738492329
+   },
+   {
+    "kind": "dataset",
+    "predicted": 99.82952564033948,
+    "observed": 99.93328885923948
+   },
+   {
+    "kind": "dataset",
+    "predicted": 99.10932046259771,
+    "observed": 99.59973315543695
+   },
+   {
+    "kind": "dataset",
+    "predicted": 99.75163181103454,
+    "observed": 99.93328885923948
+   },
+   {
+    "kind": "dataset",
+    "predicted": 99.89773055048909,
+    "observed": 99.93328885923948
+   },
+   {
+    "kind": "dataset",
+    "predicted": 9.280567547413195,
+    "observed": 8.285385500575373
+   },
+   {
+    "kind": "dataset",
+    "predicted": 19.77424806793817,
+    "observed": 24.165707710011507
+   },
+   {
+    "kind": "dataset",
+    "predicted": 18.54590126555518,
+    "observed": 22.554660529344073
+   },
+   {
+    "kind": "dataset",
+    "predicted": 63.37016963874458,
+    "observed": 75.9493670886076
+   },
+   {
+    "kind": "dataset",
+    "predicted": 86.45852757421333,
+    "observed": 85.385500575374
+   },
+   {
+    "kind": "dataset",
+    "predicted": 91.94568143948668,
+    "observed": 86.76639815880323
+   },
+   {
+    "kind": "dataset",
+    "predicted": 21.35818940407015,
+    "observed": 20.48780487804878
+   },
+   {
+    "kind": "dataset",
+    "predicted": 42.441051742490835,
+    "observed": 41.651031894934334
+   },
+   {
+    "kind": "dataset",
+    "predicted": 40.53400605621401,
+    "observed": 39.62476547842402
+   },
+   {
+    "kind": "dataset",
+    "predicted": 97.23854100436616,
+    "observed": 95.98499061913695
+   },
+   {
+    "kind": "dataset",
+    "predicted": 96.68957057160247,
+    "observed": 95.34709193245779
+   },
+   {
+    "kind": "dataset",
+    "predicted": 98.02172176753022,
+    "observed": 96.47279549718574
+   },
+   {
+    "kind": "dataset",
+    "predicted": 12.278492047803272,
+    "observed": 3.8461538461538463
+   },
+   {
+    "kind": "dataset",
+    "predicted": 26.122741160349563,
+    "observed": 19.230769230769234
+   },
+   {
+    "kind": "dataset",
+    "predicted": 24.697166150129206,
+    "observed": 15.384615384615385
+   },
+   {
+    "kind": "dataset",
+    "predicted": 90.4980242536617,
+    "observed": 96.15384615384616
+   },
+   {
+    "kind": "dataset",
+    "predicted": 70.85448976674526,
+    "observed": 88.46153846153845
+   },
+   {
+    "kind": "dataset",
+    "predicted": 92.85800931175112,
+    "observed": 96.15384615384616
+   },
+   {
+    "kind": "dataset",
+    "predicted": 9.159971881837459,
+    "observed": 10.144927536231885
+   },
+   {
+    "kind": "dataset",
+    "predicted": 18.92791161121517,
+    "observed": 29.855072463768117
+   },
+   {
+    "kind": "dataset",
+    "predicted": 17.78885128087195,
+    "observed": 26.3768115942029
+   },
+   {
+    "kind": "dataset",
+    "predicted": 85.81484532731687,
+    "observed": 97.3913043478261
+   },
+   {
+    "kind": "dataset",
+    "predicted": 60.2955446412268,
+    "observed": 88.1159420289855
+   },
+   {
+    "kind": "dataset",
+    "predicted": 83.17631748156327,
+    "observed": 96.81159420289856
+   },
+   {
+    "kind": "condition",
+    "predicted": 87.2174764450439,
+    "observed": 89.568345323741
+   },
+   {
+    "kind": "condition",
+    "predicted": 89.8600465484655,
+    "observed": 94.24271058315334
+   },
+   {
+    "kind": "condition",
+    "predicted": 79.58976727144066,
+    "observed": 81.60621761658031
+   },
+   {
+    "kind": "condition",
+    "predicted": 94.4635305525205,
+    "observed": 93.95973154362416
+   },
+   {
+    "kind": "condition",
+    "predicted": 99.85222471441422,
+    "observed": 100.0
+   },
+   {
+    "kind": "condition",
+    "predicted": 17.9862098638727,
+    "observed": 57.08860759493671
+   },
+   {
+    "kind": "field",
+    "predicted": 80.74034286228537,
+    "observed": 84.87775430123754
+   },
+   {
+    "kind": "field",
+    "predicted": 93.42927625324975,
+    "observed": 94.54235361000568
+   },
+   {
+    "kind": "dataset",
+    "predicted": 98.05390470153938,
+    "observed": 99.47710899372531
+   },
+   {
+    "kind": "dataset",
+    "predicted": 97.7730084367973,
+    "observed": 99.36672089240065
+   },
+   {
+    "kind": "dataset",
+    "predicted": 99.99606304377393,
+    "observed": 99.99419009993028
+   },
+   {
+    "kind": "dataset",
+    "predicted": 99.90662457959445,
+    "observed": 99.98838019986056
+   },
+   {
+    "kind": "dataset",
+    "predicted": 99.20721286543822,
+    "observed": 99.88380199860562
+   },
+   {
+    "kind": "dataset",
+    "predicted": 99.9965251876514,
+    "observed": 99.99419009993028
+   },
+   {
+    "kind": "dataset",
+    "predicted": 60.77986585020656,
+    "observed": 48.59267807911778
+   },
+   {
+    "kind": "dataset",
+    "predicted": 87.63591970763574,
+    "observed": 90.94697698275309
+   },
+   {
+    "kind": "dataset",
+    "predicted": 99.93365660477768,
+    "observed": 99.89741616977625
+   },
+   {
+    "kind": "dataset",
+    "predicted": 99.11876940377499,
+    "observed": 99.19215233698789
+   },
+   {
+    "kind": "dataset",
+    "predicted": 95.82585041776115,
+    "observed": 98.18554850291723
+   },
+   {
+    "kind": "dataset",
+    "predicted": 99.94333570437605,
+    "observed": 99.91665063794319
+   },
+   {
+    "kind": "dataset",
+    "predicted": 62.03008055505106,
+    "observed": 47.895024603608526
+   },
+   {
+    "kind": "dataset",
+    "predicted": 90.00685990968458,
+    "observed": 87.09677419354838
+   },
+   {
+    "kind": "dataset",
+    "predicted": 99.92515886994966,
+    "observed": 100.0
+   },
+   {
+    "kind": "dataset",
+    "predicted": 99.09089108010308,
+    "observed": 99.89065062875888
+   },
+   {
+    "kind": "dataset",
+    "predicted": 96.36526743134206,
+    "observed": 95.3526517222526
+   },
+   {
+    "kind": "dataset",
+    "predicted": 99.93268080433228,
+    "observed": 100.0
+   },
+   {
+    "kind": "dataset",
+    "predicted": 6.476953578514753,
+    "observed": 7.13463751438435
+   },
+   {
+    "kind": "dataset",
+    "predicted": 14.58926500225032,
+    "observed": 25.08630609896433
+   },
+   {
+    "kind": "dataset",
+    "predicted": 14.014162420324627,
+    "observed": 23.475258918296895
+   },
+   {
+    "kind": "dataset",
+    "predicted": 51.99153458541363,
+    "observed": 77.90563866513234
+   },
+   {
+    "kind": "dataset",
+    "predicted": 25.71461589651844,
+    "observed": 46.95051783659379
+   },
+   {
+    "kind": "dataset",
+    "predicted": 90.14387848223635,
+    "observed": 89.75834292289989
+   },
+   {
+    "kind": "dataset",
+    "predicted": 18.257232716230803,
+    "observed": 18.729096989966553
+   },
+   {
+    "kind": "dataset",
+    "predicted": 42.646881579266505,
+    "observed": 48.717948717948715
+   },
+   {
+    "kind": "dataset",
+    "predicted": 41.31962693917161,
+    "observed": 46.85990338164252
+   },
+   {
+    "kind": "dataset",
+    "predicted": 98.65248118614963,
+    "observed": 97.62170196952805
+   },
+   {
+    "kind": "dataset",
+    "predicted": 60.70044410712033,
+    "observed": 69.26793013749536
+   },
+   {
+    "kind": "dataset",
+    "predicted": 98.80153008064674,
+    "observed": 97.6960237829803
+   },
+   {
+    "kind": "dataset",
+    "predicted": 42.53523605970215,
+    "observed": 18.96551724137931
+   },
+   {
+    "kind": "dataset",
+    "predicted": 73.93214179004973,
+    "observed": 55.172413793103445
+   },
+   {
+    "kind": "dataset",
+    "predicted": 72.48212512939544,
+    "observed": 51.724137931034484
+   },
+   {
+    "kind": "dataset",
+    "predicted": 99.51282819174767,
+    "observed": 100.0
+   },
+   {
+    "kind": "dataset",
+    "predicted": 97.58226112144652,
+    "observed": 100.0
+   },
+   {
+    "kind": "dataset",
+    "predicted": 99.5642361794281,
+    "observed": 100.0
+   },
+   {
+    "kind": "dataset",
+    "predicted": 6.772524412497555,
+    "observed": 8.928571428571429
+   },
+   {
+    "kind": "dataset",
+    "predicted": 15.536879988900468,
+    "observed": 33.214285714285715
+   },
+   {
+    "kind": "dataset",
+    "predicted": 14.910116570208645,
+    "observed": 30.357142857142854
+   },
+   {
+    "kind": "dataset",
+    "predicted": 87.89187428134355,
+    "observed": 98.21428571428571
+   },
+   {
+    "kind": "dataset",
+    "predicted": 53.05699924166187,
+    "observed": 90.71428571428571
+   },
+   {
+    "kind": "dataset",
+    "predicted": 26.712083472981814,
+    "observed": 63.21428571428571
+   },
+   {
+    "kind": "condition",
+    "predicted": 87.98157233143881,
+    "observed": 81.78389899983604
+   },
+   {
+    "kind": "condition",
+    "predicted": 89.44654759297998,
+    "observed": 94.23198056330423
+   },
+   {
+    "kind": "condition",
+    "predicted": 81.26584799340485,
+    "observed": 81.15746971736203
+   },
+   {
+    "kind": "condition",
+    "predicted": 93.91896700538153,
+    "observed": 95.30516431924883
+   },
+   {
+    "kind": "condition",
+    "predicted": 99.80923608721709,
+    "observed": 100.0
+   },
+   {
+    "kind": "condition",
+    "predicted": 19.5559934682097,
+    "observed": 37.130801687763714
+   },
+   {
+    "kind": "field",
+    "predicted": 83.68190864162453,
+    "observed": 81.80856689582232
+   },
+   {
+    "kind": "field",
+    "predicted": 92.01991001029216,
+    "observed": 93.96920444824637
+   },
+   {
+    "kind": "dataset",
+    "predicted": 98.39824334398885,
+    "observed": 94.99585945818053
+   },
+   {
+    "kind": "dataset",
+    "predicted": 98.6132885809684,
+    "observed": 95.43948893883828
+   },
+   {
+    "kind": "dataset",
+    "predicted": 99.99878302058,
+    "observed": 99.9881698805158
+   },
+   {
+    "kind": "dataset",
+    "predicted": 99.98737142515543,
+    "observed": 99.78705784928428
+   },
+   {
+    "kind": "dataset",
+    "predicted": 99.49211436484799,
+    "observed": 97.81142789542174
+   },
+   {
+    "kind": "dataset",
+    "predicted": 99.91185467798938,
+    "observed": 99.17189163610553
+   },
+   {
+    "kind": "dataset",
+    "predicted": 57.880917117423124,
+    "observed": 44.11967634698614
+   },
+   {
+    "kind": "dataset",
+    "predicted": 90.3418762723042,
+    "observed": 93.93464216270463
+   },
+   {
+    "kind": "dataset",
+    "predicted": 99.98731419551807,
+    "observed": 99.89337013109201
+   },
+   {
+    "kind": "dataset",
+    "predicted": 99.53180498677337,
+    "observed": 99.56720817913818
+   },
+   {
+    "kind": "dataset",
+    "predicted": 96.93515212786698,
+    "observed": 98.60126701373643
+   },
+   {
+    "kind": "dataset",
+    "predicted": 98.95509952108678,
+    "observed": 99.14068870350624
+   },
+   {
+    "kind": "dataset",
+    "predicted": 54.812433812807605,
+    "observed": 46.22716441620334
+   },
+   {
+    "kind": "dataset",
+    "predicted": 87.00012415722168,
+    "observed": 90.94519459888801
+   },
+   {
+    "kind": "dataset",
+    "predicted": 99.9359567326926,
+    "observed": 99.92057188244638
+   },
+   {
+    "kind": "dataset",
+    "predicted": 99.43930636355434,
+    "observed": 99.76171564733916
+   },
+   {
+    "kind": "dataset",
+    "predicted": 96.5957229150235,
+    "observed": 98.09372517871327
+   },
+   {
+    "kind": "dataset",
+    "predicted": 98.73691492072788,
+    "observed": 99.52343129467832
+   },
+   {
+    "kind": "dataset",
+    "predicted": 5.131993957124862,
+    "observed": 8.63060989643268
+   },
+   {
+    "kind": "dataset",
+    "predicted": 10.999581957578926,
+    "observed": 28.99884925201381
+   },
+   {
+    "kind": "dataset",
+    "predicted": 12.24309986968943,
+    "observed": 31.070195627157656
+   },
+   {
+    "kind": "dataset",
+    "predicted": 58.1740066298163,
+    "observed": 81.58803222094362
+   },
+   {
+    "kind": "dataset",
+    "predicted": 23.752458479486304,
+    "observed": 54.77560414269275
+   },
+   {
+    "kind": "dataset",
+    "predicted": 40.85789620331727,
+    "observed": 76.06444188722669
+   },
+   {
+    "kind": "dataset",
+    "predicted": 10.598858473550422,
+    "observed": 18.699406368051807
+   },
+   {
+    "kind": "dataset",
+    "predicted": 29.499194198766315,
+    "observed": 49.271451699946034
+   },
+   {
+    "kind": "dataset",
+    "predicted": 32.133304958465985,
+    "observed": 52.779276848354016
+   },
+   {
+    "kind": "dataset",
+    "predicted": 97.92200702549047,
+    "observed": 97.19373988127361
+   },
+   {
+    "kind": "dataset",
+    "predicted": 52.379087615933194,
+    "observed": 75.04047490555855
+   },
+   {
+    "kind": "dataset",
+    "predicted": 73.81740259456741,
+    "observed": 88.96384241770102
+   },
+   {
+    "kind": "dataset",
+    "predicted": 34.00849196942411,
+    "observed": 26.785714285714285
+   },
+   {
+    "kind": "dataset",
+    "predicted": 67.43335089112009,
+    "observed": 58.92857142857143
+   },
+   {
+    "kind": "dataset",
+    "predicted": 70.79154296483918,
+    "observed": 66.07142857142857
+   },
+   {
+    "kind": "dataset",
+    "predicted": 99.59371615065567,
+    "observed": 100.0
+   },
+   {
+    "kind": "dataset",
+    "predicted": 98.53287136523865,
+    "observed": 100.0
+   },
+   {
+    "kind": "dataset",
+    "predicted": 96.15534689389709,
+    "observed": 100.0
+   },
+   {
+    "kind": "dataset",
+    "predicted": 17.989520862936757,
+    "observed": 3.3980582524271843
+   },
+   {
+    "kind": "dataset",
+    "predicted": 45.56336595607562,
+    "observed": 14.563106796116504
+   },
+   {
+    "kind": "dataset",
+    "predicted": 48.785688285975645,
+    "observed": 15.53398058252427
+   },
+   {
+    "kind": "dataset",
+    "predicted": 99.10210580728113,
+    "observed": 95.14563106796116
+   },
+   {
+    "kind": "dataset",
+    "predicted": 95.95600823199794,
+    "observed": 76.69902912621359
+   },
+   {
+    "kind": "dataset",
+    "predicted": 71.55877403286293,
+    "observed": 26.21359223300971
+   },
+   {
+    "kind": "condition",
+    "predicted": 86.2777907294739,
+    "observed": 64.84043534403247
+   },
+   {
+    "kind": "condition",
+    "predicted": 90.65920375937337,
+    "observed": 92.89508053983457
+   },
+   {
+    "kind": "condition",
+    "predicted": 99.75015424849587,
+    "observed": 100.0
+   },
+   {
+    "kind": "condition",
+    "predicted": 20.72596575911548,
+    "observed": 64.9367088607595
+   },
+   {
+    "kind": "field",
+    "predicted": 87.70368131820729,
+    "observed": 89.80861244019138
+   },
+   {
+    "kind": "field",
+    "predicted": 89.33590094705895,
+    "observed": 97.67329132331555
+   },
+   {
+    "kind": "dataset",
+    "predicted": 98.73240600592605,
+    "observed": 99.36892591190207
+   },
+   {
+    "kind": "dataset",
+    "predicted": 98.39354986826304,
+    "observed": 98.8640666414237
+   },
+   {
+    "kind": "dataset",
+    "predicted": 99.99908839113137,
+    "observed": 99.98106777735705
+   },
+   {
+    "kind": "dataset",
+    "predicted": 99.9459830245701,
+    "observed": 99.91796036854727
+   },
+   {
+    "kind": "dataset",
+    "predicted": 99.47763869628035,
+    "observed": 99.70970591947494
+   },
+   {
+    "kind": "dataset",
+    "predicted": 99.98783704763687,
+    "observed": 99.94320333207118
+   },
+   {
+    "kind": "dataset",
+    "predicted": 53.1157432789152,
+    "observed": 35.653053934992265
+   },
+   {
+    "kind": "dataset",
+    "predicted": 85.0771435240798,
+    "observed": 85.15299440409572
+   },
+   {
+    "kind": "dataset",
+    "predicted": 99.97458676721376,
+    "observed": 99.91665674485057
+   },
+   {
+    "kind": "dataset",
+    "predicted": 99.06594697361577,
+    "observed": 99.06536492439577
+   },
+   {
+    "kind": "dataset",
+    "predicted": 95.7767792715195,
+    "observed": 98.01762114537445
+   },
+   {
+    "kind": "dataset",
+    "predicted": 99.49782893876305,
+    "observed": 99.41659721395403
+   },
+   {
+    "kind": "dataset",
+    "predicted": 57.75166186273617,
+    "observed": 40.750551876379696
+   },
+   {
+    "kind": "dataset",
+    "predicted": 91.94303227610749,
+    "observed": 90.41942604856513
+   },
+   {
+    "kind": "dataset",
+    "predicted": 99.98135045540747,
+    "observed": 100.0
+   },
+   {
+    "kind": "dataset",
+    "predicted": 99.18126398385539,
+    "observed": 99.86754966887416
+   },
+   {
+    "kind": "dataset",
+    "predicted": 96.94742157567197,
+    "observed": 98.1456953642384
+   },
+   {
+    "kind": "dataset",
+    "predicted": 99.55309875175512,
+    "observed": 99.91169977924945
+   },
+   {
+    "kind": "dataset",
+    "predicted": 4.730172343594051,
+    "observed": 6.444188722669736
+   },
+   {
+    "kind": "dataset",
+    "predicted": 11.524281721096726,
+    "observed": 34.407364787111625
+   },
+   {
+    "kind": "dataset",
+    "predicted": 9.845141911288454,
+    "observed": 28.423475258918295
+   },
+   {
+    "kind": "dataset",
+    "predicted": 42.59593862976151,
+    "observed": 86.76639815880323
+   },
+   {
+    "kind": "dataset",
+    "predicted": 20.202371079867017,
+    "observed": 60.069044879171464
+   },
+   {
+    "kind": "dataset",
+    "predicted": 56.32842244116796,
+    "observed": 89.29804372842347
+   },
+   {
+    "kind": "dataset",
+    "predicted": 14.919716251200702,
+    "observed": 21.183206106870227
+   },
+   {
+    "kind": "dataset",
+    "predicted": 44.424626157338714,
+    "observed": 58.73091603053435
+   },
+   {
+    "kind": "dataset",
+    "predicted": 39.09181548607334,
+    "observed": 52.19465648854962
+   },
+   {
+    "kind": "dataset",
+    "predicted": 99.15125528303577,
+    "observed": 97.32824427480917
+   },
+   {
+    "kind": "dataset",
+    "predicted": 62.22982701233677,
+    "observed": 76.90839694656488
+   },
+   {
+    "kind": "dataset",
+    "predicted": 95.00879546868315,
+    "observed": 95.51526717557252
+   },
+   {
+    "kind": "dataset",
+    "predicted": 34.94341310939454,
+    "observed": 3.8461538461538463
+   },
+   {
+    "kind": "dataset",
+    "predicted": 74.24167399833769,
+    "observed": 42.30769230769231
+   },
+   {
+    "kind": "dataset",
+    "predicted": 68.505221979154,
+    "observed": 23.076923076923077
+   },
+   {
+    "kind": "dataset",
+    "predicted": 99.76163633187436,
+    "observed": 100.0
+   },
+   {
+    "kind": "dataset",
+    "predicted": 97.38104347766536,
+    "observed": 88.46153846153845
+   },
+   {
+    "kind": "dataset",
+    "predicted": 98.73206983503377,
+    "observed": 96.15384615384616
+   },
+   {
+    "kind": "dataset",
+    "predicted": 10.289262194673382,
+    "observed": 6.796116504854369
+   },
+   {
+    "kind": "dataset",
+    "predicted": 32.38533711762552,
+    "observed": 26.860841423948216
+   },
+   {
+    "kind": "dataset",
+    "predicted": 27.67173035939004,
+    "observed": 23.948220064724918
+   },
+   {
+    "kind": "dataset",
+    "predicted": 98.1363196728982,
+    "observed": 98.38187702265373
+   },
+   {
+    "kind": "dataset",
+    "predicted": 78.1391555169575,
+    "observed": 78.96440129449837
+   },
+   {
+    "kind": "dataset",
+    "predicted": 49.752600507327536,
+    "observed": 48.22006472491909
+   },
+   {
+    "kind": "condition",
+    "predicted": 77.9430209939564,
+    "observed": 81.16272442291252
+   },
+   {
+    "kind": "condition",
+    "predicted": 94.46549756806573,
+    "observed": 95.05552403339547
+   },
+   {
+    "kind": "condition",
+    "predicted": 99.97545380136657,
+    "observed": 100.0
+   },
+   {
+    "kind": "condition",
+    "predicted": 10.876380502789463,
+    "observed": 51.26582278481012
+   },
+   {
+    "kind": "field",
+    "predicted": 81.86169252819727,
+    "observed": 82.34349919743178
+   },
+   {
+    "kind": "field",
+    "predicted": 92.89572808618665,
+    "observed": 94.88503050211169
+   },
+   {
+    "kind": "condition",
+    "predicted": 79.47765022653641,
+    "observed": 76.79144385026738
+   },
+   {
+    "kind": "condition",
+    "predicted": 93.96356515397753,
+    "observed": 93.90748401654757
+   },
+   {
+    "kind": "condition",
+    "predicted": 95.1113889854607,
+    "observed": 97.35879723689557
+   },
+   {
+    "kind": "condition",
+    "predicted": 75.8249886766414,
+    "observed": 75.91876208897486
+   },
+   {
+    "kind": "condition",
+    "predicted": 91.71213715375933,
+    "observed": 92.9090909090909
+   },
+   {
+    "kind": "condition",
+    "predicted": 83.89422809696353,
+    "observed": 90.3657448706512
+   },
+   {
+    "kind": "condition",
+    "predicted": 94.0976730429546,
+    "observed": 98.31223628691983
+   },
+   {
+    "kind": "condition",
+    "predicted": 78.47101703819337,
+    "observed": 82.01936376210234
+   },
+   {
+    "kind": "condition",
+    "predicted": 80.64630859006483,
+    "observed": 86.16960728514513
+   },
+   {
+    "kind": "condition",
+    "predicted": 93.5638359980118,
+    "observed": 94.85861182519281
+   },
+   {
+    "kind": "condition",
+    "predicted": 94.88712368517302,
+    "observed": 97.5470621791215
+   },
+   {
+    "kind": "condition",
+    "predicted": 76.71381922653559,
+    "observed": 80.64102564102565
+   },
+   {
+    "kind": "condition",
+    "predicted": 86.05016981167549,
+    "observed": 90.91903719912473
+   },
+   {
+    "kind": "condition",
+    "predicted": 90.44380630336546,
+    "observed": 88.16568047337277
+   },
+   {
+    "kind": "condition",
+    "predicted": 94.69227490836451,
+    "observed": 94.82029598308668
+   },
+   {
+    "kind": "condition",
+    "predicted": 76.79540524428985,
+    "observed": 76.38376383763837
+   },
+   {
+    "kind": "condition",
+    "predicted": 83.86490133995935,
+    "observed": 80.80748976009362
+   },
+   {
+    "kind": "condition",
+    "predicted": 92.06594313482128,
+    "observed": 92.08876025084419
+   },
+   {
+    "kind": "condition",
+    "predicted": 94.44332144539192,
+    "observed": 95.32757745048248
+   },
+   {
+    "kind": "condition",
+    "predicted": 77.79754447642303,
+    "observed": 74.46221731936018
+   },
+   {
+    "kind": "condition",
+    "predicted": 89.4396610720924,
+    "observed": 92.40282685512368
+   },
+   {
+    "kind": "condition",
+    "predicted": 87.27867676288585,
+    "observed": 88.55721393034825
+   },
+   {
+    "kind": "condition",
+    "predicted": 92.2637744686915,
+    "observed": 97.07740916271722
+   },
+   {
+    "kind": "condition",
+    "predicted": 82.71126164551926,
+    "observed": 82.27611940298507
+   },
+   {
+    "kind": "condition",
+    "predicted": 82.73244774284996,
+    "observed": 85.58100084817643
+   },
+   {
+    "kind": "condition",
+    "predicted": 92.61441921189817,
+    "observed": 95.77387486278815
+   },
+   {
+    "kind": "condition",
+    "predicted": 92.69399880826788,
+    "observed": 97.23356009070295
+   },
+   {
+    "kind": "condition",
+    "predicted": 82.52500247097048,
+    "observed": 80.40506329113924
+   },
+   {
+    "kind": "condition",
+    "predicted": 93.7460774616664,
+    "observed": 97.95221843003414
+   },
+   {
+    "kind": "condition",
+    "predicted": 79.66780564363698,
+    "observed": 95.7351290684624
+   },
+   {
+    "kind": "condition",
+    "predicted": 95.48150209865709,
+    "observed": 99.54001839926403
+   },
+   {
+    "kind": "condition",
+    "predicted": 73.71154231113339,
+    "observed": 90.67622950819673
+   },
+   {
+    "kind": "condition",
+    "predicted": 84.79359240474038,
+    "observed": 84.14934836209933
+   },
+   {
+    "kind": "condition",
+    "predicted": 91.64749184271794,
+    "observed": 93.56643356643357
+   },
+   {
+    "kind": "condition",
+    "predicted": 94.76005670232443,
+    "observed": 95.44781643227239
+   },
+   {
+    "kind": "condition",
+    "predicted": 77.18045976356495,
+    "observed": 76.51183172655566
+   },
+   {
+    "kind": "condition",
+    "predicted": 85.6518512483164,
+    "observed": 89.86988847583643
+   },
+   {
+    "kind": "condition",
+    "predicted": 90.6889830705841,
+    "observed": 90.61611374407583
+   },
+   {
+    "kind": "condition",
+    "predicted": 94.22808766313047,
+    "observed": 96.24373956594324
+   },
+   {
+    "kind": "condition",
+    "predicted": 77.80170502933362,
+    "observed": 79.95712754555198
+   },
+   {
+    "kind": "unseen",
+    "predicted": 4.497436513305843,
+    "observed": 7.479861910241657
+   },
+   {
+    "kind": "unseen",
+    "predicted": 4.32356938340748,
+    "observed": 7.479861910241657
+   },
+   {
+    "kind": "unseen",
+    "predicted": 4.351836209118688,
+    "observed": 8.63060989643268
+   },
+   {
+    "kind": "unseen",
+    "predicted": 32.41975704302513,
+    "observed": 30.867813987550345
+   },
+   {
+    "kind": "unseen",
+    "predicted": 31.02433147746202,
+    "observed": 28.81728304650311
+   },
+   {
+    "kind": "unseen",
+    "predicted": 32.30380008731273,
+    "observed": 28.304650311241303
+   },
+   {
+    "kind": "unseen",
+    "predicted": 98.48956162743582,
+    "observed": 99.82967851820311
+   },
+   {
+    "kind": "unseen",
+    "predicted": 97.17773252350663,
+    "observed": 99.8083883329785
+   },
+   {
+    "kind": "unseen",
+    "predicted": 98.1134634509568,
+    "observed": 99.82967851820311
+   },
+   {
+    "kind": "unseen",
+    "predicted": 21.9509617331751,
+    "observed": 9.210526315789473
+   },
+   {
+    "kind": "unseen",
+    "predicted": 22.49950875867852,
+    "observed": 7.236842105263158
+   },
+   {
+    "kind": "unseen",
+    "predicted": 23.712605613852077,
+    "observed": 11.842105263157894
+   },
+   {
+    "kind": "unseen",
+    "predicted": 66.85924059698041,
+    "observed": 48.275862068965516
+   },
+   {
+    "kind": "unseen",
+    "predicted": 71.45579872313203,
+    "observed": 48.275862068965516
+   },
+   {
+    "kind": "unseen",
+    "predicted": 70.98377296408943,
+    "observed": 50.0
+   },
+   {
+    "kind": "unseen",
+    "predicted": 85.40927288872976,
+    "observed": 83.0263783269962
+   },
+   {
+    "kind": "unseen",
+    "predicted": 85.39931574447117,
+    "observed": 82.61050380228137
+   },
+   {
+    "kind": "unseen",
+    "predicted": 84.3608644000274,
+    "observed": 81.11929657794677
+   },
+   {
+    "kind": "unseen",
+    "predicted": 68.04366824822775,
+    "observed": 79.35168738898757
+   },
+   {
+    "kind": "unseen",
+    "predicted": 63.56599474065556,
+    "observed": 73.17939609236235
+   },
+   {
+    "kind": "unseen",
+    "predicted": 70.9521764706347,
+    "observed": 83.03730017761988
+   }
+  ]
+ },
+ "fleet": {
+  "margin_lab_only": 2.021671406004049,
+  "EV1": {
+   "vehicles": 15,
+   "windows": 4529,
+   "pooled": {
+    "coverage": 25.436078604548467,
+    "lo": 21.892552010576228,
+    "hi": 28.433527471036587,
+    "first": 20.666666666666668,
+    "first_lo": 13.666666666666666,
+    "first_hi": 29.666666666666668,
+    "vehicles_below_80": 15
+   },
+   "pooled_online": {
+    "coverage": 86.70788253477589,
+    "lo": 85.4555333215127,
+    "hi": 87.49236611785437,
+    "first": 59.0,
+    "first_lo": 53.666666666666664,
+    "first_hi": 63.66666666666667,
+    "vehicles_below_80": 2
+   },
+   "rough_fixed": {
+    "coverage": 83.6608522852727,
+    "lo": 75.44255183274763,
+    "hi": 90.04047980415501,
+    "first": 77.66666666666666,
+    "first_lo": 65.33333333333333,
+    "first_hi": 88.66666666666667,
+    "vehicles_below_80": 6
+   },
+   "protocol": {
+    "coverage": 89.11459483329654,
+    "lo": 88.13185735304421,
+    "hi": 89.8965088943433,
+    "first": 85.33333333333334,
+    "first_lo": 79.0,
+    "first_hi": 91.33333333333333,
+    "vehicles_below_80": 1
+   }
+  },
+  "EV2": {
+   "vehicles": 12,
+   "windows": 1671,
+   "pooled": {
+    "coverage": 30.81986834230999,
+    "lo": 24.07708857699312,
+    "hi": 37.36965891910612,
+    "first": 27.916666666666668,
+    "first_lo": 19.583333333333332,
+    "first_hi": 37.916666666666664,
+    "vehicles_below_80": 12
+   },
+   "pooled_online": {
+    "coverage": 84.02154398563735,
+    "lo": 81.83672121424529,
+    "hi": 85.61608520533456,
+    "first": 57.91666666666667,
+    "first_lo": 51.24999999999999,
+    "first_hi": 64.58333333333334,
+    "vehicles_below_80": 3
+   },
+   "rough_fixed": {
+    "coverage": 78.27648114901257,
+    "lo": 71.76852265672416,
+    "hi": 84.65526038001407,
+    "first": 70.0,
+    "first_lo": 57.49999999999999,
+    "first_hi": 82.08333333333333,
+    "vehicles_below_80": 6
+   },
+   "protocol": {
+    "coverage": 88.1508078994614,
+    "lo": 86.6997910032969,
+    "hi": 89.66362466857119,
+    "first": 77.91666666666667,
+    "first_lo": 70.83333333333334,
+    "first_hi": 84.59374999999984,
+    "vehicles_below_80": 1
+   }
+  }
+ },
+ "spearman": {
+  "nu": 0.9666666666666667,
+  "nu_excl_last": 0.9666666666666667,
+  "nu_first_half": 0.9333333333333332,
+  "populations": [
+   "MIT",
+   "RWTH",
+   "XJTU",
+   "BIT",
+   "CALCE",
+   "Oxford",
+   "NASA",
+   "EV1",
+   "EV2"
+  ]
+ },
+ "external": {
+  "HUST": {
+   "normalized": {
+    "coverage": 80.19570011025358,
+    "first": 86.7948717948718,
+    "is_over_own": 1.327274498681753,
+    "width_over_own": 0.7124562948793373
+   },
+   "normalized_fitted": {
+    "coverage": 74.10143329658214,
+    "first": 86.02564102564104,
+    "is_over_own": 1.4020517987977992,
+    "width_over_own": 0.6537371049620339
+   },
+   "population_rule": {
+    "coverage": 99.88836824696803,
+    "first": 98.33333333333333,
+    "is_over_own": 1.3276097263562041,
+    "width_over_own": 1.648295785553418
+   },
+   "population_rule_margin": {
+    "coverage": 99.99862183020947,
+    "first": 100.0,
+    "is_over_own": 3.133724470281247,
+    "width_over_own": 3.9001660234025315
+   },
+   "population_rule_all_windows": {
+    "coverage": 52.35942668136715,
+    "first": 45.64102564102564,
+    "is_over_own": 1.7538311769025983,
+    "width_over_own": 0.3886300185726927
+   },
+   "cell_rule": {
+    "coverage": 91.50633958103639,
+    "first": 89.61538461538461,
+    "is_over_own": 1.552776286823192,
+    "width_over_own": 1.6900891966923477
+   },
+   "cell_rule_margin": {
+    "coverage": 99.95589856670341,
+    "first": 100.0,
+    "is_over_own": 3.21379001003395,
+    "width_over_own": 3.99905679504363
+   },
+   "cell_rule_update": {
+    "coverage": 90.2053472987872,
+    "first": 90.12820512820512,
+    "is_over_own": 0.9707328408233089,
+    "width_over_own": 1.0873034564840283
+   },
+   "protocol": {
+    "coverage": 89.97243660418962,
+    "first": 80.38461538461539,
+    "is_over_own": 0.962457725555239,
+    "width_over_own": 1.072926166122853
+   },
+   "protocol_cell_start": {
+    "coverage": 91.0529217199559,
+    "first": 99.87179487179488,
+    "is_over_own": 1.1162292620625278,
+    "width_over_own": 1.2781893544430072
+   }
+  },
+  "Tongji": {
+   "normalized": {
+    "coverage": 97.55754232451969,
+    "first": 99.59349593495935,
+    "is_over_own": 1.173583071290977,
+    "width_over_own": 2.2438077302121116
+   },
+   "normalized_fitted": {
+    "coverage": 97.48525775156934,
+    "first": 99.7560975609756,
+    "is_over_own": 1.231266466956919,
+    "width_over_own": 2.4211823160533017
+   },
+   "population_rule": {
+    "coverage": 99.39889670914971,
+    "first": 96.42276422764228,
+    "is_over_own": 2.343095323543339,
+    "width_over_own": 5.176940978997991
+   },
+   "population_rule_margin": {
+    "coverage": 99.7451017690698,
+    "first": 98.45528455284553,
+    "is_over_own": 5.123688735954179,
+    "width_over_own": 12.249578921703709
+   },
+   "population_rule_all_windows": {
+    "coverage": 94.97431995434658,
+    "first": 93.0081300813008,
+    "is_over_own": 1.0589075140824458,
+    "width_over_own": 1.4178218477686786
+   },
+   "cell_rule": {
+    "coverage": 98.69887768689367,
+    "first": 98.69918699186991,
+    "is_over_own": 1.8139809415223087,
+    "width_over_own": 3.827180741082584
+   },
+   "cell_rule_margin": {
+    "coverage": 99.64618603766407,
+    "first": 99.51219512195122,
+    "is_over_own": 3.8345147574345506,
+    "width_over_own": 9.05580201236708
+   },
+   "cell_rule_update": {
+    "coverage": 93.44493056876546,
+    "first": 98.86178861788618,
+    "is_over_own": 1.0408964464103607,
+    "width_over_own": 1.800234028485145
+   },
+   "protocol": {
+    "coverage": 93.23949020353814,
+    "first": 96.58536585365853,
+    "is_over_own": 1.0110495798711798,
+    "width_over_own": 1.630378962650639
+   },
+   "protocol_cell_start": {
+    "coverage": 96.55316720563059,
+    "first": 99.51219512195122,
+    "is_over_own": 2.1132836590448325,
+    "width_over_own": 4.608773248527967
+   }
+  }
+ },
+ "laboratory": {
+  "ladder": {
+   "normalized": {
+    "coverage": 80.49297236654677,
+    "min": 66.09235818096577,
+    "max": 95.35747446610958,
+    "n_at_least_90": 1,
+    "first": 82.92515797435382,
+    "is_over_own": 1.0199195329387032,
+    "width_over_own": 0.8033332645575695
+   },
+   "normalized_fitted": {
+    "coverage": 82.76666470650513,
+    "min": 50.046882325363335,
+    "max": 97.30733519034355,
+    "n_at_least_90": 3,
+    "first": 85.04318146704307,
+    "is_over_own": 1.1805669435072847,
+    "width_over_own": 1.1119925444263437
+   },
+   "population_rule": {
+    "coverage": 79.11676330763238,
+    "min": 54.49484294421003,
+    "max": 96.49047720950138,
+    "n_at_least_90": 2,
+    "first": 82.49670107552642,
+    "is_over_own": 1.1829645904126465,
+    "width_over_own": 0.6122985024978752
+   },
+   "population_rule_margin": {
+    "coverage": 95.06633399117428,
+    "min": 81.79207688701361,
+    "max": 99.84307011912404,
+    "n_at_least_90": 6,
+    "first": 97.04621948791154,
+    "is_over_own": 1.5802111181287197,
+    "width_over_own": 2.6530600880939907
+   },
+   "cell_rule": {
+    "coverage": 72.62175444881953,
+    "min": 51.35372714486639,
+    "max": 94.52181987000928,
+    "n_at_least_90": 2,
+    "first": 76.46248115429451,
+    "is_over_own": 1.187554003003354,
+    "width_over_own": 0.5962880609392166
+   },
+   "cell_rule_margin": {
+    "coverage": 92.92894695195402,
+    "min": 78.13661167377965,
+    "max": 99.91440188315858,
+    "n_at_least_90": 5,
+    "first": 94.889125262329,
+    "is_over_own": 1.5137416913553254,
+    "width_over_own": 2.583832186743718
+   },
+   "cell_rule_update": {
+    "coverage": 89.79954102395088,
+    "min": 81.87998124706986,
+    "max": 96.56453110492107,
+    "n_at_least_90": 4,
+    "first": 85.14422895064219,
+    "is_over_own": 0.8858854977742945,
+    "width_over_own": 1.168350895928695
+   },
+   "protocol": {
+    "coverage": 93.71716814601896,
+    "min": 90.08641739388922,
+    "max": 98.51439182915506,
+    "n_at_least_90": 7,
+    "first": 96.4024196833089,
+    "is_over_own": 1.225195218542273,
+    "width_over_own": 2.1891321493514573
+   }
+  },
+  "ladder_per_dataset": {
+   "BIT": {
+    "normalized": 66.09235818096577,
+    "normalized_fitted": 50.046882325363335,
+    "population_rule": 54.49484294421003,
+    "population_rule_margin": 81.79207688701361,
+    "cell_rule": 51.35372714486639,
+    "cell_rule_margin": 83.54430379746836,
+    "cell_rule_update": 81.87998124706986,
+    "protocol": 90.96343178621662
+   },
+   "CALCE": {
+    "normalized": 80.24077966749475,
+    "normalized_fitted": 82.76960315943691,
+    "population_rule": 79.56770070280486,
+    "population_rule_margin": 90.79559207592841,
+    "cell_rule": 63.90215937320849,
+    "cell_rule_margin": 78.13661167377965,
+    "cell_rule_update": 89.96114402191222,
+    "protocol": 90.08641739388922
+   },
+   "MIT": {
+    "normalized": 79.33464334957394,
+    "normalized_fitted": 75.06482785848236,
+    "population_rule": 67.8690103395574,
+    "population_rule_margin": 98.67084196957053,
+    "cell_rule": 57.80371889085291,
+    "cell_rule_margin": 96.65616859131381,
+    "cell_rule_update": 89.65505896568534,
+    "protocol": 91.71639045662141
+   },
+   "NASA": {
+    "normalized": 82.17147435897435,
+    "normalized_fitted": 92.1474358974359,
+    "population_rule": 89.78365384615385,
+    "population_rule_margin": 98.87820512820512,
+    "cell_rule": 76.70272435897435,
+    "cell_rule_margin": 96.89503205128206,
+    "cell_rule_update": 89.66346153846155,
+    "protocol": 95.47275641025642
+   },
+   "Oxford": {
+    "normalized": 95.35747446610958,
+    "normalized_fitted": 97.30733519034355,
+    "population_rule": 94.61467038068709,
+    "population_rule_margin": 98.14298978644382,
+    "cell_rule": 94.52181987000928,
+    "cell_rule_margin": 98.23584029712163,
+    "cell_rule_update": 96.56453110492107,
+    "protocol": 98.51439182915506
+   },
+   "RWTH": {
+    "normalized": 81.39681140254207,
+    "normalized_fitted": 93.87877452060832,
+    "population_rule": 70.99698773051209,
+    "population_rule_margin": 97.34156197193447,
+    "cell_rule": 69.64984203952686,
+    "cell_rule_margin": 97.12027036955404,
+    "cell_rule_update": 90.29196973036512,
+    "protocol": 90.79685548453456
+   },
+   "XJTU": {
+    "normalized": 78.85726514016692,
+    "normalized_fitted": 88.15179399386547,
+    "population_rule": 96.49047720950138,
+    "population_rule_margin": 99.84307011912404,
+    "cell_rule": 94.41828946429844,
+    "cell_rule_margin": 99.91440188315858,
+    "cell_rule_update": 90.58064055924103,
+    "protocol": 98.46993366145944
+   }
+  },
+  "frontier": {
+   "1.0|fixed": {
+    "coverage": 72.62175444881953,
+    "min": 51.35372714486639,
+    "max": 94.52181987000928,
+    "n_at_least_90": 2,
+    "first": 76.46248115429451,
+    "is_over_own": 1.187554003003354,
+    "width_over_own": 0.5962880609392166
+   },
+   "1.0|0.05": {
+    "coverage": 88.93738853306493,
+    "min": 75.32817627754336,
+    "max": 96.37883008356546,
+    "n_at_least_90": 3,
+    "first": 82.89465051899295,
+    "is_over_own": 0.9126842478895959,
+    "width_over_own": 1.0661419477818186
+   },
+   "1.0|0.1": {
+    "coverage": 89.79954102395088,
+    "min": 81.87998124706986,
+    "max": 96.56453110492107,
+    "n_at_least_90": 4,
+    "first": 85.14422895064219,
+    "is_over_own": 0.8858854977742945,
+    "width_over_own": 1.168350895928695
+   },
+   "1.0|0.2": {
+    "coverage": 90.24885959256619,
+    "min": 85.87669948429442,
+    "max": 95.91457753017642,
+    "n_at_least_90": 4,
+    "first": 87.71399142709484,
+    "is_over_own": 0.8958391190152597,
+    "width_over_own": 1.3258474499046666
+   },
+   "1.0|0.4": {
+    "coverage": 90.37393952609158,
+    "min": 87.83403656821378,
+    "max": 94.42896935933148,
+    "n_at_least_90": 5,
+    "first": 89.78156126781985,
+    "is_over_own": 0.9628436831971825,
+    "width_over_own": 1.5994149864184812
+   },
+   "1.5|fixed": {
+    "coverage": 80.38283421490175,
+    "min": 57.471870604782,
+    "max": 98.0419430772523,
+    "n_at_least_90": 2,
+    "first": 83.94212103550797,
+    "is_over_own": 1.20271276655286,
+    "width_over_own": 0.8944320914088248
+   },
+   "1.5|0.05": {
+    "coverage": 90.23841097682055,
+    "min": 77.22105016408814,
+    "max": 97.21448467966574,
+    "n_at_least_90": 5,
+    "first": 87.86937288928232,
+    "is_over_own": 0.9608132991189056,
+    "width_over_own": 1.2452614207573778
+   },
+   "1.5|0.1": {
+    "coverage": 90.80889047806372,
+    "min": 83.1165025785279,
+    "max": 97.40018570102136,
+    "n_at_least_90": 6,
+    "first": 89.32457236262589,
+    "is_over_own": 0.9231324644814346,
+    "width_over_own": 1.3226468094459276
+   },
+   "1.5|0.2": {
+    "coverage": 91.11478526646964,
+    "min": 86.66783872480075,
+    "max": 97.7715877437326,
+    "n_at_least_90": 6,
+    "first": 90.82816653315545,
+    "is_over_own": 0.9221149109558064,
+    "width_over_own": 1.4577207132461572
+   },
+   "1.5|0.4": {
+    "coverage": 90.95462183740774,
+    "min": 88.35560243788092,
+    "max": 96.00742804085422,
+    "n_at_least_90": 6,
+    "first": 92.14781490071108,
+    "is_over_own": 0.9824131101162213,
+    "width_over_own": 1.7124892347887188
+   },
+   "2.0|fixed": {
+    "coverage": 84.92149516606314,
+    "min": 61.17557430848569,
+    "max": 99.33661459447892,
+    "n_at_least_90": 4,
+    "first": 88.15884144098631,
+    "is_over_own": 1.2574469939365918,
+    "width_over_own": 1.1925761218784332
+   },
+   "2.0|0.05": {
+    "coverage": 90.94714626503654,
+    "min": 78.34036568213783,
+    "max": 97.30733519034352,
+    "n_at_least_90": 5,
+    "first": 90.76359583797935,
+    "is_over_own": 1.0208423161556495,
+    "width_over_own": 1.417942390918899
+   },
+   "2.0|0.1": {
+    "coverage": 91.47393485951217,
+    "min": 84.0365682137834,
+    "max": 97.67873723305479,
+    "n_at_least_90": 6,
+    "first": 91.69417907661224,
+    "is_over_own": 0.9744752269002823,
+    "width_over_own": 1.4819970016734652
+   },
+   "2.0|0.2": {
+    "coverage": 91.6065437983158,
+    "min": 87.4003750586029,
+    "max": 97.95728876508821,
+    "n_at_least_90": 6,
+    "first": 92.79029371493665,
+    "is_over_own": 0.9611848273130529,
+    "width_over_own": 1.5990973523052578
+   },
+   "2.0|0.4": {
+    "coverage": 91.5055024550795,
+    "min": 88.83614627285515,
+    "max": 97.8644382544104,
+    "n_at_least_90": 6,
+    "first": 93.79912097277233,
+    "is_over_own": 1.010725154100726,
+    "width_over_own": 1.8253435614750735
+   },
+   "3.0|fixed": {
+    "coverage": 89.70864506336905,
+    "min": 65.84622597280826,
+    "max": 99.8359369427206,
+    "n_at_least_90": 5,
+    "first": 92.27079228806849,
+    "is_over_own": 1.4145079960387412,
+    "width_over_own": 1.78886418281765
+   },
+   "3.0|0.05": {
+    "coverage": 92.04088929961075,
+    "min": 80.03398968588841,
+    "max": 98.74456095299236,
+    "n_at_least_90": 6,
+    "first": 93.4745222164398,
+    "is_over_own": 1.1523638111231045,
+    "width_over_own": 1.7497964902792866
+   },
+   "3.0|0.1": {
+    "coverage": 92.33305055333004,
+    "min": 85.27894983591186,
+    "max": 98.32869080779945,
+    "n_at_least_90": 6,
+    "first": 94.20179918235064,
+    "is_over_own": 1.0954435537850586,
+    "width_over_own": 1.805843019814273
+   },
+   "3.0|0.2": {
+    "coverage": 92.31854380192918,
+    "min": 88.40834505391467,
+    "max": 98.32869080779945,
+    "n_at_least_90": 6,
+    "first": 94.93158255232093,
+    "is_over_own": 1.0656300260406237,
+    "width_over_own": 1.8990772906923827
+   },
+   "3.0|0.4": {
+    "coverage": 92.05251711211898,
+    "min": 89.48077824660105,
+    "max": 98.32869080779945,
+    "n_at_least_90": 6,
+    "first": 95.64941068854772,
+    "is_over_own": 1.0949535119041298,
+    "width_over_own": 2.10161798484813
+   },
+   "margin|fixed": {
+    "coverage": 92.92894695195402,
+    "min": 78.13661167377965,
+    "max": 99.91440188315858,
+    "n_at_least_90": 5,
+    "first": 94.889125262329,
+    "is_over_own": 1.5137416913553254,
+    "width_over_own": 2.583832186743718
+   },
+   "margin|0.05": {
+    "coverage": 93.78151375122343,
+    "min": 88.96507266760432,
+    "max": 99.50424423996004,
+    "n_at_least_90": 6,
+    "first": 96.090977055807,
+    "is_over_own": 1.2797391071610404,
+    "width_over_own": 2.1857765437990677
+   },
+   "margin|0.1": {
+    "coverage": 93.71716814601896,
+    "min": 90.08641739388922,
+    "max": 98.51439182915506,
+    "n_at_least_90": 7,
+    "first": 96.4024196833089,
+    "is_over_own": 1.225195218542273,
+    "width_over_own": 2.1891321493514573
+   },
+   "margin|0.2": {
+    "coverage": 93.34748237488017,
+    "min": 90.17134849353461,
+    "max": 98.60724233983287,
+    "n_at_least_90": 7,
+    "first": 96.78742422409701,
+    "is_over_own": 1.1865425639407046,
+    "width_over_own": 2.247090454921165
+   },
+   "margin|0.4": {
+    "coverage": 92.81055201095917,
+    "min": 90.17134849353461,
+    "max": 98.60724233983287,
+    "n_at_least_90": 7,
+    "first": 97.0835555979153,
+    "is_over_own": 1.1960477271415533,
+    "width_over_own": 2.4054658743497095
+   },
+   "margin|aci": {
+    "coverage": 90.39725172108722,
+    "min": 89.13260574934019,
+    "max": 92.32772435897436,
+    "n_at_least_90": 4,
+    "first": 93.70844323526669,
+    "is_over_own": 0.9362042730981187,
+    "width_over_own": 1.3465222156942127
+   },
+   "margin|own_history": {
+    "coverage": 89.92650885529947,
+    "min": 86.2750376106261,
+    "max": 92.96875,
+    "n_at_least_90": 3,
+    "first": 93.63091426492436,
+    "is_over_own": 0.9327104789585273,
+    "width_over_own": 1.2591991812609618
+   },
+   "pooled|fixed": {
+    "coverage": 50.57476831106426,
+    "min": 11.673699015471167,
+    "max": 99.17600576646419,
+    "n_at_least_90": 1,
+    "first": 48.794873730625206,
+    "is_over_own": 1.4505569166395025,
+    "width_over_own": 0.1797701656106471
+   },
+   "pooled|0.1": {
+    "coverage": 85.27343173804095,
+    "min": 76.78737233054783,
+    "max": 92.78593796265557,
+    "n_at_least_90": 2,
+    "first": 72.49140455476612,
+    "is_over_own": 0.926715006105761,
+    "width_over_own": 1.0655589469464262
+   },
+   "own|fixed": {
+    "coverage": 89.89886241636303,
+    "min": 89.68349358974359,
+    "max": 90.06499535747446,
+    "n_at_least_90": 3,
+    "first": 90.80856972180457,
+    "is_over_own": 1.0,
+    "width_over_own": 1.0
+   }
+  },
+  "variants": {
+   "nu": {
+    "start": {
+     "coverage": 92.92894695195402,
+     "min": 78.13661167377965,
+     "max": 99.91440188315858,
+     "n_at_least_90": 5,
+     "first": 94.889125262329,
+     "is_over_own": 1.5137416913553254,
+     "width_over_own": 2.583832186743718
+    },
+    "protocol": {
+     "coverage": 93.71716814601896,
+     "min": 90.08641739388922,
+     "max": 98.51439182915506,
+     "n_at_least_90": 7,
+     "first": 96.4024196833089,
+     "is_over_own": 1.225195218542273,
+     "width_over_own": 2.1891321493514573
+    },
+    "margin_mean": 4.805729095485463,
+    "slope_mean": 1.1322826132837343
+   },
+   "nu_excl_last": {
+    "start": {
+     "coverage": 92.64964639783864,
+     "min": 76.3360723612969,
+     "max": 99.91440188315858,
+     "n_at_least_90": 5,
+     "first": 94.82687353083439,
+     "is_over_own": 1.513661587721915,
+     "width_over_own": 2.528266188193691
+    },
+    "protocol": {
+     "coverage": 93.74738100361184,
+     "min": 90.06730789646899,
+     "max": 98.71246165917684,
+     "n_at_least_90": 7,
+     "first": 96.26534485854279,
+     "is_over_own": 1.2422640900476387,
+     "width_over_own": 2.226598288589399
+    },
+    "margin_mean": 4.981552381496496,
+    "slope_mean": 1.131000200335237
+   },
+   "nu_first_half": {
+    "start": {
+     "coverage": 88.68249926520443,
+     "min": 57.02911013440346,
+     "max": 99.87516941293957,
+     "n_at_least_90": 5,
+     "first": 92.12021180082154,
+     "is_over_own": 1.5258310379319153,
+     "width_over_own": 1.8663664429291236
+    },
+    "protocol": {
+     "coverage": 93.35245051048328,
+     "min": 89.81463787502389,
+     "max": 98.75526071759755,
+     "n_at_least_90": 6,
+     "first": 94.3306446289536,
+     "is_over_own": 1.2272439312568355,
+     "width_over_own": 2.123569821601538
+    },
+    "margin_mean": 4.470028312151092,
+    "slope_mean": 1.0891428736132753
+   }
+  }
+ }
+}

@@ -1,0 +1,16 @@
+  [RWTH h=10 source] epochs 100 best val 0.03302
+[lodo_horizon] RWTH h=10 done in 7.6 min
+  [XJTU h=10 source] epochs 63 best val 0.02127
+[lodo_horizon] XJTU h=10 done in 7.9 min
+  [BIT h=10 source] epochs 59 best val 0.01835
+[lodo_horizon] BIT h=10 done in 7.5 min
+  [CALCE h=10 source] epochs 83 best val 0.01875
+[lodo_horizon] CALCE h=10 done in 10.0 min
+  [RWTH h=50 source] epochs 100 best val 0.04199
+[lodo_horizon] RWTH h=50 done in 6.6 min
+  [XJTU h=50 source] epochs 75 best val 0.03039
+[lodo_horizon] XJTU h=50 done in 8.6 min
+  [BIT h=50 source] epochs 69 best val 0.04176
+[lodo_horizon] BIT h=50 done in 8.1 min
+  [CALCE h=50 source] epochs 86 best val 0.02835
+[lodo_horizon] CALCE h=50 done in 9.5 min

@@ -1,0 +1,8 @@
+MIT {'MaeStd': 0.033, 'PoolCovStd': 99.207, 'ProtCovStd': 91.373, 'OwnISStd': 0.276, 'MaeBal': 0.05, 'PoolCovBal': 99.159, 'ProtCovBal': 92.262, 'OwnISBal': 0.297, 'OwnISRel': 1.079}
+RWTH {'MaeStd': 0.12, 'PoolCovStd': 83.458, 'ProtCovStd': 90.698, 'OwnISStd': 1.331, 'MaeBal': 0.128, 'PoolCovBal': 81.929, 'ProtCovBal': 90.819, 'OwnISBal': 1.466, 'OwnISRel': 1.102}
+XJTU {'MaeStd': 0.114, 'PoolCovStd': 70.404, 'ProtCovStd': 97.71, 'OwnISStd': 0.908, 'MaeBal': 0.13, 'PoolCovBal': 69.752, 'ProtCovBal': 99.914, 'OwnISBal': 1.117, 'OwnISRel': 1.231}
+BIT {'MaeStd': 8.525, 'PoolCovStd': 10.355, 'ProtCovStd': 91.069, 'OwnISStd': 72.316, 'MaeBal': 7.366, 'PoolCovBal': 13.572, 'ProtCovBal': 92.897, 'OwnISBal': 54.026, 'OwnISRel': 0.747}
+CALCE {'MaeStd': 0.898, 'PoolCovStd': 33.556, 'ProtCovStd': 90.184, 'OwnISStd': 12.53, 'MaeBal': 1.104, 'PoolCovBal': 32.008, 'ProtCovBal': 89.974, 'OwnISBal': 16.005, 'OwnISRel': 1.277}
+Oxford {'MaeStd': 0.319, 'PoolCovStd': 42.061, 'ProtCovStd': 98.329, 'OwnISStd': 3.96, 'MaeBal': 0.314, 'PoolCovBal': 44.847, 'ProtCovBal': 98.886, 'OwnISBal': 3.785, 'OwnISRel': 0.956}
+NASA {'MaeStd': 1.252, 'PoolCovStd': 15.264, 'ProtCovStd': 95.613, 'OwnISStd': 12.175, 'MaeBal': 1.292, 'PoolCovBal': 15.986, 'ProtCovBal': 93.93, 'OwnISBal': 13.247, 'OwnISRel': 1.088}
+{'MaeStd': 1.609, 'PoolCovStd': 50.615, 'ProtCovStd': 93.568, 'OwnISStd': 14.785, 'MaeBal': 1.483, 'PoolCovBal': 51.036, 'ProtCovBal': 94.098, 'OwnISBal': 12.849, 'OwnISRel': 1.055, 'BetterN': 2.0, 'ProtMinBal': 89.974, 'ProtMinStd': 90.184}

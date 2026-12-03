@@ -57,6 +57,19 @@ these changes; no number from an earlier version is reused.
   datasets and both external datasets (`decision_consequences.py`).
 - How far the error-scale law extends: its error on each of the eleven populations it was not fitted on,
   with an order-statistic and a normal prediction bound for the next population (`law_new_population.py`).
+- What the protocol needs and costs in use (`deployment_checks.py`): the online update with SOH measured
+  only after every k-th forecast; an outcome-free flag for history noise below the fitted range, with the
+  rule's coverage without its margin for flagged and unflagged cells; coverage and width against the number
+  of forecasts a cell has had; and the fleet results with exactly repeated labels removed.
+- Second review round. The error-scale law is now called an empirical scale-ratio relation and is
+  compared with a logistic curve fitted to the coverages; errors on unsaturated transfers, the median and
+  interquartile range of coverage, and the composition of the 333 transfers are reported
+  (`review_baselines.py`). New baselines: normalized (locally adaptive) and weighted conformal prediction,
+  ACI and own-history calibration from the roughness start, persistence calibrated by the protocol, the
+  protocol on the fleet, one-sided lower bounds for decisions, and per-cell coverage. The protocol at
+  horizons of 10 and 50 cycles (`horizon_calibration.py`) and dataset-balanced training
+  (`lodo_balanced.py`, `lodo_balanced_summary.py`). "History noise" is renamed "history roughness".
+  The probability bound for a new population was withdrawn; the per-population errors are kept.
 - Every reported bootstrap interval now uses 10,000 resamples (`config.N_BOOT`); only the interval
   bounds changed.
 
@@ -73,3 +86,19 @@ these changes; no number from an earlier version is reused.
   checks that the standardization uses source cells only.
 - The registry marks a value as undefined, not missing, where it cannot exist (the intraclass
   correlation of a dataset with one cell).
+- Third review round. The scale-ratio relation is reported as a diagnostic: the share of unsaturated
+  transfers predicted within 5 and 10 points and how well it flags transfers below 80% coverage
+  (`review_round3.py`). An ablation builds the protocol one part at a time (normalized conformal with
+  exponent 1 and with the fitted exponent, the rule at population and cell roughness, margin, update), and
+  a coverage-width frontier compares start and step settings. Roughness without the last step and from
+  the first half of the window tests the circular part of the proxy. The fleet results carry
+  vehicle-bootstrap intervals. Predictors at horizons of 10 and 50 cycles are retrained with the target
+  left out (`lodo_horizon.py`, `horizon_lodo_calibration.py`). The external tests also report the start
+  from each cell's first window. The plan of a third external test (Sandia 18650 study) is recorded in
+  `outputs/external3_plan.json`, written before any of its files was downloaded.
+- Fourth review round. New title. The abstract leads with the diagnosis and the benchmark, names the start
+  behind each external number (first-window start, with the prespecified all-window start beside it), and
+  drops the flag rates; the flag analysis is marked exploratory with its base rate. The external table
+  gives both starts, the fleet table the protocol rows with vehicle-bootstrap intervals, and the protocol
+  flowchart is back in the main text. New registry values: absolute interval scores of the first-window
+  external rows and of the fleet protocol, and the per-dataset range of the laboratory interval-score ratio.

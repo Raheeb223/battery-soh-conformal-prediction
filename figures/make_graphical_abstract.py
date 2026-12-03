@@ -2,11 +2,13 @@
 Graphical abstract (submitted as a separate file, in colour; not part of the manuscript body).
 
 A one-line message and three panels, all values from outputs/*.json and results_registry.json:
-(a) a pooled laboratory quantile on each dataset and on the vehicle fleet; (b) coverage of every
-transferred interval against the error-scale ratio, with the common curve and the two external tests;
-(c) without any labelled target cell, the pooled quantile against the noise start with online updating,
-on the seven datasets left out of training and on the two external datasets (HUST, Tongji). Red is calibration taken from other data,
-blue the method of the paper. Landscape at 5:2, as Elsevier asks for graphical abstracts (at least
+(a) one definition throughout: the pooled quantile of other data on a population never used in training
+(the seven datasets, each left out of training; the two fleets, with the laboratory model); (b) coverage
+of every transferred interval against the error-scale ratio, with the common curve and the two external
+tests; (c) without any labelled target cell, the online update started from the pooled quantile (grey)
+and from the roughness start (blue, the method of the paper), on the seven left-out datasets and the two
+external datasets. Red is a fixed interval from other data, grey the online update from it, blue the
+method of the paper. Landscape at 5:2, as Elsevier asks for graphical abstracts (at least
 1328 x 531 px).
 
 Run from the repository root:  python figures/make_graphical_abstract.py [--out DIR]
@@ -33,6 +35,7 @@ plt.rcParams.update({
 })
 
 OTHER = "#C44E52"
+UPDATE = "#9a9a9a"
 OURS = "#4C72B0"
 NEUTRAL = "#b0b0b0"
 INK = "#222222"
@@ -43,15 +46,17 @@ gs = fig.add_gridspec(1, 3, width_ratios=[1.25, 1.0, 1.25], left=0.05, right=0.9
                       top=0.68, wspace=0.32)
 axes = [fig.add_subplot(gs[0, i]) for i in range(3)]
 
-fig.text(0.05, 0.955, "One error-scale ratio predicts when battery-health intervals fail, "
-         "and each cell's own history repairs them", fontsize=16, fontweight="bold", color=INK, va="top")
-fig.text(0.05, 0.885, f"Conformal 90% SOH intervals: seven laboratory datasets ({V['TotalCellsLoaded']} cells), "
-         f"{V['FieldVehiclesTotal']} vehicles; external tests on HUST ({V['XvCells']}) and Tongji ({V['XtCells']} cells), "
-         "rule locked first", fontsize=11.5, color="#555555", va="top")
-fig.legend(handles=[Patch(color=OTHER, label="Interval calibrated on other data"),
-                    Patch(color=OURS, label="This work: no labelled target cells"),
+fig.text(0.05, 0.955, "The error-scale ratio diagnoses borrowed SOH intervals; "
+         "a label-free start plus an online update is the safe remedy", fontsize=15, fontweight="bold", color=INK,
+         va="top")
+fig.text(0.05, 0.885, f"Conformal 90% SOH intervals: 7 laboratory datasets ({V['TotalCellsLoaded']} cells), "
+         f"{V['FieldVehiclesTotal']} vehicles; external HUST ({V['XvCells']}) and Tongji ({V['XtCells']} cells), "
+         "rule fixed first; *first-window start", fontsize=11.5, color="#555555", va="top")
+fig.legend(handles=[Patch(color=OTHER, label="Fixed interval from other data"),
+                    Patch(color=UPDATE, label="Same, updated online"),
+                    Patch(color=OURS, label="Roughness start, updated online (this work)"),
                     Line2D([], [], color=INK, linestyle=(0, (4, 2)), linewidth=1.1, label="90% target")],
-           loc="upper left", bbox_to_anchor=(0.045, 0.835), ncol=3, fontsize=10.5, frameon=False,
+           loc="upper left", bbox_to_anchor=(0.045, 0.835), ncol=4, fontsize=10.5, frameon=False,
            handlelength=1.6)
 
 
@@ -63,7 +68,7 @@ def style(ax):
 
 
 def title(ax, letter, text):
-    ax.set_title(f"{letter}  {text}", fontsize=12.5, fontweight="bold", loc="left", pad=10, color=INK)
+    ax.set_title(f"{letter}  {text}", fontsize=12.5, fontweight="bold", loc="left", pad=18, color=INK)
 
 
 def labels(ax, xs, vals):
@@ -72,10 +77,10 @@ def labels(ax, xs, vals):
                 bbox=dict(facecolor="white", edgecolor="none", pad=0.3))
 
 
-# (a) a pooled laboratory quantile on each dataset and on the fleet
+# (a) the pooled quantile of other data on a population never used in training
 ax = axes[0]
 names = DATASETS + ["EV1", "EV2"]
-vals = [number(V, f"Im{d}PooledCov") for d in DATASETS] + [number(V, "FnEvOneLabCov"), number(V, "FnEvTwoLabCov")]
+vals = [number(V, f"RbLab{d}PoolCov") for d in DATASETS] + [number(V, "FnEvOneLabCov"), number(V, "FnEvTwoLabCov")]
 x = np.arange(len(names))
 ax.bar(x, vals, 0.62, color=OTHER, zorder=2)
 labels(ax, x, vals)
@@ -85,7 +90,7 @@ ax.set_xlim(-0.6, len(names) - 0.4)
 coverage_axis(ax)
 ax.set_ylabel("Test coverage (%)")
 style(ax)
-title(ax, "a", "Intervals do not travel")
+title(ax, "a", "Unseen population, interval from others")
 
 # (b) coverage against the error-scale ratio
 ax = axes[1]
@@ -100,8 +105,8 @@ for run in (xv["runs"][0], xt["runs"][0]):
            (run["q_pooled"] / run["q_own"], run["pooled"]["coverage"])]
     ax.scatter([e[0] for e in ext], [e[1] for e in ext], s=150, marker="*", color=OURS, edgecolors="white",
                linewidths=0.6, zorder=5)
-ax.text(1.3, 25, f"{V['SlAllN']} transfers:\nratio explains {V['SlAllRsqPercent']}%\n"
-        f"external (stars): within\n{V['XvLawMae']} and {V['XtLawMae']} points", fontsize=9.5, color=INK,
+ax.text(1.3, 25, f"{V['SlAllN']} transfers;\n{V['RvRelWithinTenUnsat']}% of unsaturated ones\n"
+        "within 10 points:\na diagnostic, not a\nprecise predictor", fontsize=9.5, color=INK,
         va="center")
 ax.axhline(90, color=INK, linestyle=(0, (4, 2)), linewidth=1.1, zorder=1)
 ax.set_xscale("log")
@@ -113,17 +118,16 @@ coverage_axis(ax)
 ax.set_xlabel("Error-scale ratio  $q_\\mathrm{source}/q_\\mathrm{target}$")
 ax.set_ylabel("Test coverage (%)")
 style(ax)
-title(ax, "b", "One ratio predicts the failure")
+title(ax, "b", "The scale ratio diagnoses failure")
 
-# (c) no labelled target cell: pooled quantile vs. noise start with online updating
+# (c) no labelled target cell: online update from the pooled start vs. from the roughness start
 ax = axes[2]
-names = DATASETS + ["HUST", "Tongji"]
-left = [number(V, f"Ns{d}PoolFixCov") for d in DATASETS] + [number(V, "XvPoolFixedCov"), number(V, "XtPoolFixedCov")]
-right = [number(V, f"Ns{d}NoiseTrackCov") for d in DATASETS] + [number(V, "XvGuardTrackCov"),
-                                                                  number(V, "XtGuardTrackCov")]
+names = DATASETS + ["HUST*", "Tongji*"]
+left = [number(V, f"RbLab{d}PoolOnCov") for d in DATASETS] + [number(V, "RbHUSTPoolOnCov"), number(V, "RbTongjiPoolOnCov")]
+right = [number(V, f"RbLab{d}ProtCov") for d in DATASETS] + [number(V, "RvHUSTProtCellCov"), number(V, "RvTongjiProtCellCov")]
 x = np.arange(len(names))
 w = 0.38
-ax.bar(x - w / 2, left, w, color=OTHER, zorder=2)
+ax.bar(x - w / 2, left, w, color=UPDATE, zorder=2)
 ax.bar(x + w / 2, right, w, color=OURS, zorder=2)
 labels(ax, x + w / 2, right)
 ax.axhline(90, color=INK, linestyle=(0, (4, 2)), linewidth=1.1, zorder=3)
@@ -133,6 +137,6 @@ ax.set_xlim(-0.6, len(names) - 0.4)
 coverage_axis(ax)
 ax.set_ylabel("Test coverage (%)")
 style(ax)
-title(ax, "c", "History noise + online update repair it")
+title(ax, "c", "Label-free start, online update")
 
 save(fig, OUT, "graphical_abstract")

@@ -1,0 +1,19 @@
+{
+ "written_utc": "2026-12-03T01:00:00+00:00",
+ "status": "written before any file of the dataset was downloaded or opened",
+ "dataset": "Sandia National Laboratories 18650 cycling study (Preger et al. 2020, J. Electrochem. Soc. 167:120532), commercial LFP, NCA and NMC 18650 cells at 15, 25 and 35 C, several depths of discharge and discharge rates; per-cycle summary files as published by the Battery Archive (batteryarchive.org)",
+ "frozen_rule_file_sha256": "58e90aec0370c8f624a93881b5b9d28c7b3c3eb58716dcba2f8c4a28d84bcf6a",
+ "frozen_rule_digest_in_file": "f44e1816e2e771ee9da7425b287abdc870e148085d1fc8f9d427ae498b7093df",
+ "model": "main laboratory network (outputs/conformal_groupwise_model.pt), not retrained, common SOH standardization of the training cells",
+ "population": "primary: every cell cycled over the full 0-100% range of state of charge (its per-cycle discharge capacity is a full-capacity measurement, as in the training datasets); secondary, reported separately: cells cycled over a partial range (20-80% or 40-60%), whose per-cycle capacity is a partial-window quantity like the fleet's",
+ "capacity": "discharge capacity of each cycle as recorded by the cycler; SOH = capacity / median of the cell's first three kept cycles; a cycle is kept only by physical rules fixed in the loader before any model is applied: (1) positive discharge capacity; (2) the cycle reaches the cell's discharge cut-off: minimum voltage within 0.05 V of the cell's median minimum voltage; (3) the cell's repeated discharge current: minimum (most negative) current within 5% of the cell's median; (4) the cell's repeated upper voltage: maximum voltage within 0.05 V of the cell's median; (5) discharge / charge capacity of the cycle between 0.95 and 1.02. Rules (2)-(5) are the Tongji loader's rules, adapted to the columns of a per-cycle summary (no within-cycle data are needed). A cell needs at least 41 kept cycles (one 20-cycle input window and 20 forecasts) to enter.",
+ "protocol": "identical to external_validation.py, unchanged: 20 random halves of the cells (calibration / test) for own and pooled; frozen rule without and with margin; guarded start + online tracking (online_calibration.run_cell, eta 0.1) on every test cell; roughness from each cell's own input windows; the scale-ratio relation's prediction error on unsaturated transfers",
+ "reported_whatever_the_outcome": [
+  "coverage, width and interval score of the rule without margin, with margin, pooled, own",
+  "protocol coverage (roughness start + online update) and the online update from the pooled start",
+  "ratio F of the observed 90% quantile to the rule's",
+  "scale-ratio relation prediction error",
+  "per chemistry"
+ ],
+ "opened_once": "the analysis is run once on the primary population; any change to the loader after the first run is recorded here as an amendment, and the first run's result is kept and reported"
+}

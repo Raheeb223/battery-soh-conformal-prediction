@@ -79,6 +79,22 @@ STEPS = [
      os.path.join(config.OUTPUT_DIR, "decision_consequences.json")),
     ("law_new_population", [sys.executable, "law_new_population.py"],
      os.path.join(config.OUTPUT_DIR, "law_new_population.json")),
+    ("deployment_checks", [sys.executable, "deployment_checks.py"],
+     os.path.join(config.OUTPUT_DIR, "deployment_checks.json")),
+    ("horizon_calibration", [sys.executable, "horizon_calibration.py"],
+     os.path.join(config.OUTPUT_DIR, "horizon_calibration.json")),
+    ("lodo_balanced", [sys.executable, "lodo_balanced.py"],
+     os.path.join(config.OUTPUT_DIR, "transfer_balanced_NASA_seed42.npz")),
+    ("lodo_balanced_summary", [sys.executable, "lodo_balanced_summary.py"],
+     os.path.join(config.OUTPUT_DIR, "lodo_balanced_summary.json")),
+    ("review_baselines", [sys.executable, "review_baselines.py"],
+     os.path.join(config.OUTPUT_DIR, "review_baselines.json")),
+    ("review_round3", [sys.executable, "review_round3.py"],
+     os.path.join(config.OUTPUT_DIR, "review_round3.json")),
+    ("lodo_horizon", [sys.executable, "lodo_horizon.py"],
+     os.path.join(config.OUTPUT_DIR, "lodo_horizon50_CALCE.npz")),
+    ("horizon_lodo_calibration", [sys.executable, "horizon_lodo_calibration.py"],
+     os.path.join(config.OUTPUT_DIR, "horizon_lodo_calibration.json")),
     ("results_registry", [sys.executable, "make_results_registry.py"],
      None),  # always safe/cheap to rerun -- just aggregates existing JSON
 ]
@@ -87,7 +103,7 @@ STEPS = [
 # flagged so --execute without --only prints a warning before launching all
 # of them back to back.
 GPU_HEAVY = {"experiments", "repeated_split", "deep_ensemble", "deep_ensemble_splits", "horizon_experiment",
-             "train_cqr", "lodo_transfer", "transfer_da", "field_check"}
+             "train_cqr", "lodo_transfer", "transfer_da", "field_check", "lodo_balanced", "lodo_horizon"}
 
 
 def main():

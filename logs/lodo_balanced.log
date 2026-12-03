@@ -1,0 +1,14 @@
+  [MIT 42 balanced] epochs 100 best balanced val 0.04069
+[balanced] MIT seed 42 done in 7.6 min
+  [RWTH 42 balanced] epochs 79 best balanced val 0.04696
+[balanced] RWTH seed 42 done in 5.7 min
+  [XJTU 42 balanced] epochs 73 best balanced val 0.03626
+[balanced] XJTU seed 42 done in 8.5 min
+  [BIT 42 balanced] epochs 20 best balanced val 0.02627
+[balanced] BIT seed 42 done in 2.4 min
+  [CALCE 42 balanced] epochs 55 best balanced val 0.04251
+[balanced] CALCE seed 42 done in 6.1 min
+  [Oxford 42 balanced] epochs 61 best balanced val 0.03883
+[balanced] Oxford seed 42 done in 7.2 min
+  [NASA 42 balanced] epochs 67 best balanced val 0.03751
+[balanced] NASA seed 42 done in 7.8 min
