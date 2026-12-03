@@ -1031,6 +1031,84 @@ def add(macro, load, registry, missing):
         for t, T in (("derate_85", "Derate"), ("replace_80", "Replace")):
             macro(f"FvDec{T}BreakEven", fv["decisions"][t]["break_even_protocol_vs_pooled_update"], "{:.1f}")
 
+    sx = section("review_round6", load("review_round6.json"))
+    if sx:
+        SN6 = {"pooled": "Pool", "balanced": "Bal", "balanced_margin": "BalMargin", "p75": "PSf",
+               "normalized": "Norm", "protocol": "Rough", "pre_free": "PreFree", "pre_guard": "PreGuard", "own": "Own"}
+        MN6 = {"fixed": "Fix", "update": "Up"}
+        L = sx["laboratory"]
+        for s, S in SN6.items():
+            for md, MD in MN6.items():
+                k = f"{s}|{md}"
+                if k not in L["summary"]:
+                    continue
+                v = L["summary"][k]
+                t = f"SxLab{S}{MD}"
+                for a, A, f in (("coverage", "Cov", "{:.1f}"), ("min", "Min", "{:.1f}"), ("n_at_least_90", "NinetyN", "{:d}"),
+                                ("first", "First", "{:.1f}"), ("is_over_own", "ISRel", "{:.2f}"),
+                                ("cells_below80", "Below", "{:d}"), ("mean_lo", "MeanLo", "{:.1f}"),
+                                ("mean_hi", "MeanHi", "{:.1f}"), ("min_lo", "MinLo", "{:.1f}"), ("min_hi", "MinHi", "{:.1f}")):
+                    macro(t + A, v[a], f)
+                for d, x in L["cells"][k]["per_dataset"].items():
+                    macro(f"SxLab{d}{S}{MD}Cov", L["per_dataset"][d][k]["coverage"], "{:.1f}")  # mean over seeds
+                    macro(f"SxLab{d}{S}{MD}Lo", x["lo"], "{:.1f}")
+                    macro(f"SxLab{d}{S}{MD}Hi", x["hi"], "{:.1f}")
+                    macro(f"SxLab{d}{S}{MD}Worst", x["cell_min"], "{:.1f}")
+                    macro(f"SxLab{d}{S}{MD}Below", x["cells_below80"], "{:d}")
+                    macro(f"SxLab{d}{S}{MD}ISRel", L["per_dataset"][d][k]["is_over_own"], "{:.2f}")
+        KT = {0.5: "Half", 0.75: "ThreeQ", 1.0: "One", 1.25: "OneQ", 1.5: "OneHalf", 1.75: "OneThreeQ", 2.0: "Two",
+              2.5: "TwoHalf", 3.0: "Three", 4.0: "Four"}
+        WN = {"pooled": "Pool", "balanced": "Bal", "normalized": "Norm", "rough": "Rough"}
+        for w, Wn in WN.items():
+            for kk, K in KT.items():
+                v = L["summary"][f"sweep|{w}|{kk:g}"]
+                t = f"SxSw{Wn}{K}"
+                for a, A, f in (("coverage", "Cov", "{:.1f}"), ("min", "Min", "{:.1f}"), ("n_at_least_90", "NinetyN", "{:d}"),
+                                ("is_over_own", "ISRel", "{:.2f}"), ("cells_below80", "Below", "{:d}"),
+                                ("min_lo", "MinLo", "{:.1f}"), ("min_hi", "MinHi", "{:.1f}")):
+                    macro(t + A, v[a], f)
+            c = sx["cv_multiplier"][w]
+            t = f"SxCv{Wn}"
+            for a, A, f in (("coverage", "Cov", "{:.1f}"), ("min", "Min", "{:.1f}"), ("n_at_least_90", "NinetyN", "{:d}"),
+                            ("is_over_own", "ISRel", "{:.2f}")):
+                macro(t + A, c[a], f)
+            ks = [x["k"] for x in c["per_dataset"].values()]
+            macro(t + "KMin", min(ks), "{:g}")
+            macro(t + "KMax", max(ks), "{:g}")
+        macro("SxKMax", max(KT), "{:g}")
+        for d, e in sx["external"].items():
+            macro(f"SxExt{d}Halves", e["n_halves"], "{:d}")
+            for s, S in SN6.items():
+                for md, MD in MN6.items():
+                    v = e[f"{s}|{md}"]
+                    t = f"SxExt{d}{S}{MD}"
+                    macro(t + "Cov", v["coverage"], "{:.1f}")
+                    macro(t + "Lo", v["lo"], "{:.1f}")
+                    macro(t + "Hi", v["hi"], "{:.1f}")
+                    macro(t + "First", v["first"], "{:.1f}")
+                    macro(t + "ISRel", v["is_over_own"], "{:.2f}")
+        GN = {"MIT": "MIT", "RWTH": "RWTH", "XJTU": "XJTU", "BIT": "BIT", "CALCE": "CALCE", "Oxford": "Oxford",
+              "NASA": "NASA", "EV1": "EvOne", "EV2": "EvTwo"}
+        mg = load("review_round5.json")["margin"]
+        for x in mg["loo"]:
+            t = f"SxLoo{GN[x['group']]}"
+            macro(t + "Factor", x["factor"], "{:.2f}")
+            macro(t + "PiNinety", x["pi90"], "{:.2f}")
+            macro(t + "PiNinetyFive", x["pi95"], "{:.2f}")
+            macro(t + "Margin", x["max_loo_margin"], "{:.2f}")
+        for k, K in (("pi90", "PiNinety"), ("pi95", "PiNinetyFive"), ("max_loo_margin", "Margin")):
+            macro(f"SxLooExceed{K}", mg["loo_exceed"][k], "{:d}")
+        lm = sx["lab_margins"]
+        macro("SxMarginMin", lm["min"], "{:.1f}")
+        macro("SxMarginMax", lm["max"], "{:.1f}")
+        for d, x in lm["per_dataset"].items():
+            macro(f"SxMargin{d}", x, "{:.1f}")
+        ck = sx["checks"]
+        macro("SxCheckRatioPninety", ck["ratio_error_p90_factor"], "{:.4f}")
+        macro("SxCheckMargin", ck["frozen_margin"], "{:.4f}")
+        macro("SxCheckPoolLo", ck["pool_fixed_mean_lo"], "{:.2f}")
+        macro("SxCheckQLo", ck["transfer_coverage_q25"], "{:.2f}")
+
     hl = section("horizon_lodo_calibration", load("horizon_lodo_calibration.json"))
     if hl:
         HN = {"10": "Ten", "50": "Fifty"}

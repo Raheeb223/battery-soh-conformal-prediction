@@ -134,6 +134,7 @@ the files can run. The archive's SHA-256 is checked against the value published 
 | How: external tests | HUST and Tongji, rule fixed beforehand | `hust_loader.py`, `tongji_loader.py`, `external_validation.py` | `external_validation.json`, `external_validation_tongji.json`, `external2_plan.json` |
 | Consequences: derating and replacement | missed, late, and early actions at 85% and 80% SOH | `decision_consequences.py` | `decision_consequences.json` |
 | Scope: per-population error | error of the relation on each of 11 populations | `law_new_population.py` | `law_new_population.json` |
+| Tuned multipliers, intervals for every start, external halves | every label-free start times k, with k chosen on all or on the other datasets; all external rows over 20 halves | `review_round6.py` | `review_round6.json` |
 | Realistic diagnostic, other label-free starts, cell-level intervals, decision costs | scale ratio with the target scale estimated from roughness; balanced, percentile and normalized starts | `review_round5.py` | `review_round5.json` |
 | Ablation, frontier, circularity checks, relation as a diagnostic, fleet intervals | protocol built one part at a time; start and step settings; roughness without the last step | `review_round3.py` | `review_round3.json` |
 | Longer horizons, predictor left out | horizons 10 and 50, models trained without the target | `lodo_horizon.py`, `horizon_lodo_calibration.py` | `horizon_lodo_calibration.json` |

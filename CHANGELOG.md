@@ -110,3 +110,9 @@ these changes; no number from an earlier version is reused.
   whole-cell bootstrap intervals and cell-weighted coverage; a cost sweep for the threshold decisions; and
   coverage by kind of transfer. The external rows of `review_round3.json` gain bootstrap intervals
   (`review_round3_external.py`).
+- Sixth review round (`review_round6.py`). Every label-free start is multiplied by k from 0.5 to 4 and updated
+  online; normalized conformal prediction times 4 also keeps all seven left-out datasets at 90%, but a
+  multiplier chosen on the other six datasets leaves at least one below 90% for every start. Every start,
+  held fixed and updated, gains whole-cell bootstrap intervals and counts of cells below 80%. The margin fitted
+  on six source datasets is reported for each laboratory fold (2.1 to 10.3). All external rows, fixed and
+  online, are means over the 20 random halves. The headline checker gains consistency checks of these outputs.

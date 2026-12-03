@@ -261,6 +261,36 @@ def round3():
                 check(not (set(z["lab_v"]) & {d}), f"round3: horizon {h} {d} source holds the target")
 
 
+def round6():
+    """Round six reproduces round five where they overlap, and the external halves reproduce the frozen tests."""
+    r5, r6 = js("review_round5.json"), js("review_round6.json")
+    for k, v in r5["laboratory"]["summary"].items():
+        w = r6["laboratory"]["summary"][k]
+        check(all(abs(v[a] - w[a]) < 1e-9 for a in ("coverage", "min", "first", "is_over_own")) and
+              v["n_at_least_90"] == w["n_at_least_90"], f"round6: laboratory {k} equals round five")
+    for k, v in r5["laboratory"]["cells"].items():
+        check(v["cells_below80"] == r6["laboratory"]["cells"][k]["cells_below80"], f"round6: cells below 80 {k}")
+    for w in ("pooled", "balanced", "normalized"):
+        a, b = r6["laboratory"]["summary"][f"sweep|{w}|1"], r6["laboratory"]["summary"][f"{w}|update"]
+        check(abs(a["coverage"] - b["coverage"]) < 1e-9, f"round6: sweep at k=1 equals the {w} start")
+    for d, f in (("HUST", "external_validation"), ("Tongji", "external_validation_tongji")):
+        x, e = js(f + ".json")["summary"], r6["external"][d]
+        check(abs(e["pre_free|fixed"]["coverage"] - x["label_free"]["coverage"]) < 1e-6
+              and abs(e["pre_guard|fixed"]["coverage"] - x["guarded"]["coverage"]) < 1e-6
+              and abs(e["own|fixed"]["coverage"] - x["own"]["coverage"]) < 1e-6, f"round6: {d} fixed rows equal the frozen test")
+        for k, v in r5["external"][d].items():
+            if isinstance(v, dict):
+                check(abs(e[k]["first_half_coverage"] - v["coverage"]) < 1e-9, f"round6: {d} {k} first half equals round five")
+    cv = r6["cv_multiplier"]
+    ds = sorted(r6["laboratory"]["per_dataset"])
+    for w, c in cv.items():
+        for d, p in c["per_dataset"].items():
+            ok = all(r6["laboratory"]["per_dataset"][o][f"sweep|{w}|{p['k']:g}"]["coverage"] >= 89.95 for o in ds if o != d)
+            check(ok or not p["reached"], f"round6: chosen k for {w} on {d} keeps the other six at 90%")
+    ck = r6["checks"]
+    check(abs(ck["ratio_error_p90_factor"] - ck["frozen_margin"]) < 1e-9, "round6: p90 ratio error is CALCE's miss, the margin")
+
+
 def main():
     rep, im = js("repeated_split_summary.json")["per_mode"], js("interval_metrics.json")["main"]
     for s in SPLITS:
@@ -331,6 +361,7 @@ def main():
     deployment()
     review()
     round3()
+    round6()
     print(f"{passed} passed, {failed} failed")
     sys.exit(1 if failed else 0)
 

@@ -541,9 +541,54 @@ def frontier(out):
     save(fig, out, "frontier")
 
 
+def multiplier_frontier(out):
+    """Every label-free start times a constant k, updated online: worst dataset and cells below 80% against the
+    interval score over own cells, seven datasets left out of training."""
+    R = output("review_round6")
+    S = R["laboratory"]["summary"]
+    cv = R["cv_multiplier"]
+    lines = (("pooled", "pooled", (0, (1, 1.2)), "^"), ("balanced", "balanced", (0, (5, 1.5)), "s"),
+             ("normalized", "normalized", "-", "v"), ("rough", "roughness, no margin", (0, (6, 1.5, 1, 1.5)), "o"))
+    ks = (0.5, 0.75, 1.0, 1.25, 1.5, 1.75, 2.0, 2.5, 3.0, 4.0)
+    fig, axes = plt.subplots(1, 2, figsize=(TEXT_WIDTH, 2.75), sharex=True)
+    for ax, key, lab in ((axes[0], "min", "Worst dataset (%)"), (axes[1], "cells_below80", "Cells below 80%")):
+        for w, name, ls, mk in lines:
+            pts = [S[f"sweep|{w}|{k:g}"] for k in ks]
+            ax.plot([p["is_over_own"] for p in pts], [p[key] for p in pts], color=MID, linestyle=ls, linewidth=0.8,
+                    marker=mk, markersize=2.2, label=f"{name} × k" if ax is axes[0] else None)
+            ax.annotate(f"{ks[-1]:g}×", (pts[-1]["is_over_own"], pts[-1][key]), textcoords="offset points",
+                        xytext=(3, 0), fontsize=5.2, va="center")
+            if key == "min":
+                ax.plot(cv[w]["is_over_own"], cv[w]["min"], mk, markersize=3.8, markerfacecolor="white",
+                        markeredgecolor=INK, markeredgewidth=0.7, linestyle="none", zorder=5,
+                        label=None)
+        p = S["protocol|update"]
+        ax.plot(p["is_over_own"], p[key], "*", markersize=7.5, color=INK, linestyle="none", zorder=6,
+                label="roughness start with margin (protocol)" if ax is axes[0] else None)
+        b = S["balanced_margin|update"]
+        ax.annotate(f"balanced with margin: {b[key]:.0f}{'%' if key == 'min' else ''} at {b['is_over_own']:.2f} "
+                    + r"$\rightarrow$", (0.98, 0.04 if key == "min" else 0.93), xycoords="axes fraction", ha="right",
+                    va="bottom", fontsize=5.6)
+        ax.set_ylabel(lab)
+        ax.set_xlabel("Interval score over own cells")
+        ax.set_xscale("log")
+        ax.xaxis.set_major_formatter(FuncFormatter(plain))
+        ax.xaxis.set_minor_formatter(FuncFormatter(lambda v, _: f"{v:g}" if round(v, 1) in (0.9, 1.5, 2.0) else ""))
+    axes[0].axhline(90, color=INK, linestyle=(0, (4, 2)), linewidth=0.6)
+    axes[0].plot([], [], "o", markersize=3.8, markerfacecolor="white", markeredgecolor=INK, markeredgewidth=0.7,
+                 linestyle="none", label="k chosen on the other six datasets")
+    axes[0].set_title("(a) Worst of seven datasets", loc="left", pad=4)
+    axes[1].set_title("(b) Cells (≥20 forecasts) below 80%", loc="left", pad=4)
+    h, lab = axes[0].get_legend_handles_labels()
+    fig.legend(h, lab, loc="upper center", ncol=3, bbox_to_anchor=(0.5, 1.0), fontsize=5.6, handlelength=2.2,
+               columnspacing=0.9, frameon=False)
+    fig.subplots_adjust(wspace=0.28, left=0.08, right=0.97, bottom=0.15, top=0.76)
+    save(fig, out, "multiplier_frontier")
+
+
 if __name__ == "__main__":
     setup()
     o = output_dir()
     for f in (study_design, coverage_ci, transfer_matrix, scale_law, gap_decomposition, recovery, protocol, label_free,
-              relation_accuracy, frontier, diagnostic, decision_cost):
+              relation_accuracy, frontier, diagnostic, decision_cost, multiplier_frontier):
         f(o)
