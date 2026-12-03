@@ -13,7 +13,8 @@ is the part the protocol replaces. For each horizon h and each dataset B in turn
                    the margin;
   pooled         : the 90% quantile of the validation errors of all datasets except B;
   online update  : quantile tracking (Eq. track) with the outcome of a forecast known only h forecasts
-                   later, so the update at forecast t uses the error of forecast t - h;
+                   later, so the update at forecast t uses the error of forecast t - h; "_online" with the
+                   step eta of the one-step update, "_scaled" with the step eta / h (round 8);
   own            : the 90% quantile of B's own validation cells (needs B's labelled cells; reference).
 
 Reported per horizon and dataset: coverage, interval score over the own-cell interval score, width over
@@ -35,9 +36,10 @@ from model import build_model, mc_dropout_predict
 from online_calibration import ETA, W
 
 O, C = config.OUTPUT_DIR, config.CACHE_DIR
-HORIZONS = (1, 10, 50)
+HORIZONS = (1, 5, 10, 25, 50)
 DATASETS = ("MIT", "RWTH", "XJTU", "BIT", "CALCE", "Oxford", "NASA")
 FIRST = 20
+METHODS = ("pooled", "pooled_online", "pooled_scaled", "rough", "rough_online", "rough_scaled", "own")
 
 
 def predictions(h):
@@ -59,13 +61,18 @@ def predictions(h):
     return {"val": z["val"], "test": z["test"]}, cache
 
 
-def track(s, q0, delay):
-    """Quantile tracking where the error of forecast t is known from forecast t + delay on."""
+def track(s, q0, delay, scaled=False):
+    """Quantile tracking where the error of forecast t is known from forecast t + delay on.
+
+    scaled: step eta / delay instead of eta. With a delay of d forecasts, d updates are made from misses
+    that the current half-width has not yet answered, so a full step overshoots; eta / d keeps the total
+    reaction to one run of misses the same as at a delay of one. At d = 1 both are the same update."""
+    eta = ETA / max(delay, 1) if scaled else ETA
     q, qt = np.empty(len(s)), q0
     for t in range(len(s)):
         j = t - delay
         if j >= 0:
-            qt = max(0.0, qt + ETA * s[max(0, j - W + 1):j + 1].max() * ((s[j] > qt) - ALPHA))
+            qt = max(0.0, qt + eta * s[max(0, j - W + 1):j + 1].max() * ((s[j] > qt) - ALPHA))
         q[t] = qt
     return q
 
@@ -106,12 +113,14 @@ def run(h):
         coef, margin = fit(np.array([val_rough(d) for d in rest]), np.array([fsq(val_err(d)) for d in rest]))
         q_pool, q_own = fsq(np.concatenate([val_err(d) for d in rest])), fsq(val_err(b))
         g = groups[b]["test"]
-        res = {m: {"hit": [], "q": [], "e": [], "first": []} for m in ("pooled", "pooled_online", "rough", "rough_online", "own")}
+        res = {m: {"hit": [], "q": [], "e": [], "first": []} for m in METHODS}
         for k in g["cells"].values():
             s = g["e"][k]
             start = margin * float(np.exp(np.polyval(coef, np.log(g["rough"][k[0]]))))
             qs = {"pooled": np.full(len(s), q_pool), "pooled_online": track(s, q_pool, h),
-                  "rough": np.full(len(s), start), "rough_online": track(s, start, h), "own": np.full(len(s), q_own)}
+                  "pooled_scaled": track(s, q_pool, h, True), "rough": np.full(len(s), start),
+                  "rough_online": track(s, start, h), "rough_scaled": track(s, start, h, True),
+                  "own": np.full(len(s), q_own)}
             for m, q in qs.items():
                 res[m]["hit"].append(s <= q)
                 res[m]["first"].append((s <= q)[:FIRST])
@@ -131,7 +140,7 @@ def run(h):
 
 def summary(per):
     out = {}
-    for m in ("pooled", "pooled_online", "rough", "rough_online", "own"):
+    for m in METHODS:
         cov = [v[m]["coverage"] for v in per.values()]
         isr = [v[m]["is_over_own"] for v in per.values() if v[m]["is_over_own"]]
         out[m] = {"coverage": float(np.mean(cov)), "min": float(np.min(cov)), "max": float(np.max(cov)),

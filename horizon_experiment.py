@@ -3,7 +3,7 @@ Longer forecast horizons: does the calibration finding hold when the forecast is
 
 The main experiments predict the SOH of the next cycle. There, consecutive readings are so close
 that a persistence forecast ("next SOH = last SOH") is hard to beat on densely sampled datasets.
-This script repeats the core comparison at horizons of 10 and 50 cycles on the main split: the
+This script repeats the core comparison at horizons of 10 and 50 cycles (5 and 25 added in round 10) on the main split: the
 same cells, the same 20-cycle window, the same model and training loop; only the target moves
 h cycles ahead (preprocessing.run(horizon=h)).
 
@@ -16,8 +16,9 @@ For each horizon (and for h = 1 from the main run's saved predictions) it report
 
 Requires: raw data (parsed once), outputs/conformal_groupwise_predictions{,_val}.npz (h = 1).
 Output:   cache/processed_h{h}.npz, outputs/horizon{h}_groupwise_*, outputs/horizon_experiment.json
-Run:      python horizon_experiment.py
+Run:      python horizon_experiment.py [--horizons 5 25]   (merges into the existing JSON)
 """
+import argparse
 import json
 import os
 
@@ -95,16 +96,22 @@ def evaluate(h, cache, mc_val, mc_val_std, mc_test, mc_test_std):
 
 
 def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--horizons", nargs="+", type=int, default=list(HORIZONS))
+    horizons = ap.parse_args().horizons
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
-    results = {}
+    # results already in the JSON are kept as they are (MC-Dropout on validation is not seeded, so a rerun
+    # would move the published numbers slightly); only the horizons asked for are (re)computed.
+    results = json.load(open(OUTPUT)) if os.path.exists(OUTPUT) else {}
 
     cache = np.load(os.path.join(config.CACHE_DIR, "processed.npz"), allow_pickle=True)
     v = np.load(os.path.join(config.OUTPUT_DIR, "conformal_groupwise_predictions_val.npz"), allow_pickle=True)
     t = np.load(os.path.join(config.OUTPUT_DIR, "conformal_groupwise_predictions.npz"), allow_pickle=True)
-    results["1"] = evaluate(1, cache, v["mean_pred"], v["mc_std"], t["mean_pred"], t["mc_std"])
+    if "1" not in results:
+        results["1"] = evaluate(1, cache, v["mean_pred"], v["mc_std"], t["mean_pred"], t["mc_std"])
 
     raw_df = None
-    for h in HORIZONS:
+    for h in horizons:
         cache_path = os.path.join(config.CACHE_DIR, f"processed_h{h}.npz")
         if not os.path.exists(cache_path):
             if raw_df is None:

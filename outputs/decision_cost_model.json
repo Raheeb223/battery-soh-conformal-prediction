@@ -1,0 +1,556 @@
+{
+ "reference": "noise_track",
+ "min_cross": 5,
+ "bootstrap": 1000,
+ "value_of_service": 1.0,
+ "forecast_counts": {
+  "derate_85": {
+   "late": {
+    "point": 30.481084479246242,
+    "pooled_fixed": 15.4703548085901,
+    "pooled_track": 10.245243930905696,
+    "noise_fixed": 1.528215452847806,
+    "noise_track": 1.553017040149393,
+    "own_cells": 5.303892390289449
+   },
+   "given_up": {
+    "point": 5.831235867127328,
+    "pooled_fixed": 7.203461137466188,
+    "pooled_track": 12.844553864042322,
+    "noise_fixed": 31.653637301922352,
+    "noise_track": 33.35665068129349,
+    "own_cells": 27.130170988479875
+   },
+   "break_even": {
+    "point": 0.9515123978508507,
+    "pooled_fixed": 1.8791804854469298,
+    "pooled_track": 2.3598206851991677,
+    "noise_fixed": Infinity,
+    "own_cells": 1.6600070947655239
+   }
+  },
+  "replace_80": {
+   "late": {
+    "point": 33.04759289198414,
+    "pooled_fixed": 23.00802139037433,
+    "pooled_track": 12.58891928864569,
+    "noise_fixed": 4.722032223742209,
+    "noise_track": 5.055859553123575,
+    "own_cells": 6.615747074023409
+   },
+   "given_up": {
+    "point": 4.0905887020440215,
+    "pooled_fixed": 3.1885372229159685,
+    "pooled_track": 7.524471348690463,
+    "noise_fixed": 42.88744339926264,
+    "noise_track": 46.75901381652402,
+    "own_cells": 31.39915247737745
+   },
+   "break_even": {
+    "point": 1.5243223632472938,
+    "pooled_fixed": 2.4270322977592182,
+    "pooled_track": 5.208314263435775,
+    "noise_fixed": Infinity,
+    "own_cells": 9.846774933032423
+   }
+  }
+ },
+ "throughput": {
+  "laboratory": {
+   "derate_85": {
+    "populations": [
+     "BIT",
+     "CALCE",
+     "MIT",
+     "NASA",
+     "Oxford",
+     "RWTH",
+     "XJTU"
+    ],
+    "n_boot": 1000,
+    "methods": {
+     "point": {
+      "late_cross": 30.481084479246245,
+      "forgone_cross": 7.671615557428579,
+      "late_all": 25.492580700238065,
+      "forgone_all": 6.075656690872694
+     },
+     "pooled_fixed": {
+      "late_cross": 15.4703548085901,
+      "forgone_cross": 8.73924165170149,
+      "late_all": 12.27638398354511,
+      "forgone_all": 7.014371895522258
+     },
+     "pooled_track": {
+      "late_cross": 10.245243930905694,
+      "forgone_cross": 14.248751094019536,
+      "late_all": 8.588372078227788,
+      "forgone_all": 12.344082316559021
+     },
+     "noise_fixed": {
+      "late_cross": 1.5282154528478058,
+      "forgone_cross": 24.908084687263035,
+      "late_all": 1.3895566518481357,
+      "forgone_all": 23.6329474188549
+     },
+     "noise_track": {
+      "late_cross": 1.5530170401493928,
+      "forgone_cross": 26.18574914027475,
+      "late_all": 1.306812111245825,
+      "forgone_all": 24.91019635460688
+     },
+     "own_cells": {
+      "late_cross": 5.303892390289449,
+      "forgone_cross": 19.073768662041697,
+      "late_all": 4.098297333209728,
+      "forgone_all": 16.660398431761486
+     }
+    },
+    "break_even": {
+     "crossing": {
+      "point": {
+       "r_star": 0.6400058912274227,
+       "lo": 0.49653126636411143,
+       "hi": 0.8235066880721905,
+       "share_never": 0.0,
+       "share_always": 0.0
+      },
+      "pooled_fixed": {
+       "r_star": 1.2535808053847326,
+       "lo": 0.9608117977124626,
+       "hi": 1.6876605245302514,
+       "share_never": 0.0,
+       "share_always": 0.0
+      },
+      "pooled_track": {
+       "r_star": 1.373295726892443,
+       "lo": 0.9286940524410321,
+       "hi": 2.075461647005607,
+       "share_never": 0.0,
+       "share_always": 0.0
+      },
+      "noise_fixed": {
+       "r_star": Infinity,
+       "lo": 0.2131845761166496,
+       "hi": Infinity,
+       "share_never": 0.507,
+       "share_always": 0.023
+      },
+      "own_cells": {
+       "r_star": 1.8960855305328908,
+       "lo": 1.1688458577388208,
+       "hi": 3.541083893408033,
+       "share_never": 0.0,
+       "share_always": 0.0
+      }
+     },
+     "all_cells": {
+      "point": {
+       "r_star": 0.778744723138814,
+       "lo": 0.6099476218414113,
+       "hi": 0.9941328538768328,
+       "share_never": 0.0,
+       "share_always": 0.0
+      },
+      "pooled_fixed": {
+       "r_star": 1.6314059169688961,
+       "lo": 1.2984657532677708,
+       "hi": 2.109589413408297,
+       "share_never": 0.0,
+       "share_always": 0.0
+      },
+      "pooled_track": {
+       "r_star": 1.7257447710419973,
+       "lo": 1.2687046534122453,
+       "hi": 2.408049136534903,
+       "share_never": 0.0,
+       "share_always": 0.0
+      },
+      "noise_fixed": {
+       "r_star": 15.436050843411335,
+       "lo": 0.0,
+       "hi": Infinity,
+       "share_never": 0.385,
+       "share_always": 0.037
+      },
+      "own_cells": {
+       "r_star": 2.9553435776534,
+       "lo": 1.8232116047895104,
+       "hi": 5.455945642261133,
+       "share_never": 0.0,
+       "share_always": 0.0
+      }
+     }
+    }
+   },
+   "replace_80": {
+    "populations": [
+     "BIT",
+     "CALCE",
+     "MIT",
+     "NASA",
+     "RWTH"
+    ],
+    "n_boot": 1000,
+    "methods": {
+     "point": {
+      "late_cross": 33.04759289198414,
+      "forgone_cross": 6.383030475725701,
+      "late_all": 23.649989512254272,
+      "forgone_all": 5.749172624630997
+     },
+     "pooled_fixed": {
+      "late_cross": 23.00802139037433,
+      "forgone_cross": 6.623156694231875,
+      "late_all": 18.88705899575465,
+      "forgone_all": 5.962875101330978
+     },
+     "pooled_track": {
+      "late_cross": 12.58891928864569,
+      "forgone_cross": 13.855783047485973,
+      "late_all": 11.545052515201771,
+      "forgone_all": 11.719064658747639
+     },
+     "noise_fixed": {
+      "late_cross": 4.72203222374221,
+      "forgone_cross": 26.791797949844444,
+      "late_all": 4.540491984521835,
+      "forgone_all": 23.261027215472527
+     },
+     "noise_track": {
+      "late_cross": 5.055859553123574,
+      "forgone_cross": 28.56358397615841,
+      "late_all": 4.237147595356551,
+      "forgone_all": 24.61862449401989
+     },
+     "own_cells": {
+      "late_cross": 6.615747074023408,
+      "forgone_cross": 22.426569105901713,
+      "late_all": 5.497512437810945,
+      "forgone_all": 19.606513054708977
+     }
+    },
+    "break_even": {
+     "crossing": {
+      "point": {
+       "r_star": 0.7923965705131856,
+       "lo": 0.5852388696646987,
+       "hi": 1.0477623911810947,
+       "share_never": 0.0,
+       "share_always": 0.0
+      },
+      "pooled_fixed": {
+       "r_star": 1.222160733667191,
+       "lo": 0.9296376198597104,
+       "hi": 1.6987529967238388,
+       "share_never": 0.0,
+       "share_always": 0.0
+      },
+      "pooled_track": {
+       "r_star": 1.9524338641996766,
+       "lo": 1.3067039454256162,
+       "hi": 2.888326645537703,
+       "share_never": 0.0,
+       "share_always": 0.0
+      },
+      "noise_fixed": {
+       "r_star": Infinity,
+       "lo": 0.17847870856989378,
+       "hi": Infinity,
+       "share_never": 0.682,
+       "share_always": 0.021
+      },
+      "own_cells": {
+       "r_star": 3.934267559699761,
+       "lo": 1.3284396980592277,
+       "hi": Infinity,
+       "share_never": 0.03,
+       "share_always": 0.0
+      }
+     },
+     "all_cells": {
+      "point": {
+       "r_star": 0.9720087326814401,
+       "lo": 0.7319433032182042,
+       "hi": 1.2425760019368841,
+       "share_never": 0.0,
+       "share_always": 0.0
+      },
+      "pooled_fixed": {
+       "r_star": 1.2734376941134238,
+       "lo": 0.9758502676753511,
+       "hi": 1.6680414117415872,
+       "share_never": 0.0,
+       "share_always": 0.0
+      },
+      "pooled_track": {
+       "r_star": 1.7651515689869515,
+       "lo": 1.2638524526857264,
+       "hi": 2.4753983678649742,
+       "share_never": 0.0,
+       "share_always": 0.0
+      },
+      "noise_fixed": {
+       "r_star": 4.4754323041315445,
+       "lo": 0.0,
+       "hi": Infinity,
+       "share_never": 0.28,
+       "share_always": 0.084
+      },
+      "own_cells": {
+       "r_star": 3.9767147340848434,
+       "lo": 1.2778564106931798,
+       "hi": Infinity,
+       "share_never": 0.039,
+       "share_always": 0.0
+      }
+     }
+    }
+   }
+  },
+  "external": {
+   "derate_85": {
+    "populations": [
+     "HUST",
+     "Tongji"
+    ],
+    "n_boot": 1000,
+    "methods": {
+     "point": {
+      "late_cross": 35.618729096989966,
+      "forgone_cross": 0.5095681320419767,
+      "late_all": 33.07692307692307,
+      "forgone_all": 0.3627023359696407
+     },
+     "pooled_fixed": {
+      "late_cross": 1.0869565217391304,
+      "forgone_cross": 1.4950570184813816,
+      "late_all": 0.7692307692307693,
+      "forgone_all": 1.1117039624840421
+     },
+     "pooled_track": {
+      "late_cross": 1.0869565217391304,
+      "forgone_cross": 0.8763877811022561,
+      "late_all": 0.7692307692307693,
+      "forgone_all": 0.6282846309966273
+     },
+     "noise_fixed": {
+      "late_cross": 1.0869565217391304,
+      "forgone_cross": 0.9653675173143441,
+      "late_all": 0.7692307692307693,
+      "forgone_all": 0.6923167683463329
+     },
+     "noise_track": {
+      "late_cross": 1.0869565217391304,
+      "forgone_cross": 0.8284108950745148,
+      "late_all": 0.7692307692307693,
+      "forgone_all": 0.594141221201171
+     },
+     "own_cells": {
+      "late_cross": 2.1739130434782608,
+      "forgone_cross": 0.6476183075243778,
+      "late_all": 1.5384615384615385,
+      "forgone_all": 0.46885203622227345
+     }
+    },
+    "break_even": {
+     "crossing": {
+      "point": {
+       "r_star": 0.009233315849562121,
+       "lo": 0.0017636700137991204,
+       "hi": 0.025557317456710086,
+       "share_never": 0.0,
+       "share_always": 0.0
+      },
+      "pooled_fixed": {
+       "r_star": 0.0,
+       "lo": 0.0,
+       "hi": 0.0,
+       "share_never": 0.0,
+       "share_always": 1.0
+      },
+      "pooled_track": {
+       "r_star": 0.0,
+       "lo": 0.0,
+       "hi": 0.0,
+       "share_never": 0.0,
+       "share_always": 1.0
+      },
+      "noise_fixed": {
+       "r_star": 0.0,
+       "lo": 0.0,
+       "hi": Infinity,
+       "share_never": 0.265,
+       "share_always": 0.735
+      },
+      "own_cells": {
+       "r_star": 0.166329180546126,
+       "lo": 0.0,
+       "hi": Infinity,
+       "share_never": 0.234,
+       "share_always": 0.336
+      }
+     },
+     "all_cells": {
+      "point": {
+       "r_star": 0.007163584542880699,
+       "lo": 0.001513035514163646,
+       "hi": 0.019679465048884112,
+       "share_never": 0.0,
+       "share_always": 0.0
+      },
+      "pooled_fixed": {
+       "r_star": 0.0,
+       "lo": 0.0,
+       "hi": 0.0,
+       "share_never": 0.0,
+       "share_always": 1.0
+      },
+      "pooled_track": {
+       "r_star": 0.0,
+       "lo": 0.0,
+       "hi": 0.0,
+       "share_never": 0.0,
+       "share_always": 1.0
+      },
+      "noise_fixed": {
+       "r_star": 0.0,
+       "lo": 0.0,
+       "hi": Infinity,
+       "share_never": 0.265,
+       "share_always": 0.735
+      },
+      "own_cells": {
+       "r_star": 0.16287594047256676,
+       "lo": 0.0,
+       "hi": Infinity,
+       "share_never": 0.231,
+       "share_always": 0.342
+      }
+     }
+    }
+   },
+   "replace_80": {
+    "populations": [
+     "HUST",
+     "Tongji"
+    ],
+    "n_boot": 1000,
+    "methods": {
+     "point": {
+      "late_cross": 27.626137303556657,
+      "forgone_cross": 0.01977358668284648,
+      "late_all": 22.564102564102566,
+      "forgone_all": 0.012048522633296236
+     },
+     "pooled_fixed": {
+      "late_cross": 0.0,
+      "forgone_cross": 0.6307745581445532,
+      "late_all": 0.0,
+      "forgone_all": 0.3796412391705374
+     },
+     "pooled_track": {
+      "late_cross": 2.564102564102564,
+      "forgone_cross": 0.13680563961639783,
+      "late_all": 2.564102564102564,
+      "forgone_all": 0.07637768632344863
+     },
+     "noise_fixed": {
+      "late_cross": 3.8461538461538463,
+      "forgone_cross": 0.37320112930556526,
+      "late_all": 3.8461538461538463,
+      "forgone_all": 0.1940829837068502
+     },
+     "noise_track": {
+      "late_cross": 2.564102564102564,
+      "forgone_cross": 0.14081551098907014,
+      "late_all": 2.564102564102564,
+      "forgone_all": 0.07899168555244704
+     },
+     "own_cells": {
+      "late_cross": 2.564102564102564,
+      "forgone_cross": 0.13591618662611815,
+      "late_all": 2.564102564102564,
+      "forgone_all": 0.07900444403063717
+     }
+    },
+    "break_even": {
+     "crossing": {
+      "point": {
+       "r_star": 0.004829692623307736,
+       "lo": 0.0028475143717704705,
+       "hi": 0.00869045102071202,
+       "share_never": 0.0,
+       "share_always": 0.0
+      },
+      "pooled_fixed": {
+       "r_star": Infinity,
+       "lo": 0.0,
+       "hi": Infinity,
+       "share_never": 0.876,
+       "share_always": 0.124
+      },
+      "pooled_track": {
+       "r_star": Infinity,
+       "lo": 0.0,
+       "hi": Infinity,
+       "share_never": 0.779,
+       "share_always": 0.221
+      },
+      "noise_fixed": {
+       "r_star": 0.0,
+       "lo": 0.0,
+       "hi": 0.0,
+       "share_never": 0.0,
+       "share_always": 1.0
+      },
+      "own_cells": {
+       "r_star": Infinity,
+       "lo": 0.0,
+       "hi": Infinity,
+       "share_never": 0.622,
+       "share_always": 0.378
+      }
+     },
+     "all_cells": {
+      "point": {
+       "r_star": 0.0033471581459575397,
+       "lo": 0.002028718223712578,
+       "hi": 0.005989927920880021,
+       "share_never": 0.0,
+       "share_always": 0.0
+      },
+      "pooled_fixed": {
+       "r_star": Infinity,
+       "lo": 0.0,
+       "hi": Infinity,
+       "share_never": 0.876,
+       "share_always": 0.124
+      },
+      "pooled_track": {
+       "r_star": Infinity,
+       "lo": 0.0,
+       "hi": Infinity,
+       "share_never": 0.825,
+       "share_always": 0.175
+      },
+      "noise_fixed": {
+       "r_star": 0.0,
+       "lo": 0.0,
+       "hi": 0.0,
+       "share_never": 0.0,
+       "share_always": 1.0
+      },
+      "own_cells": {
+       "r_star": 0.0,
+       "lo": 0.0,
+       "hi": Infinity,
+       "share_never": 0.504,
+       "share_always": 0.496
+      }
+     }
+    }
+   }
+  }
+ }
+}

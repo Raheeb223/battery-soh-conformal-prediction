@@ -571,5 +571,387 @@
         }
       }
     }
+  },
+  "5": {
+    "horizon": 5,
+    "mae_real": {
+      "MIT": {
+        "n_test_windows": 14011,
+        "n_test_cells": 20,
+        "model": 0.0002385185527004492,
+        "persistence": 0.0014528334636963983,
+        "drift": 0.0003583823861630541,
+        "model_beats_persistence": true,
+        "model_beats_drift": true
+      },
+      "RWTH": {
+        "n_test_windows": 16804,
+        "n_test_cells": 7,
+        "model": 0.0014086808969790642,
+        "persistence": 0.002792324323596844,
+        "drift": 0.002781285596285427,
+        "model_beats_persistence": true,
+        "model_beats_drift": true
+      },
+      "XJTU": {
+        "n_test_windows": 2220,
+        "n_test_cells": 8,
+        "model": 0.0013447502926840873,
+        "persistence": 0.0038683257009116904,
+        "drift": 0.002188769621079026,
+        "model_beats_persistence": true,
+        "model_beats_drift": true
+      },
+      "BIT": {
+        "n_test_windows": 825,
+        "n_test_cells": 11,
+        "model": 0.0978699437762761,
+        "persistence": 0.18118375979010207,
+        "drift": 0.1951898299357867,
+        "model_beats_persistence": true,
+        "model_beats_drift": true
+      },
+      "CALCE": {
+        "n_test_windows": 2723,
+        "n_test_cells": 2,
+        "model": 0.013087015859776317,
+        "persistence": 0.016766084097980995,
+        "drift": 0.021873803883216268,
+        "model_beats_persistence": true,
+        "model_beats_drift": true
+      },
+      "Oxford": {
+        "n_test_windows": 54,
+        "n_test_cells": 1,
+        "model": 0.0026823946744567633,
+        "persistence": 0.01255607286854767,
+        "drift": 0.005117956264716275,
+        "model_beats_persistence": true,
+        "model_beats_drift": true
+      },
+      "NASA": {
+        "n_test_windows": 140,
+        "n_test_cells": 3,
+        "model": 0.016946745809553885,
+        "persistence": 0.019590431147018278,
+        "drift": 0.022902368634949835,
+        "model_beats_persistence": true,
+        "model_beats_drift": true
+      }
+    },
+    "pooled_mae_real": {
+      "model": 0.004048583152382147,
+      "persistence": 0.007461644173551841,
+      "drift": 0.007632318194782498
+    },
+    "model_calibration": {
+      "raw_gaussian": {
+        "overall_coverage": 0.3957908475405824,
+        "per_dataset_coverage": {
+          "BIT": 0.4193939393939394,
+          "CALCE": 0.16599338964377525,
+          "MIT": 0.6144457925915352,
+          "NASA": 0.22857142857142856,
+          "Oxford": 0.5370370370370371,
+          "RWTH": 0.2526184241847179,
+          "XJTU": 0.37972972972972974
+        },
+        "mean_width": 0.019186189398169518,
+        "mean_abs_dev_five": 0.5335637448912605,
+        "mean_abs_dev_six": 0.5051302812365442
+      },
+      "pooled": {
+        "overall_coverage": 0.9030644152595372,
+        "per_dataset_coverage": {
+          "BIT": 0.12848484848484848,
+          "CALCE": 0.41681968417186926,
+          "MIT": 0.9982870601670116,
+          "NASA": 0.17142857142857143,
+          "Oxford": 0.6481481481481481,
+          "RWTH": 0.9467983813377767,
+          "XJTU": 0.9076576576576577
+        },
+        "mean_width": 0.0473809540271759,
+        "mean_abs_dev_five": 0.28148771330114564,
+        "mean_abs_dev_six": 0.27654840305959666
+      },
+      "groupwise": {
+        "overall_coverage": 0.90037251543084,
+        "per_dataset_coverage": {
+          "BIT": 0.8933333333333333,
+          "CALCE": 0.8406169665809768,
+          "MIT": 0.9220612375990294,
+          "NASA": 0.8428571428571429,
+          "Oxford": 0.9444444444444444,
+          "RWTH": 0.8873482504165675,
+          "XJTU": 0.9405405405405406
+        },
+        "mean_width": 0.1407187283039093,
+        "mean_abs_dev_five": 0.028260645561738462,
+        "mean_abs_dev_six": 0.030957945375522784
+      },
+      "normalized_groupwise": {
+        "overall_coverage": 0.9059194605323979,
+        "per_dataset_coverage": {
+          "BIT": 0.8642424242424243,
+          "CALCE": 0.9092912229159016,
+          "MIT": 0.9269145671258298,
+          "NASA": 0.9071428571428571,
+          "Oxford": 0.9259259259259259,
+          "RWTH": 0.8947274458462271,
+          "XJTU": 0.8689189189189189
+        },
+        "mean_width": 0.18076197803020477,
+        "mean_abs_dev_five": 0.021663400206832217,
+        "mean_abs_dev_six": 0.0223738211600145
+      },
+      "test_mae": 0.02970515377819538,
+      "test_rmse": 0.19558264315128326
+    },
+    "naive_calibration": {
+      "persistence": {
+        "pooled": {
+          "per_dataset_coverage": {
+            "BIT": 0.037575757575757575,
+            "CALCE": 0.5725302974660301,
+            "MIT": 0.9608165013203911,
+            "NASA": 0.17142857142857143,
+            "Oxford": 0.018518518518518517,
+            "RWTH": 0.9549512020947394,
+            "XJTU": 0.845945945945946
+          },
+          "mean_abs_dev_five": 0.27194314048547935
+        },
+        "groupwise": {
+          "per_dataset_coverage": {
+            "BIT": 0.9103030303030303,
+            "CALCE": 0.8442893867058392,
+            "MIT": 0.869745200199843,
+            "NASA": 0.7928571428571428,
+            "Oxford": 0.9814814814814815,
+            "RWTH": 0.897345870030945,
+            "XJTU": 0.9779279279279279
+          },
+          "mean_abs_dev_five": 0.0353701002588662
+        }
+      },
+      "drift": {
+        "pooled": {
+          "per_dataset_coverage": {
+            "BIT": 0.059393939393939395,
+            "CALCE": 0.45795078957032687,
+            "MIT": 0.9991435300835059,
+            "NASA": 0.30714285714285716,
+            "Oxford": 0.9629629629629629,
+            "RWTH": 0.9428112354201381,
+            "XJTU": 0.9738738738738739
+          },
+          "mean_abs_dev_five": 0.2996967820826503
+        },
+        "groupwise": {
+          "per_dataset_coverage": {
+            "BIT": 0.9333333333333333,
+            "CALCE": 0.8457583547557841,
+            "MIT": 0.9063592891299693,
+            "NASA": 0.7357142857142858,
+            "Oxford": 0.8518518518518519,
+            "RWTH": 0.9053796715067841,
+            "XJTU": 0.9743243243243244
+          },
+          "mean_abs_dev_five": 0.0347276527077254
+        }
+      }
+    }
+  },
+  "25": {
+    "horizon": 25,
+    "mae_real": {
+      "MIT": {
+        "n_test_windows": 13611,
+        "n_test_cells": 20,
+        "model": 0.0007850670845363341,
+        "persistence": 0.006736543899655701,
+        "drift": 0.0014017684752463996,
+        "model_beats_persistence": true,
+        "model_beats_drift": true
+      },
+      "RWTH": {
+        "n_test_windows": 16664,
+        "n_test_cells": 7,
+        "model": 0.0030806965809922595,
+        "persistence": 0.009455271720963209,
+        "drift": 0.007209676292379493,
+        "model_beats_persistence": true,
+        "model_beats_drift": true
+      },
+      "XJTU": {
+        "n_test_windows": 2060,
+        "n_test_cells": 8,
+        "model": 0.0054171132851055515,
+        "persistence": 0.016244882018111195,
+        "drift": 0.008553766578962447,
+        "model_beats_persistence": true,
+        "model_beats_drift": true
+      },
+      "BIT": {
+        "n_test_windows": 605,
+        "n_test_cells": 11,
+        "model": 0.11700154280282969,
+        "persistence": 0.21411951842851829,
+        "drift": 0.34255900165434144,
+        "model_beats_persistence": true,
+        "model_beats_drift": true
+      },
+      "CALCE": {
+        "n_test_windows": 2683,
+        "n_test_cells": 2,
+        "model": 0.018353192702173674,
+        "persistence": 0.02282086329167452,
+        "drift": 0.04198370305234366,
+        "model_beats_persistence": true,
+        "model_beats_drift": true
+      },
+      "Oxford": {
+        "n_test_windows": 34,
+        "n_test_cells": 1,
+        "model": 0.009241133690656662,
+        "persistence": 0.06273745025281255,
+        "drift": 0.03162598078023973,
+        "model_beats_persistence": true,
+        "model_beats_drift": true
+      },
+      "NASA": {
+        "n_test_windows": 84,
+        "n_test_cells": 2,
+        "model": 0.03313605244109615,
+        "persistence": 0.04138276661217001,
+        "drift": 0.06036742771370891,
+        "model_beats_persistence": true,
+        "model_beats_drift": true
+      }
+    },
+    "pooled_mae_real": {
+      "model": 0.005492479397079951,
+      "persistence": 0.013404720475042332,
+      "drift": 0.013510503180388
+    },
+    "model_calibration": {
+      "raw_gaussian": {
+        "overall_coverage": 0.4647883383229344,
+        "per_dataset_coverage": {
+          "BIT": 0.38181818181818183,
+          "CALCE": 0.14722325754752144,
+          "MIT": 0.6769524649180809,
+          "NASA": 0.15476190476190477,
+          "Oxford": 0.7352941176470589,
+          "RWTH": 0.35687710033605374,
+          "XJTU": 0.3820388349514563
+        },
+        "mean_width": 0.029308835044503212,
+        "mean_abs_dev_five": 0.5110180320857411,
+        "mean_abs_dev_six": 0.4532993404636078
+      },
+      "pooled": {
+        "overall_coverage": 0.9002266304804006,
+        "per_dataset_coverage": {
+          "BIT": 0.14545454545454545,
+          "CALCE": 0.4822959373835259,
+          "MIT": 0.9963265006244949,
+          "NASA": 0.15476190476190477,
+          "Oxford": 0.5882352941176471,
+          "RWTH": 0.9247479596735477,
+          "XJTU": 0.8684466019417476
+        },
+        "mean_width": 0.12956012785434723,
+        "mean_abs_dev_five": 0.2649754751036447,
+        "mean_abs_dev_six": 0.27277368023342946
+      },
+      "groupwise": {
+        "overall_coverage": 0.8956100836574242,
+        "per_dataset_coverage": {
+          "BIT": 0.856198347107438,
+          "CALCE": 0.8475587029444651,
+          "MIT": 0.8903827786349277,
+          "NASA": 0.75,
+          "Oxford": 0.8235294117647058,
+          "RWTH": 0.9021243398943831,
+          "XJTU": 0.9587378640776699
+        },
+        "mean_width": 0.17455953359603882,
+        "mean_abs_dev_five": 0.03334447505704445,
+        "mean_abs_dev_six": 0.04053216058675274
+      },
+      "normalized_groupwise": {
+        "overall_coverage": 0.9079488542570158,
+        "per_dataset_coverage": {
+          "BIT": 0.8909090909090909,
+          "CALCE": 0.8520313082370481,
+          "MIT": 0.9221218132392918,
+          "NASA": 0.7380952380952381,
+          "Oxford": 0.8529411764705882,
+          "RWTH": 0.9020043206913106,
+          "XJTU": 0.9480582524271844
+        },
+        "mean_width": 0.2472981959581375,
+        "mean_abs_dev_five": 0.025848797442329575,
+        "mean_abs_dev_six": 0.029383801790176616
+      },
+      "test_mae": 0.04029927775263786,
+      "test_rmse": 0.19267456233501434
+    },
+    "naive_calibration": {
+      "persistence": {
+        "pooled": {
+          "per_dataset_coverage": {
+            "BIT": 0.021487603305785124,
+            "CALCE": 0.6925083861349236,
+            "MIT": 0.9008889868488722,
+            "NASA": 0.2619047619047619,
+            "Oxford": 0.0,
+            "RWTH": 0.9626740278444551,
+            "XJTU": 0.7305825242718447
+          },
+          "mean_abs_dev_five": 0.26379690019615476
+        },
+        "groupwise": {
+          "per_dataset_coverage": {
+            "BIT": 0.9090909090909091,
+            "CALCE": 0.8665672754379427,
+            "MIT": 0.8679009624568363,
+            "NASA": 0.9047619047619048,
+            "Oxford": 1.0,
+            "RWTH": 0.8999639942390782,
+            "XJTU": 0.9699029126213592
+          },
+          "mean_abs_dev_five": 0.028912317915682207
+        }
+      },
+      "drift": {
+        "pooled": {
+          "per_dataset_coverage": {
+            "BIT": 0.04462809917355372,
+            "CALCE": 0.4830413715989564,
+            "MIT": 0.9991183601498788,
+            "NASA": 0.36904761904761907,
+            "Oxford": 0.17647058823529413,
+            "RWTH": 0.9449711953912626,
+            "XJTU": 0.9135922330097087
+          },
+          "mean_abs_dev_five": 0.286002463555668
+        },
+        "groupwise": {
+          "per_dataset_coverage": {
+            "BIT": 0.9074380165289256,
+            "CALCE": 0.8643309727916512,
+            "MIT": 0.8756887811329072,
+            "NASA": 0.6190476190476191,
+            "Oxford": 0.5882352941176471,
+            "RWTH": 0.8997239558329333,
+            "XJTU": 0.9742718446601941
+          },
+          "mean_abs_dev_five": 0.028393230286325632
+        }
+      }
+    }
   }
 }

@@ -9,6 +9,7 @@ Figures of the what / why / how analyses, built from outputs/*.json and results_
   recovery         HOW: coverage against the number of a cell's own measurements already seen
   label_free       HOW: half-width from history roughness without target labels; online start from it
   protocol         HOW: the calibration protocol as a decision chart
+  online_starts    HOW: online update from the pooled and the roughness start, by population and over time
 
 Run from the repository root:  python figures/make_revision_figures.py [--out DIR]
 """
@@ -102,19 +103,24 @@ def scale_law(out):
         a.plot([q["ratio"] for q in p], [q["coverage"] for q in p], mk, markersize=ms, markerfacecolor=face,
                markeredgecolor=edge, markeredgewidth=0.5, linestyle="none", label=label, clip_on=False,
                zorder=2 if kind == "dataset" else 3)
+    margin = output("label_free_law_frozen")["guard_margin"]
+
+    def external_points(x):
+        """Ratio (geometric mean) and coverage (mean) over all random halves, for the three fixed half-widths."""
+        pts = []
+        for m, num in (("label_free", lambda r: r["q_label_free"]), ("guarded", lambda r: r["q_label_free"] * margin),
+                       ("pooled", lambda r: r["q_pooled"])):
+            rho = np.exp(np.mean([np.log(num(r) / r["q_own"]) for r in x["runs"]]))
+            pts.append((rho, np.mean([r[m]["coverage"] for r in x["runs"]])))
+        return pts
+
     xv = output("external_validation")
-    r0 = xv["runs"][0]
-    ext = [(r0["q_label_free"] / r0["q_own"], r0["label_free"]["coverage"]),
-           (r0["q_label_free"] * output("label_free_law_frozen")["guard_margin"] / r0["q_own"], r0["guarded"]["coverage"]),
-           (r0["q_pooled"] / r0["q_own"], r0["pooled"]["coverage"])]
+    ext = external_points(xv)
     a.plot([e[0] for e in ext], [e[1] for e in ext], "*", markersize=6.5, markerfacecolor="white",
            markeredgecolor=INK, markeredgewidth=0.7, linestyle="none", label="external (HUST)", zorder=5,
            clip_on=False)
     xt = output("external_validation_tongji")
-    t0 = xt["runs"][0]  # first random half, as for HUST
-    ext2 = [(t0["q_label_free"] / t0["q_own"], t0["label_free"]["coverage"]),
-            (t0["q_label_free"] * output("label_free_law_frozen")["guard_margin"] / t0["q_own"], t0["guarded"]["coverage"]),
-            (t0["q_pooled"] / t0["q_own"], t0["pooled"]["coverage"])]
+    ext2 = external_points(xt)
     a.plot([e[0] for e in ext2], [e[1] for e in ext2], "*", markersize=6.5, markerfacecolor=MID,
            markeredgecolor=INK, markeredgewidth=0.7, linestyle="none", label="external (Tongji)", zorder=5,
            clip_on=False)
@@ -122,7 +128,7 @@ def scale_law(out):
     a.axhline(90, color=INK, linestyle=(0, (4, 2)), linewidth=0.7)
     a.axvline(1, color=INK, linestyle=":", linewidth=0.7)
     a.set_xscale("log")
-    a.set_xlim(0.008, 130)
+    a.set_xlim(0.004, 130)
     a.xaxis.set_major_locator(FixedLocator([0.01, 0.1, 1, 10, 100]))
     a.xaxis.set_major_formatter(FuncFormatter(plain))
     a.xaxis.set_minor_locator(NullLocator())
@@ -159,7 +165,7 @@ def scale_law(out):
         axis.set_major_locator(FixedLocator(ticks))
         axis.set_major_formatter(FuncFormatter(plain))
         axis.set_minor_locator(NullLocator())
-    b.set_xlabel("History roughness, mean $|\\Delta$SOH$|$ (points)")
+    b.set_xlabel("Roughness, mean $|\\Delta$SOH$|$ (points)")
     b.set_ylabel("Own 90% quantile (points)")
     b.set_title("(b) What sets the scale", loc="left", pad=4)
     fig.subplots_adjust(wspace=0.33, left=0.08, right=0.98, bottom=0.17)
@@ -260,19 +266,19 @@ def study_design(out):
         f"external tests: HUST ({v['XvCells']} LFP cells), Tongji ({v['XtCells']} NCA/NCM cells); rule locked before "
         "their data were opened",
         face=LIGHT, size=6.9)
-    cols = [("WHAT happens?", ["one quantile pooled over datasets", "a dataset unseen in training",
-                               "another charging condition", "laboratory to vehicle fleet"],
+    cols = [("WHAT happens?  (Sec. 3.1)", ["between laboratory datasets", "between operating conditions",
+                                           "to a dataset unseen in training", "from laboratory to vehicle fleet"],
              f"Calibrated elsewhere, a 90% interval\ncovers a median of {v['RbCovMedian']}%,\n"
              f"interquartile range {v['RbCovQLo']}–{v['RbCovQHi']}%"),
-            ("WHY does it happen?", ["ratio of error scales (diagnostic)", "history roughness sets the scale",
-                                     "when roughness stands for the error", "predictor or calibration?"],
-             f"Scale ratio: {v['RbGRsq']}% of the variance;\n"
-             f"{v['RvRelWithinTenUnsat']}% of unsaturated transfers\nwithin 10 points (mean error {v['RbGMaeUnsat']})"),
-            ("HOW to recalibrate?", ["roughness start, with a margin", "online update from own errors",
-                                     "what each part adds, and its cost", "external tests (HUST, Tongji)"],
-             f"Start + update: {v['NsNoiseTrackMin']}–{v['NsNoiseTrackMax']}% on 7 unseen\n"
-             f"datasets at {v['RbLabProtISRel']}× the own-cell score;\n"
-             f"HUST {v['RvHUSTProtCellCov']}%, Tongji {v['RvTongjiProtCellCov']}% (first window)")]
+            ("WHY?  (Sec. 3.2)", ["ratio of error scales", "history roughness sets the scale",
+                                  "when roughness stands for the error", "predictor or calibration?"],
+             f"True ratio: {v['FvOrGWithinTen']}% of unsaturated\ntransfers within 10 points;"
+             f" estimated\nfrom roughness: {v['FvReGWithinTen']}%; it flags\n{v['FvReGSensCv']}% of those below 80%"),
+            ("HOW?  (Sec. 3.3–3.5)", ["six label-free starts, updated", "multipliers and the width cost",
+                                      "external tests and the fleet", "horizons, rare outcomes, decisions"],
+             f"Roughness start + update: all {v['FvLabRoughUpNinetyN']} left-out\ndatasets ≥90% at "
+             f"{v['FvLabRoughUpISRel']}× own-cell score;\nprespecified HUST {v['SxExtHUSTPreGuardUpCov']}%, "
+             f"Tongji {v['SxExtTongjiPreGuardUpCov']}%;\nfleet {v['RvFleetEvOneProtCov']}% and {v['RvFleetEvTwoProtCov']}%")]
     w = 31.6
     for i, (head, items, ans) in enumerate(cols):
         x = 0.5 + i * (w + 2.1)
@@ -363,6 +369,58 @@ def label_free(out):
     b.legend(loc="lower right", fontsize=5.6, handlelength=2.0, borderaxespad=0.2)
     fig.subplots_adjust(wspace=0.3, left=0.07, right=0.99, bottom=0.17, top=0.83)
     save(fig, out, "label_free")
+
+
+def online_starts(out):
+    """(a) coverage per population, online update from the pooled and from the roughness start, with 95%
+    whole-cell bootstrap intervals; (b) mean over the seven left-out datasets against the number of a cell's
+    own measurements already seen."""
+    v = registry_values()
+    num = lambda k: float(v[k])  # noqa: E731
+    rows = ([(d, f"SxLab{d}PoolUp", f"SxLab{d}RoughUp") for d in DATASETS]
+            + [("HUST*", "SxExtHUSTPoolUp", "SxExtHUSTRoughUp"), ("Tongji*", "SxExtTongjiPoolUp", "SxExtTongjiRoughUp"),
+               ("EV1", "RvFleetEvOnePoolOn", "RvFleetEvOneProt"), ("EV2", "RvFleetEvTwoPoolOn", "RvFleetEvTwoProt")])
+    fig, (a, b) = plt.subplots(1, 2, figsize=(TEXT_WIDTH, 2.6), gridspec_kw={"width_ratios": [1.5, 1]})
+    x = np.arange(len(rows))
+    for j, (dx, mk, face, ms, label) in enumerate(((-0.17, "o", "white", 3.4, "pooled start, updated"),
+                                                   (0.17, "D", INK, 3.0, "roughness start with margin, updated"))):
+        y = np.array([num(r[1 + j] + "Cov") for r in rows])
+        lo = np.array([num(r[1 + j] + "Lo") for r in rows])
+        hi = np.array([num(r[1 + j] + "Hi") for r in rows])
+        a.errorbar(x + dx, y, yerr=[y - lo, hi - y], fmt=mk, color=INK, markerfacecolor=face, markersize=ms,
+                   markeredgewidth=0.6, ecolor=INK, elinewidth=0.6, capsize=1.5, label=label, zorder=3)
+    for s in (len(DATASETS) - 0.5, len(DATASETS) + 1.5):
+        a.axvline(s, color=MID, linewidth=0.5, linestyle=":")
+    a.axhline(90, color=INK, linestyle=(0, (4, 2)), linewidth=0.6, zorder=1)
+    a.set_xticks(x, [r[0] for r in rows], rotation=35, ha="right", fontsize=6.0)
+    a.set_xlim(-0.6, len(rows) - 0.4)
+    a.set_ylim(70, 100)
+    a.yaxis.set_major_locator(FixedLocator([70, 75, 80, 85, 90, 95, 100]))
+    a.set_ylabel("Coverage on test cells (%)")
+    a.set_title("(a) Updated online, by population", loc="left", pad=4)
+    a.legend(loc="lower left", fontsize=5.8, handletextpad=0.3, borderaxespad=0.2, labelspacing=0.3)
+
+    ns = output("noise_start_online")
+    centers = np.array([2.5, 7.5, 15, 25, 40, 62.5, 87.5, 125, 175])
+    for m, lab, ls, mk, face in (("noise_track", "roughness start, updated", "-", "D", INK),
+                                 ("pooled_track", "pooled start, updated", (0, (3, 1.5)), "o", "white"),
+                                 ("pooled_fixed", "pooled, fixed", ":", "s", MID)):
+        curves = np.array([[np.nan if c is None else c for c in ns["per_dataset"][d][m]["recovery"][:9]]
+                           for d in DATASETS], float)
+        b.plot(centers, np.nanmean(curves, 0), color=INK, linestyle=ls, linewidth=0.9, marker=mk, markersize=2.6,
+               markerfacecolor=face, markeredgewidth=0.5, label=lab)
+    b.axhline(90, color=INK, linestyle=(0, (4, 2)), linewidth=0.6, zorder=1)
+    b.set_xscale("log")
+    b.xaxis.set_major_locator(FixedLocator([3, 10, 30, 100]))
+    b.xaxis.set_major_formatter(FuncFormatter(plain))
+    b.xaxis.set_minor_locator(NullLocator())
+    coverage_axis(b, 0, 20)
+    b.set_xlabel("Own measurements already seen")
+    b.set_ylabel("Coverage (%)")
+    b.set_title("(b) Seven left-out datasets, over time", loc="left", pad=4)
+    b.legend(loc="lower right", fontsize=5.6, handlelength=2.0, borderaxespad=0.2, labelspacing=0.3)
+    fig.subplots_adjust(wspace=0.3, left=0.08, right=0.99, bottom=0.2, top=0.9)
+    save(fig, out, "online_starts")
 
 
 def relation_accuracy(out):
@@ -590,5 +648,5 @@ if __name__ == "__main__":
     setup()
     o = output_dir()
     for f in (study_design, coverage_ci, transfer_matrix, scale_law, gap_decomposition, recovery, protocol, label_free,
-              relation_accuracy, frontier, diagnostic, decision_cost, multiplier_frontier):
+              relation_accuracy, frontier, diagnostic, decision_cost, multiplier_frontier, online_starts):
         f(o)

@@ -1,0 +1,36 @@
+{
+ "hardware": {
+  "cpu": "Intel64 Family 6 Model 165 Stepping 3, GenuineIntel",
+  "threads": 1,
+  "python": "3.10.9",
+  "torch": "2.5.1+cu121",
+  "note": "desktop CPU, one thread; not an embedded device"
+ },
+ "start_us": 2.634223999993992,
+ "update_us": 1.448053499989328,
+ "update_late_d25_us": 1.6298920000008366,
+ "state_bytes_per_cell": {
+  "q": 4,
+  "ring_buffer_float32": 400,
+  "index": 2,
+  "total_no_lag": 406,
+  "lag_queue_float32_d25": 100
+ },
+ "predictor": {
+  "params": 293057,
+  "weights_kb_float32": 1144.75390625,
+  "flops_per_pass": 8287616,
+  "macs_per_pass": 4143808,
+  "lstm_macs": 3962880,
+  "lstm_seq_lens": {
+   "lstm_fine": 20,
+   "lstm_coarse": 10
+  },
+  "other_flops_counted": 361856,
+  "flop_counter_note": "LSTM matmuls counted analytically (4H(I+H) per step, direction, layer); other matmuls by torch FlopCounterMode; elementwise ops not counted",
+  "pass_ms": 1.6070831999968505,
+  "mc_mean_ms": 50.48752599999716
+ },
+ "process_peak_working_set_mb": 407.6953125,
+ "process_working_set_mb": 407.6953125
+}

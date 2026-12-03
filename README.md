@@ -1,4 +1,4 @@
-# Cross-Population Transfer of One-Step-Ahead Battery Capacity Forecast Intervals: Error-Scale Diagnosis and a Label-Free Start
+# Calibrated State-of-Health Intervals for Battery Replacement Decisions in Unseen Cell Populations: Error-Scale Diagnosis and a Label-Free Start
 
 [![checks](https://github.com/Raheeb223/battery-soh-conformal-prediction/actions/workflows/checks.yml/badge.svg)](https://github.com/Raheeb223/battery-soh-conformal-prediction/actions/workflows/checks.yml)
 [![Python 3.10](https://img.shields.io/badge/python-3.10-blue.svg)](requirements.txt)

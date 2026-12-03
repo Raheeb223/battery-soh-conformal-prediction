@@ -12,6 +12,8 @@ B. Every start of review_round5.py, held fixed and updated, with whole-cell boot
 C. External datasets over all 20 random halves of the cells (the halves of external_validation.py): every
    fixed and online row of the external tables is the mean over the halves, so fixed and online rows are
    comparable. Bootstrap intervals: whole-cell resamples drawn within each half and pooled over halves.
+   Also the first-window start without margin, the absolute interval score, and the outcome-only-every-k-th
+   update of deployment_checks.py on every half. `--external` recomputes this part alone.
 D. Checks of repeated numbers in the text (exact values printed).
 
 Output: outputs/review_round6.json
@@ -25,6 +27,7 @@ import numpy as np
 import pandas as pd
 
 import config
+import deployment_checks as DC
 import review_baselines as RB
 import review_round3 as R3
 import review_round5 as R5
@@ -217,17 +220,28 @@ def external(pred_file, result_file, V):
         s0["pre_free"] = {c: x["q_label_free"] for c in cs}
         s0["pre_guard"] = {c: x["q_label_free"] * margin for c in cs}
         s0["own"] = {c: x["q_own"] for c in cs}
-        names = [f"{k}|{m}" for k in R5.STARTS + ("pre_free", "pre_guard", "own") for m in ("fixed", "update")]
+        s0["first_free"] = dict(base)  # each cell's first window, no margin
+        names = [f"{k}|{m}" for k in R5.STARTS + ("first_free", "pre_free", "pre_guard", "own")
+                 for m in ("fixed", "update")]
         Q = {}
         for n in names:
             k, m = n.split("|")
             Q[n] = {c: (np.full(len(err[c]), s0[k][c]) if m == "fixed" else R3.track(err[c], s0[k][c], ETA))
                     for c in cs}
         res = {n: RB.evaluate(err, Q[n], own) for n in names}
+        e_all = np.concatenate([err[c] for c in cs])
+        for n in names:
+            res[n]["is"] = RB.interval_score(e_all, np.concatenate([Q[n][c] for c in cs]))
+        # outcome only after every k-th forecast, from the planned start (deployment_checks.py, split 0 only)
+        for kk in DC.SPARSE:
+            qk = {c: DC.track(err[c], s0["pre_guard"][c], kk) for c in cs}
+            res[f"sparse|{kk}"] = {"coverage": DC.coverage(err, qk), "first": float("nan"), "is_over_own": float("nan"),
+                                   "is": float("nan")}
+        assert abs(res["sparse|1"]["coverage"] - res["pre_guard|update"]["coverage"]) < 1e-9
         halves.append(res)
         pick = np.random.default_rng(100 + s).integers(0, len(cs), size=(nb, len(cs)))
         nn = np.array([len(err[c]) for c in cs])
-        for n in names:
+        for n in names:  # sparse rows: no bootstrap
             hh = np.array([int(np.sum(err[c] <= Q[n][c])) for c in cs])
             boot.setdefault(n, []).append(100 * hh[pick].sum(1) / nn[pick].sum(1))
         if s == 0:
@@ -235,11 +249,17 @@ def external(pred_file, result_file, V):
     out = {}
     for n in halves[0]:
         cov = [h[n]["coverage"] for h in halves]
+        if n.startswith("sparse|"):
+            out[n] = {"coverage": float(np.mean(cov)), "min_half": float(np.min(cov)), "max_half": float(np.max(cov)),
+                      "first_half_coverage": first_half[n]["coverage"], "is_over_own": float("nan"),
+                      "is": float("nan")}
+            continue
         bb = np.concatenate(boot[n])
         out[n] = {"coverage": float(np.mean(cov)), "min_half": float(np.min(cov)), "max_half": float(np.max(cov)),
                   "lo": float(np.percentile(bb, 2.5)), "hi": float(np.percentile(bb, 97.5)),
                   "first": float(np.mean([h[n]["first"] for h in halves])),
                   "is_over_own": float(np.mean([h[n]["is_over_own"] for h in halves])),
+                  "is": float(np.mean([h[n]["is"] for h in halves])),
                   "first_half_coverage": first_half[n]["coverage"]}
     out["n_halves"] = len(halves)
     return out
@@ -285,7 +305,18 @@ def main():
 
 if __name__ == "__main__":
     import sys
-    if "--post" in sys.argv:  # recompute the parts derived from saved results, the runs unchanged
+    if "--external" in sys.argv:  # recompute only part C, the other parts unchanged
+        P = os.path.join(O, "review_round6.json")
+        out = json.load(open(P))
+        V = R3.lab_validation_x()
+        out["external"] = {"HUST": external("external_hust_predictions.npz", "external_validation.json", V),
+                           "Tongji": external("external_tongji_predictions.npz", "external_validation_tongji.json", V)}
+        for n, e in out["external"].items():
+            print(n, {k: (round(v["coverage"], 1), round(v["first_half_coverage"], 1), round(v["is_over_own"], 2),
+                          round(v["is"], 3)) for k, v in e.items() if isinstance(v, dict)})
+        with open(P, "w") as fh:
+            json.dump(out, fh, indent=1)
+    elif "--post" in sys.argv:  # recompute the parts derived from saved results, the runs unchanged
         P = os.path.join(O, "review_round6.json")
         out = json.load(open(P))
         out["frontier"] = frontier(out["laboratory"]["summary"])

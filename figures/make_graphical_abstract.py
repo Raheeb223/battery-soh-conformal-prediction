@@ -152,8 +152,16 @@ ax.set_ylim(50, 100)
 ax.set_ylabel("Test coverage (%), axis from 50")
 style(ax)
 title(ax, "c", "Online update from two starts")
-fig.text(0.99, 0.015, "*HUST, Tongji: roughness start from each cell's first window, chosen after the HUST test; "
+# group labels inside the panel, so the external and fleet qualifications are read with the points
+for xc, txt in ((3.0, "Laboratory, left out of training\n(SOH)"),
+                (len(DATASETS) + 0.5, "External*\nstart chosen\nafter HUST"),
+                (len(DATASETS) + 2.5, "Fleet:\ncapacity\nlabel, not\nSOH")):
+    ax.text(xc, 51.5, txt, ha="center", va="bottom", fontsize=8.3, color="#444444", style="italic",
+            linespacing=1.05, zorder=5, bbox=dict(facecolor="white", edgecolor="none", pad=0.4, alpha=0.85))
+fig.text(0.05, 0.048, "Laboratory datasets in (a) and (c): all cells, mean over three seeds (not the main split)",
+         ha="left", va="bottom", fontsize=9, color=INK)
+fig.text(0.05, 0.012, "*HUST, Tongji: roughness start from each cell's first window, chosen after the HUST test; "
          f"means over {V['SxExtHUSTHalves']} random halves of the cells",
-         ha="right", va="bottom", fontsize=9, color=INK)
+         ha="left", va="bottom", fontsize=9.5, color=INK, fontweight="bold")
 
 save(fig, OUT, "graphical_abstract")

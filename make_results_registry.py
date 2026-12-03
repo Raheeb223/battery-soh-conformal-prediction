@@ -632,7 +632,7 @@ def main():
     hz = load("horizon_experiment.json")
     registry["sections"]["horizon_experiment"] = hz or UNVERIFIED
     if hz:
-        names = {"1": "One", "10": "Ten", "50": "Fifty"}
+        names = {"1": "One", "5": "Five", "10": "Ten", "25": "TwentyFive", "50": "Fifty"}
         for h, r in hz.items():
             t = names[h]
             mae = r["mae_real"]

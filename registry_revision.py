@@ -6,7 +6,7 @@ transfer_law_robustness, window_length_check, efficiency_tradeoff, noise_mechani
 deployment_checks, horizon_calibration, review_baselines, lodo_balanced_summary, review_round3,
 horizon_lodo_calibration.
 Called by make_results_registry.py with its own macro(), load() and registry. Macro prefixes: Im, Ex,
-Tr, Cs, Fi, Nz, Sl, On, Es, Fn, Sel, Oc, Lf, Xv, Sim, Ns, Lr, Wl, Et, Nm, Xt, Dc, Np, Dk, Hc, Rb, Bal, Rv, Hl.
+Tr, Cs, Fi, Nz, Sl, On, Es, Fn, Sel, Oc, Lf, Xv, Sim, Ns, Lr, Wl, Et, Nm, Xt, Dc, Np, Dk, Hc, Rb, Bal, Rv, Hl, De, Lc, Bm.
 """
 import json
 import os
@@ -727,9 +727,12 @@ def add(macro, load, registry, missing):
 
     hc = section("horizon_calibration", load("horizon_calibration.json"))
     if hc:
-        HW = {"1": "One", "10": "Ten", "50": "Fifty"}
-        HM = {"pooled": "Pool", "pooled_online": "PoolOn", "rough": "Rough", "rough_online": "RoughOn", "own": "Own"}
+        HW = {"1": "One", "5": "Five", "10": "Ten", "25": "TwentyFive", "50": "Fifty"}
+        HM = {"pooled": "Pool", "pooled_online": "PoolOn", "pooled_scaled": "PoolSc", "rough": "Rough",
+              "rough_online": "RoughOn", "rough_scaled": "RoughSc", "own": "Own"}
         for h, H in HW.items():
+            if h not in hc["results"]:
+                continue
             r = hc["results"][h]
             for m, M in HM.items():
                 v = r["summary"][m]
@@ -1034,7 +1037,7 @@ def add(macro, load, registry, missing):
     sx = section("review_round6", load("review_round6.json"))
     if sx:
         SN6 = {"pooled": "Pool", "balanced": "Bal", "balanced_margin": "BalMargin", "p75": "PSf",
-               "normalized": "Norm", "protocol": "Rough", "pre_free": "PreFree", "pre_guard": "PreGuard", "own": "Own"}
+               "normalized": "Norm", "protocol": "Rough", "first_free": "FirstFree", "pre_free": "PreFree", "pre_guard": "PreGuard", "own": "Own"}
         MN6 = {"fixed": "Fix", "update": "Up"}
         L = sx["laboratory"]
         for s, S in SN6.items():
@@ -1087,6 +1090,14 @@ def add(macro, load, registry, missing):
                     macro(t + "Hi", v["hi"], "{:.1f}")
                     macro(t + "First", v["first"], "{:.1f}")
                     macro(t + "ISRel", v["is_over_own"], "{:.2f}")
+                    macro(t + "IS", 100 * v["is"], "{:.3f}")
+            for kk, K in (("1", "One"), ("5", "Five"), ("10", "Ten"), ("25", "TwentyFive"), ("50", "Fifty"), ("0", "Never")):
+                macro(f"SxExt{d}Sparse{K}Cov", e[f"sparse|{kk}"]["coverage"], "{:.1f}")
+        dif = [(d, k, abs(v["coverage"] - v["first_half_coverage"])) for d, e in sx["external"].items()
+               for k, v in e.items() if isinstance(v, dict)]
+        macro("SxExtDiffUpMax", max(x for d, k, x in dif if k.endswith("|update")), "{:.1f}")
+        macro("SxExtDiffFixMax", max(x for d, k, x in dif if k.endswith("|fixed") and not k.startswith("own")), "{:.1f}")
+        macro("SxExtDiffTongjiOwn", [x for d, k, x in dif if d == "Tongji" and k == "own|fixed"][0], "{:.1f}")
         GN = {"MIT": "MIT", "RWTH": "RWTH", "XJTU": "XJTU", "BIT": "BIT", "CALCE": "CALCE", "Oxford": "Oxford",
               "NASA": "NASA", "EV1": "EvOne", "EV2": "EvTwo"}
         mg = load("review_round5.json")["margin"]
@@ -1111,9 +1122,12 @@ def add(macro, load, registry, missing):
 
     hl = section("horizon_lodo_calibration", load("horizon_lodo_calibration.json"))
     if hl:
-        HN = {"10": "Ten", "50": "Fifty"}
-        HM = {"pooled": "Pool", "pooled_online": "PoolOn", "rough": "Rough", "rough_online": "RoughOn", "own": "Own"}
+        HN = {"5": "Five", "10": "Ten", "25": "TwentyFive", "50": "Fifty"}
+        HM = {"pooled": "Pool", "pooled_online": "PoolOn", "pooled_scaled": "PoolSc", "rough": "Rough",
+              "rough_online": "RoughOn", "rough_scaled": "RoughSc", "own": "Own"}
         for h, H in HN.items():
+            if h not in hl["summary"]:
+                continue
             s = hl["summary"][h]
             macro(f"Hl{H}MaeNet", s["mae_network"], "{:.2f}")
             macro(f"Hl{H}MaePers", s["mae_persistence"], "{:.2f}")
@@ -1134,6 +1148,122 @@ def add(macro, load, registry, missing):
                     macro(f"Hl{H}{d}{M}First", x[m]["first"], "{:.1f}")
                     if x["shared_predictor"]:
                         macro(f"Hl{H}{d}{M}SharedCov", x["shared_predictor"][m], "{:.1f}")
+
+    lt = section("review_round8", load("review_round8.json"))
+    if lt:  # late measured outcomes (Lt<Step><Every><Late>...)
+        LN = {0: "Zero", 5: "Five", 10: "Ten", 25: "TwentyFive", 50: "Fifty", 100: "Hundred"}
+        EN = {1: "One", 10: "Ten"}
+        for key, v in lt["laboratory"]["summary"].items():
+            if key == "fixed":
+                t = "LtFixed"
+            else:
+                st, ev, la = key.split("|")
+                t = f"Lt{'Full' if st == 'full' else 'Sc'}{EN[int(ev)]}{LN[int(la)]}"
+            macro(t + "Cov", v["coverage"], "{:.1f}")
+            macro(t + "Min", v["min"], "{:.1f}")
+            macro(t + "NinetyN", v["n_at_least_90"], "{:d}")
+            macro(t + "ISRel", v["is_over_own"], "{:.2f}")
+            macro(t + "WOwn", v["width_over_own"], "{:.1f}")
+            macro(t + "Worst", v["worst"], "{}")
+            for d, e in lt["external"].items():
+                macro(t + d + "Cov", e[key]["coverage"], "{:.1f}")
+        for d, e in lt["external"].items():
+            full = [e[f"full|1|{la}"]["coverage"] for la in LN]
+            macro(f"Lt{d}FullOneMin", min(full), "{:.1f}")
+            macro(f"Lt{d}FullOneMax", max(full), "{:.1f}")
+
+    de = section("decision_energy", load("decision_energy.json"))
+    if de:  # simulated energy-service consequences of the threshold decisions (De<Lab|Ext><T><Method><Metric>)
+        DT = {"derate_85": "Derate", "replace_80": "Replace"}
+        DM = {"point": "Point", "pooled_fixed": "PoolFixed", "pooled_track": "PoolTrack", "noise_fixed": "NoiseFixed",
+              "noise_track": "NoiseTrack", "own_cells": "Own"}
+        DK = {"missed": ("Missed", "{:.1f}"), "late_cells": ("Late", "{:.1f}"), "exposure_efc": ("Expo", "{:.2f}"),
+              "service_lost": ("Lost", "{:.1f}"), "healthy_retired": ("Retired", "{:.1f}"),
+              "healthy_lost": ("HLost", "{:.1f}"), "width": ("Width", "{:.1f}")}
+        for g, G in (("laboratory", "Lab"), ("external", "Ext")):
+            for t, T in DT.items():
+                macro(f"De{G}{T}NPop", len(de[g][t]["populations"]), "{:d}")
+                for m, M in DM.items():
+                    s = de[g][t][m]
+                    for k, (K, f) in DK.items():
+                        if s.get(k) is None:
+                            continue
+                        macro(f"De{G}{T}{M}{K}", s[k], f)
+                        macro(f"De{G}{T}{M}{K}Max", s[k + "_max"], f)
+                        macro(f"De{G}{T}{M}{K}Lo", s[k + "_ci"][0], f)
+                        macro(f"De{G}{T}{M}{K}Hi", s[k + "_ci"][1], f)
+                for d, P in de[g]["per_population"].items():
+                    macro(f"De{d}{T}NCross", round(P[t]["point"]["n_cross"]), "{:d}")
+                    macro(f"De{d}{T}NHealthy", round(P[t]["point"]["n_healthy"]), "{:d}")
+                    for m, M in DM.items():
+                        for k, (K, f) in DK.items():
+                            if P[t][m].get(k) is not None:
+                                macro(f"De{d}{T}{M}{K}", P[t][m][k], f)
+
+    lc = section("loco_transfer", load("loco_transfer.json"))
+    if lc:  # leave one chemistry out (Lc<Group><Dataset><Method><Metric>)
+        LM = {"pooled_fixed": "PoolFixed", "pooled_track": "PoolTrack", "noise_fixed": "NoiseFixed",
+              "noise_track": "NoiseTrack", "own_cells": "Own"}
+        covs = []
+        for G, v in lc["results"].items():
+            for d, r in v.items():
+                macro(f"Lc{G}{d}Margin", r["margin"], "{:.2f}")
+                for m, M in LM.items():
+                    if m not in r:
+                        continue
+                    macro(f"Lc{G}{d}{M}Cov", r[m]["coverage"], "{:.1f}")
+                    macro(f"Lc{G}{d}{M}First", r[m]["first"], "{:.1f}")
+                    macro(f"Lc{G}{d}{M}Width", r[m]["width"], "{:.2f}")
+                    if "own_cells" in r:
+                        macro(f"Lc{G}{d}{M}ISRel", r[m]["interval_score"] / r["own_cells"]["interval_score"], "{:.2f}")
+                covs.append(r["noise_track"]["coverage"])
+                if d in lc["lodo_noise_track"]:
+                    macro(f"Lc{G}{d}LodoCov", lc["lodo_noise_track"][d], "{:.1f}")
+        macro("LcNoiseTrackMin", min(covs), "{:.1f}")
+        macro("LcNoiseTrackMax", max(covs), "{:.1f}")
+        macro("LcN", len(covs), "{:d}")
+        macro("LcSeeds", len(lc["seeds"]), "{:d}")
+
+    bm = section("bms_footprint", load("bms_footprint.json"))
+    if bm:  # computational footprint on one desktop CPU thread (not an embedded device)
+        macro("BmStartUs", bm["start_us"], "{:.1f}")
+        macro("BmUpdateUs", bm["update_us"], "{:.1f}")
+        macro("BmUpdateLateUs", bm["update_late_d25_us"], "{:.1f}")
+        macro("BmStateBytes", bm["state_bytes_per_cell"]["total_no_lag"], "{:d}")
+        macro("BmLagBytes", bm["state_bytes_per_cell"]["lag_queue_float32_d25"], "{:d}")
+        p = bm["predictor"]
+        macro("BmParams", p["params"], "{:,d}")
+        macro("BmWeightsKb", p["weights_kb_float32"], "{:.0f}")
+        macro("BmMFlops", p["flops_per_pass"] / 1e6, "{:.2f}")
+        macro("BmMMacs", p["macs_per_pass"] / 1e6, "{:.2f}")
+        macro("BmPassMs", p["pass_ms"], "{:.2f}")
+        macro("BmMcMs", p["mc_mean_ms"], "{:.1f}")
+        macro("BmPeakMb", bm["process_peak_working_set_mb"], "{:.0f}")
+
+    cm = section("decision_cost_model", load("decision_cost_model.json"))
+    if cm:  # break-even late-cost ratios of the protocol against each other half-width (Cm<Fc|Tp>...)
+        CT = {"derate_85": "Derate", "replace_80": "Replace"}
+        CM = {"point": "Point", "pooled_fixed": "PoolFixed", "pooled_track": "PoolTrack", "own_cells": "Own"}
+
+        def rr(name, v):  # break-even ratios: infinity (never cheaper) printed as a symbol
+            if v == float("inf"):
+                macro(name, "$\\infty$", "{}")
+            else:
+                macro(name, v, "{:.1f}")
+        for t, T in CT.items():
+            for m, M in CM.items():
+                rr(f"CmFc{T}{M}", cm["forecast_counts"][t]["break_even"][m])
+                for var, V_ in (("crossing", "Cross"), ("all_cells", "All")):
+                    b = cm["throughput"]["laboratory"][t]["break_even"][var][m]
+                    rr(f"CmTp{T}{V_}{M}", b["r_star"])
+                    rr(f"CmTp{T}{V_}{M}Lo", b["lo"])
+                    rr(f"CmTp{T}{V_}{M}Hi", b["hi"])
+            for m, M in {**CM, "noise_track": "NoiseTrack"}.items():
+                v = cm["throughput"]["laboratory"][t]["methods"][m]
+                macro(f"CmTp{T}{M}HealthyForgone", v["forgone_all"], "{:.1f}")
+                macro(f"CmTp{T}{M}LateAll", v["late_all"], "{:.1f}")
+            macro(f"CmTp{T}NPop", len(cm["throughput"]["laboratory"][t]["populations"]), "{:d}")
+        macro("CmBoot", cm["bootstrap"], "{:d}")
 
     # SOH points per standardized unit, from the tracked figure inputs (no cache needed)
     _fi = os.path.join("outputs", "figure_inputs.npz")

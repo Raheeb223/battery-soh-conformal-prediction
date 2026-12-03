@@ -1,0 +1,39 @@
+{
+  "run_name": "horizon25_groupwise",
+  "model_variant": "full",
+  "seed": 42,
+  "conformal_mode": "groupwise",
+  "calibration_predictor": "mc_mean",
+  "best_epoch": 33,
+  "best_val_loss": 0.03648907916199776,
+  "test_mae": 0.04029927775263786,
+  "test_rmse": 0.19267456233501434,
+  "overall_coverage": 0.8956100836574242,
+  "per_dataset_mae": {
+    "BIT": 0.8584606051445007,
+    "CALCE": 0.13466055691242218,
+    "MIT": 0.005760173313319683,
+    "NASA": 0.24312496185302734,
+    "Oxford": 0.06780380010604858,
+    "RWTH": 0.022603604942560196,
+    "XJTU": 0.039746299386024475
+  },
+  "per_dataset_coverage": {
+    "BIT": 0.8578512396694215,
+    "CALCE": 0.8494222884830414,
+    "MIT": 0.8907501285724782,
+    "NASA": 0.75,
+    "Oxford": 0.7941176470588235,
+    "RWTH": 0.9015842534805569,
+    "XJTU": 0.958252427184466
+  },
+  "dataset_signature": [
+    "BIT",
+    "CALCE",
+    "MIT",
+    "NASA",
+    "Oxford",
+    "RWTH",
+    "XJTU"
+  ]
+}

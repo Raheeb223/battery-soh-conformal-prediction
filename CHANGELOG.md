@@ -72,6 +72,11 @@ these changes; no number from an earlier version is reused.
   The probability bound for a new population was withdrawn; the per-population errors are kept.
 - Every reported bootstrap interval now uses 10,000 resamples (`config.N_BOOT`); only the interval
   bounds changed.
+- Late outcomes and the delay-scaled update (`review_round8.py`). The measured outcome of a forecast can
+  reach the update `d` forecasts late (d = 0 to 100), alone or with an outcome after every 10th forecast,
+  on the seven left-out datasets and on HUST and Tongji over the 20 halves; d = 0 reproduces the earlier
+  rows exactly (asserted). `horizon_calibration.py` and `horizon_lodo_calibration.py` add the same update
+  with the step divided by the horizon (`*_scaled`); at a horizon of one it is the earlier update.
 
 ## Analyses removed
 
@@ -94,8 +99,7 @@ these changes; no number from an earlier version is reused.
   the first half of the window tests the circular part of the proxy. The fleet results carry
   vehicle-bootstrap intervals. Predictors at horizons of 10 and 50 cycles are retrained with the target
   left out (`lodo_horizon.py`, `horizon_lodo_calibration.py`). The external tests also report the start
-  from each cell's first window. The plan of a third external test (Sandia 18650 study) is recorded in
-  `outputs/external3_plan.json`, written before any of its files was downloaded.
+  from each cell's first window.
 - Fourth review round. New title. The abstract leads with the diagnosis and the benchmark, names the start
   behind each external number (first-window start, with the prespecified all-window start beside it), and
   drops the flag rates; the flag analysis is marked exploratory with its base rate. The external table
@@ -116,3 +120,28 @@ these changes; no number from an earlier version is reused.
   held fixed and updated, gains whole-cell bootstrap intervals and counts of cells below 80%. The margin fitted
   on six source datasets is reported for each laboratory fold (2.1 to 10.3). All external rows, fixed and
   online, are means over the 20 random halves. The headline checker gains consistency checks of these outputs.
+- Consistency and figures. `review_round6.py --external` recomputes only the external part: it adds the
+  first-window start without margin, the absolute interval score, and the sparse-outcome runs (outcome after
+  every k-th forecast) over all 20 random halves, so every external number in the supplement is now a mean
+  over the halves (rows run on one half only are marked). `make_revision_figures.py` adds `online_starts`
+  (online update from the pooled and the roughness start, by population and over time), plots the external
+  points of `scale_law` as means over all halves, and refreshes `study_design`.
+- Tenth review round: decisions, chemistry, horizons, footprint. New title naming replacement decisions.
+  `decision_energy.py` scores every start by the derating (85%) and replacement (80%) decisions it drives,
+  with missed, late and premature actions, exposure below the threshold in equivalent full cycles, the share
+  of pre-crossing capacity throughput an early action forgoes, and healthy cells retired, with whole-cell
+  bootstrap intervals; throughput is simulated on the measured capacity curves, not measured energy, and
+  nothing is converted to money. `loco_transfer.py` leaves out one cathode group (LFP, NMC, LCO) from the
+  predictor and the roughness rule and scores the laboratory and external datasets of that group.
+  `horizon_experiment.py`, `lodo_horizon.py`, `horizon_calibration.py` and `horizon_lodo_calibration.py`
+  add 5- and 25-cycle horizons. `bms_footprint.py` gives operation and byte counts and single-thread
+  desktop timings of the start, the update and the predictor (no embedded device was measured).
+- Eleventh review round: cost model, references, fleet, graphical abstract. `decision_cost_model.py` writes
+  the inputs of the decision-cost figure (late shares and median service given up) and its break-even ratios,
+  and adds a cost model in capacity throughput (late replacement at r, forgone pre-crossing throughput and
+  healthy cells retired at their forgone share, in units of one replacement) with paired whole-cell bootstrap
+  intervals for the break-even ratio against every other half-width; supplement Section S15.1. Simulated, no
+  price or energy saving. Every DOI of both bibliographies was resolved at doi.org and its registered title
+  checked; the supplement now uses elsarticle-num-names, so preprint and dataset DOIs are printed there too.
+  The external/fleet table and text separate measured-SOH results from the fleet's capacity series, and the
+  graphical abstract labels the post hoc external start and the fleet label inside panel (c).

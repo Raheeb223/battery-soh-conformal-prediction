@@ -9,6 +9,7 @@ leave-one-out factor), and the pooled quantile. Over all cells of D, in time ord
   pooled_online  : quantile tracking from it, the outcome of a forecast known h forecasts later;
   rough          : the guarded start (rule at the cell's first-window roughness, times the margin), fixed;
   rough_online   : the protocol, tracking from the guarded start with the outcome delayed by h;
+  *_scaled       : the same tracking with the step eta / h (horizon_calibration.track, round 8);
   own            : the quantile of the other cells of D (leave-one-cell-out; needs labelled cells).
 Coverage, coverage of a cell's first 20 forecasts, interval score over own, and the MAE of the network and
 of persistence. The same datasets from horizon_calibration.json (predictor trained on all datasets) are
@@ -31,7 +32,7 @@ from label_free_transfer import fit
 
 O = config.OUTPUT_DIR
 FIRST = 20
-METHODS = ("pooled", "pooled_online", "rough", "rough_online", "own")
+METHODS = ("pooled", "pooled_online", "pooled_scaled", "rough", "rough_online", "rough_scaled", "own")
 
 
 def first(v, cell):
@@ -61,7 +62,8 @@ def one(path):
         s = r[cell == c]
         start = margin * float(np.exp(np.polyval(coef, np.log(max(fa[c], 1e-9)))))
         qs = {"pooled": np.full(len(s), q_pool), "pooled_online": track(s, q_pool, h),
-              "rough": np.full(len(s), start), "rough_online": track(s, start, h),
+              "pooled_scaled": track(s, q_pool, h, True), "rough": np.full(len(s), start),
+              "rough_online": track(s, start, h), "rough_scaled": track(s, start, h, True),
               "own": np.full(len(s), fsq(r[cell != c]))}
         for m, q in qs.items():
             res[m]["hit"].append(s <= q)
