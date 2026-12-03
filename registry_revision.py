@@ -915,6 +915,9 @@ def add(macro, load, registry, missing):
                 macro(f"Rv{d}{M}Cov", e[m]["coverage"], "{:.1f}")
                 macro(f"Rv{d}{M}ISRel", e[m]["is_over_own"], "{:.2f}")
                 macro(f"Rv{d}{M}First", e[m]["first"], "{:.1f}")
+                if "lo" in e[m]:
+                    macro(f"Rv{d}{M}Lo", e[m]["lo"], "{:.1f}")
+                    macro(f"Rv{d}{M}Hi", e[m]["hi"], "{:.1f}")
             # absolute interval score on the protocol half: the protocol row of review_round3 and the
             # guarded_track row of the external test score the same errors, so their ratio fixes the own-cell IS
             xv = load({"HUST": "external_validation.json", "Tongji": "external_validation_tongji.json"}[d])

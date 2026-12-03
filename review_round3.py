@@ -239,7 +239,16 @@ def external(pred_file, result_file, V):
          "cell_rule_update": {c: track(err[c], base[c], 0.1) for c in cs},
          "protocol": {c: track(err[c], x0["q_label_free"] * margin, 0.1) for c in cs},
          "protocol_cell_start": {c: track(err[c], margin * base[c], 0.1) for c in cs}}
-    return {k: RB.evaluate(err, v, own) for k, v in q.items()}
+    res = {k: RB.evaluate(err, v, own) for k, v in q.items()}
+    # 95% whole-cell bootstrap of coverage for every row, as for the rows of external_validation.py
+    rng = np.random.default_rng(0)
+    pick = rng.integers(0, len(cs), size=(N_BOOT, len(cs)))
+    n = np.array([len(err[c]) for c in cs])
+    for k, v in q.items():
+        hit = np.array([int(np.sum(err[c] <= v[c])) for c in cs])
+        cov = 100 * hit[pick].sum(1) / n[pick].sum(1)
+        res[k]["lo"], res[k]["hi"] = float(np.percentile(cov, 2.5)), float(np.percentile(cov, 97.5))
+    return res
 
 
 # ---------------------------------------------------------------- D. Spearman of q90 and roughness

@@ -46,8 +46,8 @@ gs = fig.add_gridspec(1, 3, width_ratios=[1.25, 1.0, 1.25], left=0.05, right=0.9
                       top=0.68, wspace=0.32)
 axes = [fig.add_subplot(gs[0, i]) for i in range(3)]
 
-fig.text(0.05, 0.955, "The error-scale ratio diagnoses borrowed SOH intervals; "
-         "a label-free start plus an online update is the safe remedy", fontsize=15, fontweight="bold", color=INK,
+fig.text(0.05, 0.955, "Error-scale ratio diagnoses borrowed SOH intervals; "
+         "an online update does most of the repair, a label-free start keeps it safe", fontsize=15, fontweight="bold", color=INK,
          va="top")
 fig.text(0.05, 0.885, f"Conformal 90% SOH intervals: 7 laboratory datasets ({V['TotalCellsLoaded']} cells), "
          f"{V['FieldVehiclesTotal']} vehicles; external HUST ({V['XvCells']}) and Tongji ({V['XtCells']} cells), "
@@ -105,8 +105,9 @@ for run in (xv["runs"][0], xt["runs"][0]):
            (run["q_pooled"] / run["q_own"], run["pooled"]["coverage"])]
     ax.scatter([e[0] for e in ext], [e[1] for e in ext], s=150, marker="*", color=OURS, edgecolors="white",
                linewidths=0.6, zorder=5)
-ax.text(1.3, 25, f"{V['SlAllN']} transfers;\n{V['RvRelWithinTenUnsat']}% of unsaturated ones\n"
-        "within 10 points:\na diagnostic, not a\nprecise predictor", fontsize=9.5, color=INK,
+ax.text(1.3, 25, f"{V['SlAllN']} transfers: median\n{V['RbCovMedian']}%, IQR {V['RbCovQLo']}–{V['RbCovQHi']}%;\n"
+        f"{V['RvRelWithinTenUnsat']}% of unsaturated ones\nwithin 10 points: a\ndiagnostic, not a predictor",
+        fontsize=9.5, color=INK,
         va="center")
 ax.axhline(90, color=INK, linestyle=(0, (4, 2)), linewidth=1.1, zorder=1)
 ax.set_xscale("log")
